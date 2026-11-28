@@ -39,9 +39,9 @@ Theme packs and plugins for HR, commune one-stop service, records office, equipm
 
 | Expansion Pack | Minimum Desktiny | Tested |
 |---|---|---|
-| 1.1.0 | 3.1.0 | 28 Nov 2026: the GitHub CI job `cai-vao-desktiny` installs every pack and plugin into Desktiny tag `v3.1.0` and runs the flows ([run 46137625759](https://github.com/Dking2007/Desktiny_expansion_pack/actions/runs/46137625759)): 6 passed, 2 skipped (B1, B8: two Desktiny bugs fixed after 3.1.0); against Desktiny `main` (to be released as 3.2.0) all pass locally; the same day a One-stop dossier was approved by hand on a Desktiny built from `main` and closed as expected |
+| 1.0.0 (not released yet) | 3.1.0 | 28 Nov 2026: the GitHub CI job `cai-vao-desktiny` installs every pack and plugin into Desktiny tag `v3.1.0` and runs the flows ([run 46137625759](https://github.com/Dking2007/Desktiny_expansion_pack/actions/runs/46137625759)): 6 passed, 2 skipped (B1, B8: two Desktiny bugs fixed after 3.1.0); against Desktiny `main` (to be released as 3.2.0) all pass locally; the same day a One-stop dossier was approved by hand on a Desktiny built from `main` and closed as expected |
 
-> There is no GitHub release yet (`v1.1.0` is planned). For now, get the `.zip` files by building from source, see
+> There is no GitHub release yet (the first one is planned as `v1.0.0`). For now, get the `.zip` files by building from source, see
 > [Packaging](#packaging). Most documents linked below are in Vietnamese.
 
 ## Contents
@@ -262,7 +262,7 @@ dist/
 │                       + copies of plugin-so-van-ban, plugin-ky-so, plugin-tinh-han (shared)
 ├── van-hanh/           goi-van-hanh-1.0.0.zip, plugin-cam-bien-1.0.0.zip
 ├── quan-tri-du-lieu/   plugin-luu-tru-lich-su-1.0.0.zip
-└── may-chu-plugin/     may-chu-plugin-1.1.0.zip   server code of 9 connected plugins + Dockerfile + compose.yaml
+└── may-chu-plugin/     may-chu-plugin-1.0.0.zip   server code of 9 connected plugins + Dockerfile + compose.yaml
 ```
 
 A connected plugin's `.zip` holds only the manifest (pages are served by the plugin server); a packaged plugin holds
