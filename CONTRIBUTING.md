@@ -6,7 +6,7 @@ SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
 # Đóng góp
 
 Cảm ơn bạn đã quan tâm tới Desktiny Expansion Pack. Repo này chứa các bản mở rộng cho
-[Desktiny](https://github.com/Dking2007/DXOS_Desktiny) (cần Desktiny 3.1.0 trở lên). Xin đọc thêm
+[Desktiny](https://github.com/Dking2007/DXOS_Desktiny) (cần Desktiny 0.4.0 trở lên). Xin đọc thêm
 [Quy tắc ứng xử](CODE_OF_CONDUCT.md).
 
 ## Người duy trì

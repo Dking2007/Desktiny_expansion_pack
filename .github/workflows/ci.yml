@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        desktiny: [v3.1.0] # bản tối thiểu pack yêu cầu; thêm bản mới vào đây khi nâng
+        desktiny: [v0.4.0] # bản tối thiểu pack yêu cầu; thêm bản mới vào đây khi nâng
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4

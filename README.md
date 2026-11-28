@@ -22,7 +22,7 @@ Gói giao diện và plugin cho nhân sự, một cửa cấp xã, văn thư, v�
 <a href="LICENSE"><img alt="Giấy phép Apache-2.0" src="https://img.shields.io/badge/gi%E1%BA%A5y%20ph%C3%A9p-Apache--2.0-blue"></a>
 <a href="https://github.com/Dking2007/Desktiny_expansion_pack/actions/workflows/ci.yml"><img alt="CI nhánh main" src="https://github.com/Dking2007/Desktiny_expansion_pack/actions/workflows/ci.yml/badge.svg?branch=main"></a>
 <a href="https://github.com/Dking2007/Desktiny_expansion_pack/releases"><img alt="Bản phát hành mới nhất" src="https://img.shields.io/github/v/release/Dking2007/Desktiny_expansion_pack?label=phi%C3%AAn%20b%E1%BA%A3n"></a>
-<img alt="Cần Desktiny từ 3.1.0" src="https://img.shields.io/badge/c%E1%BA%A7n%20Desktiny-%E2%89%A5%203.1.0-informational">
+<img alt="Cần Desktiny từ 0.4.0" src="https://img.shields.io/badge/c%E1%BA%A7n%20Desktiny-%E2%89%A5%200.4.0-informational">
 </p>
 
 <p align="center">
@@ -39,7 +39,7 @@ Gói giao diện và plugin cho nhân sự, một cửa cấp xã, văn thư, v�
 
 | Expansion Pack | Desktiny tối thiểu | Đã chạy thử |
 |---|---|---|
-| 1.0.0 (chưa phát hành) | 3.1.0 | 28/11/2026: job CI `cai-vao-desktiny` trên GitHub cài mọi gói và plugin vào Desktiny tag `v3.1.0` rồi chạy luồng ([lần chạy 46137625759](https://github.com/Dking2007/Desktiny_expansion_pack/actions/runs/46137625759)): 6 đạt, 2 bỏ qua (B1, B8: hai lỗi Desktiny đã sửa sau 3.1.0); với Desktiny `main` (bản sẽ phát hành 3.2.0) chạy đủ trên máy; cùng ngày duyệt tay một hồ sơ Một cửa trên bản Desktiny dựng từ `main`, hồ sơ đóng đúng |
+| 1.0.0 (chưa phát hành) | 0.4.0 | 28/11/2026: job CI `cai-vao-desktiny` trên GitHub cài mọi gói và plugin vào Desktiny tag `v0.4.0` rồi chạy luồng ([lần chạy 46137625759](https://github.com/Dking2007/Desktiny_expansion_pack/actions/runs/46137625759)): 6 đạt, 2 bỏ qua (B1, B8: hai lỗi Desktiny đã sửa sau 0.4.0); với Desktiny `main` (bản sẽ phát hành 0.5.0) chạy đủ trên máy; cùng ngày duyệt tay một hồ sơ Một cửa trên bản Desktiny dựng từ `main`, hồ sơ đóng đúng |
 
 > Chưa có bản phát hành trên GitHub (bản đầu dự kiến `v1.0.0`). Hiện lấy các tệp `.zip` bằng cách đóng gói từ mã nguồn,
 > xem mục [Đóng gói](#đóng-gói).
@@ -140,7 +140,7 @@ flowchart LR
 
 </details>
 
-**Yêu cầu:** Desktiny **3.1.0** trở lên (bản 3.0.0 chưa cài được plugin `.zip` và bỏ qua các tuỳ biến đăng nhập
+**Yêu cầu:** Desktiny **0.4.0** trở lên (bản 0.3.0 chưa cài được plugin `.zip` và bỏ qua các tuỳ biến đăng nhập
 mới); Python 3.11+ để đóng gói; Docker cho máy chủ plugin kết nối.
 
 ## Giao diện
@@ -206,7 +206,7 @@ gợi ý và những gì cần sửa trước khi dùng thật. Tên cơ quan tr
 <sub>*Thiết bị gửi số đo vượt ngưỡng; plugin ghi sự cố và luồng tạo hồ sơ sự cố giao người phụ trách (dữ liệu mẫu giả).*</sub>
 </p>
 
-Số đo trên biểu đồ là số mẫu, theo cách chạy của `scripts/gia_lap_cam_bien.py`. Với Desktiny 3.1.0, bước chủ luồng
+Số đo trên biểu đồ là số mẫu, theo cách chạy của `scripts/gia_lap_cam_bien.py`. Với Desktiny 0.4.0, bước chủ luồng
 trình hồ sơ nháp còn lỗi B8 (xem [Giới hạn](#giới-hạn)). Chi tiết: [Vận hành](expansion/van-hanh/README.md),
 [Quản trị dữ liệu](expansion/quan-tri-du-lieu/README.md).
 
@@ -376,7 +376,7 @@ Chi tiết và nguồn: [THIRD_PARTY.md](THIRD_PARTY.md), [NOTICE](NOTICE). Mọ
   khi dùng với dữ liệu thật.
 - **Ký số** là chữ ký mô phỏng bằng HMAC, không phải chữ ký số có giá trị pháp lý.
 - Quy chế, thủ tục, thời hạn, ngày lễ và mức tiền trong các bản mẫu chỉ để minh hoạ.
-- **Với Desktiny 3.1.0** còn hai lỗi phía Desktiny, đã sửa ở nhánh `tich-hop/olp-2026-11-28` (bản phát hành sau 3.1.0):
+- **Với Desktiny 0.4.0** còn hai lỗi phía Desktiny, đã sửa ở nhánh `tich-hop/olp-2026-11-28` (bản phát hành sau 0.4.0):
   - Hồ sơ của các quy trình trong gói (kết thúc bằng bước thông báo, không có bước Kết thúc) kẹt ở “Đang xử lý” sau
     bước duyệt cuối (B1).
   - Chủ hồ sơ không trình được hồ sơ do bước **Tạo hồ sơ** của luồng tạo ra, nên sổ tiếp nhận trực tuyến không gắn được
@@ -411,7 +411,7 @@ docs/                   hướng dẫn tự tạo bản mở rộng; images/ (ba
 
 Không có `make` (Windows): `set PYTHONPATH=lib` rồi `python -m pytest -q tests --ignore=tests/desktiny`;
 `node --test tests/js/*.test.mjs`. Trong VS Code: tác vụ “Kiểm thử”. CI chạy lint, test, test-js, đóng gói, và cài thử
-vào Desktiny `v3.1.0`.
+vào Desktiny `v0.4.0`.
 
 ### Chạy thử một plugin
 

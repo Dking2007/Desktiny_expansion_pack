@@ -7,7 +7,7 @@ SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
 
 # Bản mẫu: Văn thư – điều hành
 
-> Gói `vn.mo-rong.van-thu` **1.1.1** · **1** plugin riêng + **3** dùng chung · Cần Desktiny **3.1.0** trở lên · Giấy phép Apache-2.0
+> Gói `vn.mo-rong.van-thu` **1.1.1** · **1** plugin riêng + **3** dùng chung · Cần Desktiny **0.4.0** trở lên · Giấy phép Apache-2.0
 
 <p align="center">
   <img src="anh/dang-nhap.webp" alt="Trang đăng nhập Điều hành và văn thư cơ quan" width="49%">

@@ -183,7 +183,7 @@ def test_a_dossier_flow_without_an_ending_is_reported_but_still_built(tmp_path, 
     ends_on_notify = {"graph": {"nodes": [{"id": "t", "type": "trigger"}, {"id": "a", "type": "approval"}, {"id": "n", "type": "notify", "label": "Báo"}],
                                 "edges": [{"source": "t", "target": "a"}, {"source": "a", "target": "n"}]}}
     notes = dong_goi.flow_notes(ends_on_notify)
-    assert len(notes) == 1 and "Báo" in notes[0] and "3.1.0" in notes[0]
+    assert len(notes) == 1 and "Báo" in notes[0] and "0.4.0" in notes[0]
     finished = {"graph": {"nodes": [*ends_on_notify["graph"]["nodes"], {"id": "x", "type": "finish"}],
                           "edges": [*ends_on_notify["graph"]["edges"], {"source": "n", "target": "x"}]}}
     assert dong_goi.flow_notes(finished) == []

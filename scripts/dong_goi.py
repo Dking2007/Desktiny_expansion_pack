@@ -222,14 +222,14 @@ ENDS = {"finish", "approval"}
 def flow_notes(process: dict) -> list[str]:
     """Paths of a dossier process that end on something other than a finish (or approval) step.
 
-    Not an error: Desktiny 3.2.0 and later close such a dossier on the last decision taken ("kết thúc ngầm"). But
-    Desktiny 3.1.0 leaves it "đang xử lý", and an explicit finish shows the ending on the canvas, so it is reported.
+    Not an error: Desktiny 0.5.0 and later close such a dossier on the last decision taken ("kết thúc ngầm"). But
+    Desktiny 0.4.0 leaves it "đang xử lý", and an explicit finish shows the ending on the canvas, so it is reported.
     """
     graph = process.get("graph") or {}
     outgoing = {edge.get("source") for edge in graph.get("edges", [])}
     return [
         f"Bước “{node.get('label') or node.get('id')}” ({node.get('type')}) là điểm cuối, không có bước Kết thúc. "
-        "Desktiny 3.2.0 trở lên tự kết thúc hồ sơ theo quyết định cuối; 3.1.0 để hồ sơ ở “đang xử lý”. Nên thêm "
+        "Desktiny 0.5.0 trở lên tự kết thúc hồ sơ theo quyết định cuối; 0.4.0 để hồ sơ ở “đang xử lý”. Nên thêm "
         "bước Kết thúc."
         for node in graph.get("nodes", [])
         if node.get("id") not in outgoing and node.get("type") not in ENDS | {"trigger"}
@@ -370,7 +370,7 @@ def ask() -> list[str]:
 def guide(built: list[tuple[str, str, str]], host: str | None, services: list[str]) -> str:
     """HUONG-DAN-CAI.txt: each file and where it goes, in the order to install them."""
     lines = ["BỘ MỞ RỘNG DESKTINY — CÁC TỆP CẦN CÀI", "=" * 40, "",
-             "Cần Desktiny 3.1.0 trở lên (API plugin bản 2, cài plugin bằng tệp .zip).", "",
+             "Cần Desktiny 0.4.0 trở lên (API plugin bản 2, cài plugin bằng tệp .zip).", "",
              "Mỗi thư mục là một bản mở rộng. Cài gói giao diện trước, rồi plugin:",
              "  goi-*.zip     Quản trị › Gói giao diện › Tải gói lên (.zip) → xem trước → cài → Dùng giao diện này",
              "  plugin-*.zip  Quản trị › Plugin › Cài plugin → chọn tệp .zip → Duyệt quyền", ""]  # fmt: skip

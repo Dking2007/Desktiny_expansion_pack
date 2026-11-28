@@ -11,7 +11,7 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 
 ## [Unreleased]
 
-Bản phát hành đầu tiên, dự kiến **1.0.0**. Cần Desktiny **3.1.0** trở lên; hai luồng cần bản sửa của Desktiny chưa
+Bản phát hành đầu tiên, dự kiến **1.0.0**. Cần Desktiny **0.4.0** trở lên; hai luồng cần bản sửa của Desktiny chưa
 phát hành (xem Tương thích bên dưới).
 
 ### Added
@@ -38,12 +38,12 @@ phát hành (xem Tương thích bên dưới).
   người xem mở được; Tiếp nhận và Cảm biến giữ sự kiện trong hàng chờ, gửi lại khi Desktiny lỗi; container chạy bằng
   người dùng thường, hệ tệp chỉ đọc.
 - **Kiểm thử và CI**: test máy chủ plugin với Desktiny giả, test đóng gói, test trang (Node), test cài thật vào
-  Desktiny (`tests/desktiny`, chạy trong CI với Desktiny `v3.1.0`).
+  Desktiny (`tests/desktiny`, chạy trong CI với Desktiny `v0.4.0`).
 - **Tài liệu**: README tiếng Việt và tiếng Anh (banner, sơ đồ động, ảnh màn hình, GIF), hướng dẫn tự tạo bản mở rộng,
   CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, mẫu issue và PR.
 
 ### Tương thích
-- Desktiny 3.1.0: cài và chạy được mọi gói, plugin. Hai luồng cần bản sửa của Desktiny sau 3.1.0 (chờ phát hành ở
-  3.2.0): chủ hồ sơ trình được hồ sơ do luồng tạo (luồng cảm biến → hồ sơ sự cố; sổ tiếp nhận gắn mã hồ sơ), và hồ sơ
+- Desktiny 0.4.0: cài và chạy được mọi gói, plugin. Hai luồng cần bản sửa của Desktiny sau 0.4.0 (chờ phát hành ở
+  0.5.0): chủ hồ sơ trình được hồ sơ do luồng tạo (luồng cảm biến → hồ sơ sự cố; sổ tiếp nhận gắn mã hồ sơ), và hồ sơ
   không kẹt khi quy trình kết thúc bằng thông báo (các gói mẫu đã có bước Kết thúc nên không bị ảnh hưởng). Test cài thật
-  tự bỏ qua hai ca này, kèm lý do, khi chạy với 3.1.0.
+  tự bỏ qua hai ca này, kèm lý do, khi chạy với 0.4.0.

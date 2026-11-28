@@ -301,12 +301,12 @@ def test_an_online_request_starts_a_flow_that_creates_the_dossier(world, tmp_pat
     desktiny_plugins.use_transport(None)
 
 
-# Desktiny before fix/ho-so-do-luong-tao (3.1.0) leaves a flow's dossier unreadable by its owner: handing it in is a 404.
+# Desktiny before fix/ho-so-do-luong-tao (0.4.0) leaves a flow's dossier unreadable by its owner: handing it in is a 404.
 # The fix added no new name to look for, only the owner's grant in create_case.
 FLOW_DOSSIER_SUBMITTABLE = ".grant(" in inspect.getsource(desktiny_flow_actions.create_case)
 
 
-@pytest.mark.skipif(not FLOW_DOSSIER_SUBMITTABLE, reason="Desktiny này chưa có bản sửa “hồ sơ do luồng tạo trình được” (3.1.0).")
+@pytest.mark.skipif(not FLOW_DOSSIER_SUBMITTABLE, reason="Desktiny này chưa có bản sửa “hồ sơ do luồng tạo trình được” (0.4.0).")
 def test_the_intake_register_links_the_dossier_once_it_is_handed_in(world, tmp_path):  # noqa: F811
     intake, director, detail = online_request_dossier(world, tmp_path)
     # B8: the flow's draft belongs to the flow's author and is not in the register yet (no event says it was made);
@@ -416,7 +416,7 @@ def test_a_sensor_past_its_threshold_becomes_an_incident_dossier_for_the_configu
 
 
 @pytest.mark.skipif(not hasattr(desktiny_automations, "ending_outcome"),
-                    reason="Desktiny này chưa có bản sửa B1 (nhánh hết bước thì hồ sơ kết thúc); 3.1.0 còn kẹt hồ sơ.")
+                    reason="Desktiny này chưa có bản sửa B1 (nhánh hết bước thì hồ sơ kết thúc); 0.4.0 còn kẹt hồ sơ.")
 def test_a_pack_dossier_whose_flow_ends_with_a_notice_closes_once_approved(world):  # noqa: F811
     """B1: the packs end their processes with a notice ("Báo người nộp"), not an ending step; the dossier must still
     close after the last approval instead of staying "đang xử lý" for good."""

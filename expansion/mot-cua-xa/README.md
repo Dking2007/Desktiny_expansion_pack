@@ -7,7 +7,7 @@ SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
 
 # Bản mẫu: Một cửa cấp xã
 
-> Gói `vn.mo-rong.mot-cua-xa` **1.2.1** · **5** plugin riêng · Cần Desktiny **3.1.0** trở lên · Giấy phép Apache-2.0
+> Gói `vn.mo-rong.mot-cua-xa` **1.2.1** · **5** plugin riêng · Cần Desktiny **0.4.0** trở lên · Giấy phép Apache-2.0
 
 <p align="center">
   <img src="anh/dang-nhap.webp" alt="Trang đăng nhập của cán bộ" width="49%">
@@ -162,7 +162,7 @@ Cài theo [hướng dẫn chung](../../README.md#cài-vào-desktiny), với các
 - **Đọc giấy tờ** chỉ đọc được lớp chữ. Với ảnh quét, cần dùng ứng dụng quét có nhận dạng chữ rồi dán nội dung vào.
   Mọi giá trị đều cần cán bộ kiểm tra trước khi ghi.
 - **Kiến thức** trong `packs/mot-cua-xa/knowledge/` là mẫu, cần đối chiếu với văn bản hiện hành.
-- Với Desktiny 3.1.0, chủ hồ sơ chưa trình được hồ sơ do bước **Tạo hồ sơ** của luồng tạo ra (Core chưa cấp quyền
+- Với Desktiny 0.4.0, chủ hồ sơ chưa trình được hồ sơ do bước **Tạo hồ sơ** của luồng tạo ra (Core chưa cấp quyền
   bản ghi cho người đó), và hồ sơ của các thủ tục kẹt ở “Đang xử lý” sau bước ký. Cả hai đã sửa ở Desktiny nhánh
   `tich-hop/olp-2026-11-28`: hồ sơ do luồng tạo trình được, khi trình thì sổ tiếp nhận gắn mã hồ sơ (trước đó sổ ghi
   “Chưa trình hồ sơ”); hồ sơ đóng sau bước duyệt cuối.

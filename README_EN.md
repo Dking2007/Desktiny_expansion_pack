@@ -22,7 +22,7 @@ Theme packs and plugins for HR, commune one-stop service, records office, equipm
 <a href="LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue"></a>
 <a href="https://github.com/Dking2007/Desktiny_expansion_pack/actions/workflows/ci.yml"><img alt="CI on main" src="https://github.com/Dking2007/Desktiny_expansion_pack/actions/workflows/ci.yml/badge.svg?branch=main"></a>
 <a href="https://github.com/Dking2007/Desktiny_expansion_pack/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/Dking2007/Desktiny_expansion_pack?label=release"></a>
-<img alt="Requires Desktiny 3.1.0 or later" src="https://img.shields.io/badge/requires%20Desktiny-%E2%89%A5%203.1.0-informational">
+<img alt="Requires Desktiny 0.4.0 or later" src="https://img.shields.io/badge/requires%20Desktiny-%E2%89%A5%200.4.0-informational">
 </p>
 
 <p align="center">
@@ -39,7 +39,7 @@ Theme packs and plugins for HR, commune one-stop service, records office, equipm
 
 | Expansion Pack | Minimum Desktiny | Tested |
 |---|---|---|
-| 1.0.0 (not released yet) | 3.1.0 | 28 Nov 2026: the GitHub CI job `cai-vao-desktiny` installs every pack and plugin into Desktiny tag `v3.1.0` and runs the flows ([run 46137625759](https://github.com/Dking2007/Desktiny_expansion_pack/actions/runs/46137625759)): 6 passed, 2 skipped (B1, B8: two Desktiny bugs fixed after 3.1.0); against Desktiny `main` (to be released as 3.2.0) all pass locally; the same day a One-stop dossier was approved by hand on a Desktiny built from `main` and closed as expected |
+| 1.0.0 (not released yet) | 0.4.0 | 28 Nov 2026: the GitHub CI job `cai-vao-desktiny` installs every pack and plugin into Desktiny tag `v0.4.0` and runs the flows ([run 46137625759](https://github.com/Dking2007/Desktiny_expansion_pack/actions/runs/46137625759)): 6 passed, 2 skipped (B1, B8: two Desktiny bugs fixed after 0.4.0); against Desktiny `main` (to be released as 0.5.0) all pass locally; the same day a One-stop dossier was approved by hand on a Desktiny built from `main` and closed as expected |
 
 > There is no GitHub release yet (the first one is planned as `v1.0.0`). For now, get the `.zip` files by building from source, see
 > [Packaging](#packaging). Most documents linked below are in Vietnamese.
@@ -142,7 +142,7 @@ flowchart LR
 
 </details>
 
-**Requirements:** Desktiny **3.1.0** or later (3.0.0 cannot install plugin `.zip` files and ignores the newer login
+**Requirements:** Desktiny **0.4.0** or later (0.3.0 cannot install plugin `.zip` files and ignores the newer login
 customisations); Python 3.11+ for packaging; Docker for connected plugin servers.
 
 ## Screens
@@ -209,8 +209,8 @@ the samples are made up; regulations, deadlines and amounts are illustrations on
 <sub>*A device sends a reading above the threshold; the plugin logs an incident and a flow creates an incident case for the person in charge (fake sample data).*</sub>
 </p>
 
-The readings in the chart are samples, in the style of `scripts/gia_lap_cam_bien.py`. With Desktiny 3.1.0, the flow
-owner cannot yet submit a case created by a flow (fixed after 3.1.0). Details (in Vietnamese):
+The readings in the chart are samples, in the style of `scripts/gia_lap_cam_bien.py`. With Desktiny 0.4.0, the flow
+owner cannot yet submit a case created by a flow (fixed after 0.4.0). Details (in Vietnamese):
 [Operations](expansion/van-hanh/README.md), [Data governance](expansion/quan-tri-du-lieu/README.md).
 
 ## Packaging
@@ -366,7 +366,7 @@ docs/                   build-your-own guide; images/ (banner, Desktiny logo, sc
 | `reuse lint` | Every file declares its licence | the `reuse` tool |
 
 Without `make` (Windows): `set PYTHONPATH=lib`, then `python -m pytest -q tests --ignore=tests/desktiny` and
-`node --test tests/js/*.test.mjs`. CI runs lint, tests, JS tests, packaging, and a trial install into Desktiny `v3.1.0`.
+`node --test tests/js/*.test.mjs`. CI runs lint, tests, JS tests, packaging, and a trial install into Desktiny `v0.4.0`.
 
 Run a plugin by hand:
 

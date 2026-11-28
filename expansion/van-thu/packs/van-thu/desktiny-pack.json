@@ -6,7 +6,7 @@
   "license": "Apache-2.0",
   "authors": ["Desktiny Expansion Pack contributors"],
   "description": "Gói cho công tác văn thư và điều hành của cơ quan: giao diện chàm, từ ngữ văn thư; quy trình xử lý văn bản đến (vào sổ, lãnh đạo chỉ đạo, giao xử lý, báo cáo kết quả), ban hành văn bản đi (kiểm tra nội dung và thể thức, ký ban hành), nộp lưu hồ sơ; luồng cảnh báo quá hạn; hướng dẫn văn thư cho trợ lý AI. Dùng cùng plugin Sổ văn bản đến, Sổ văn bản (cấp số đi), Ký số, Tính hạn. Tên cơ quan là tên giả.",
-  "requires": { "desktiny": ">=0.2.0" },
+  "requires": { "desktiny": ">=0.4.0" },
   "appearance": {
     "app_name": "Văn phòng điện tử",
     "org_name": "Cơ quan Mẫu",
