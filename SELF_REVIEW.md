@@ -1,0 +1,95 @@
+<!--
+SPDX-License-Identifier: Apache-2.0
+SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
+-->
+
+# Tự rà soát PoF – Desktiny Expansion Pack – OLP PMNM 2026
+
+| | |
+|---|---|
+| Bản được rà | `main` `eb59b8b`, trước bản phát hành đầu `v1.0.0` |
+| Lần rà | **29/11/2026** (lần 1) |
+| Người rà | Mỗi mục do thành viên phụ trách chạy lại và ký ở [mục 6](#6-phân-công-rà-lại-và-ký) |
+| Cách rà lại | Kịch bản chung của nhóm: [KICH_BAN.md](https://github.com/Dking2007/DXOS_Desktiny/blob/main/docs/tu-ra-soat/KICH_BAN.md) (mục 5) và [mẫu ghi kết quả](https://github.com/Dking2007/DXOS_Desktiny/blob/main/docs/tu-ra-soat/MAU.md) |
+| Sản phẩm chính | [Desktiny](https://github.com/Dking2007/DXOS_Desktiny) (có `SELF_REVIEW.md` riêng); bản chạy trực tuyến <https://desktiny.cloud/> |
+
+> Bản khai trung thực. Mỗi dòng "Đã kiểm" ghi ngày, commit và lệnh đã chạy; "Chưa kiểm" là việc còn mở, có người
+> chịu trách nhiệm ở mục 4. Lượt sau thêm dòng mới, không xóa dòng cũ.
+
+## 1. Giấy phép
+
+- Giấy phép: **Apache-2.0** ([LICENSE](LICENSE), [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt), [NOTICE](NOTICE)).
+  Ảnh và tài liệu: CC-BY-4.0 ([LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt)). Phông chữ đi kèm: OFL-1.1
+  ([LICENSES/OFL-1.1.txt](LICENSES/OFL-1.1.txt), bản đầy đủ cạnh phông trong `sdk/phong-chu/`).
+- Tệp mã có header SPDX; tệp không chèn được chú thích (JSON, ảnh, Markdown) khai trong [REUSE.toml](REUSE.toml).
+- **Đã kiểm 29/11 (`main`):** `reuse lint` trên `git archive` (không qua `core.autocrlf`): **230/230** tệp có bản
+  quyền và giấy phép, đạt REUSE 3.3. Repo đã đăng ký với REUSE API (huy hiệu trên README hiện sau khi xác nhận e-mail).
+- **Chưa kiểm**: ScanCode.
+
+## 2. Thành phần bên ngoài
+
+Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
+
+| Thành phần | Giấy phép | Cách dùng |
+|---|---|---|
+| `desktiny-plugin` (SDK Python của Desktiny) | Apache-2.0 | **Phụ thuộc**, cài từ mã nguồn Desktiny theo [requirements.txt](requirements.txt) (từ #5, trước đó chép vào repo) |
+| `sdk/desktiny-plugin-sdk.js` (SDK trang của Desktiny) | Apache-2.0 | **Chép vào repo**: trang plugin chạy trong iframe cô lập nên mỗi gói tự mang SDK |
+| Be Vietnam Pro, Source Sans 3 (`sdk/phong-chu/`) | OFL-1.1 | **Chép vào repo**: bản tập con latin, vietnamese; giữ thông báo bản quyền |
+| pytest, ruff | MIT | chỉ để kiểm thử, cài lúc chạy, không vào bản phân phối |
+
+- Đã kiểm 29/11: không có `vendor/`, `node_modules/` hay thư viện của bên khác ngoài hai mục chép ở trên.
+- Hai mục chép vào repo có thể bị coi là "đính kèm gói dự án khác" (tiêu chí 5). Đang đánh giá cách lấy lúc đóng gói
+  thay vì commit: [#8](https://github.com/Dking2007/Desktiny_expansion_pack/issues/8).
+
+## 3. Đóng gói từ mã nguồn, phát hành, tài liệu
+
+- Đóng gói: `build.sh` / `build.bat` / `make dist` gọi `scripts/dong_goi.py`, kiểm manifest như Desktiny rồi ghi
+  `.zip` vào `dist/`; `--host` đổi địa chỉ máy chủ plugin khi cài lên máy thật. Cài vào Desktiny bằng giao diện Quản
+  trị, không sửa mã Desktiny (README, mục Cài vào Desktiny).
+- **Đã kiểm 29/11 (`eb59b8b`, Windows 11, Python 3.13, Node 24):** `ruff check .` sạch; `pytest -q tests
+  --ignore=tests/desktiny` 86 đạt; `node --test tests/js/*.test.mjs` 8/8; `scripts/dong_goi.py` đóng được 19 tệp (5 bản
+  mở rộng và máy chủ plugin với 9 plugin kết nối).
+- Đã kiểm 28/11: job CI `cai-vao-desktiny` cài mọi gói và plugin vào Desktiny tag `v0.4.0` rồi chạy luồng (6 đạt,
+  2 bỏ qua vì cần bản sửa của Desktiny 0.5.0).
+- CI GitHub ([ci.yml](.github/workflows/ci.yml)): job `test` (lint, pytest, test JS, đóng gói) và
+  `cai-vao-desktiny` xanh trên `main`.
+- Phát hành: **chưa có Release**. Bản đầu `v1.0.0` chờ Desktiny `v0.5.0`; workflow [release.yml](.github/workflows/release.yml)
+  kiểm số phiên bản (`scripts/kiem_phien_ban.py`) rồi đính kèm mã nguồn `.tar.gz`, gói cài `.tar.gz` (chứa các `.zip`)
+  và `SHA256SUMS`. Theo dõi:
+  [#7](https://github.com/Dking2007/Desktiny_expansion_pack/issues/7), milestone [1.0.0](https://github.com/Dking2007/Desktiny_expansion_pack/milestone/1).
+- Tài liệu: [README.md](README.md), [README_EN.md](README_EN.md), [CHANGELOG.md](CHANGELOG.md) (Keep a Changelog,
+  SemVer), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md),
+  README riêng cho từng bản trong `expansion/`, mẫu issue và PR trong `.github/`.
+- Giao tiếp: [Issues](https://github.com/Dking2007/Desktiny_expansion_pack/issues) (từ 29/11, có nhãn và milestone);
+  6 PR đã merge ([danh sách](https://github.com/Dking2007/Desktiny_expansion_pack/pulls?q=is%3Apr)).
+- **Chưa kiểm**: cài các `.zip` từ một Release thật (chưa có Release).
+
+## 4. Rủi ro còn lại và cách xử lý
+
+| Rủi ro | Mức | Việc cần làm | Người | Hạn |
+|---|---|---|---|---|
+| Chưa có Release (tiêu chí 3, 5 điểm) | Cao | Phát hành `v1.0.0` ngay sau Desktiny `v0.5.0` ([#7](https://github.com/Dking2007/Desktiny_expansion_pack/issues/7)) | Dking2007 | 03/12 |
+| `requirements.txt` ghim một commit Desktiny, chưa phải tag | Trung bình | Đổi sang tag `v0.5.0` trong [#7](https://github.com/Dking2007/Desktiny_expansion_pack/issues/7) | Mai1174 | 03/12 |
+| SDK trang và phông chữ chép vào repo (tiêu chí 5) | Trung bình | Thử lấy lúc đóng gói, hoặc ghi rõ lý do ([#8](https://github.com/Dking2007/Desktiny_expansion_pack/issues/8)) | Raphael-Fug | 03/12 |
+| Hai luồng cần bản sửa của Desktiny sau 0.4.0 | Thấp | Hết khi dùng Desktiny 0.5.0; job `cai-vao-desktiny` phải 8/8 | Mai1174 | 03/12 |
+
+## 5. Đối chiếu tiêu chí PoF
+
+| Tiêu chí (tối đa) | Lỗi bị trừ theo thể lệ | Bằng chứng | Trạng thái |
+|---|---|---|---|
+| 1. Quản lý mã nguồn (5) | không web viewer, không truy cập mở, không thực sự dùng | Kho công khai; commit không tính merge: Dking2007 32, Mai1174 29, Raphael-Fug 10 (29/11); PR #1–#6 | Đạt |
+| 2. Giấy phép OSI (10) | thiếu giấy phép từng tệp; không tương thích; thiếu thông báo mục đích; thiếu toàn văn | Apache-2.0, `reuse lint` 230/230, toàn văn trong `LICENSES/`, NOTICE; README mục Giấy phép | Đạt |
+| 3. Release (5) | không có; không theo phiên bản; định dạng không mở | SemVer, workflow phát hành sẵn | **Chưa có Release** (#7) |
+| 4. Biên dịch từ mã nguồn (10) | thiếu hướng dẫn; công cụ đóng; không cấu hình được | README mục Đóng gói; `build.sh`, `build.bat`, `make dist`; `--host`, chọn gói qua `CHON` | Đạt |
+| 5. Thư viện, gói đính kèm (10) | đính kèm gói dự án khác; sửa mã gói đính kèm | SDK Python là phụ thuộc; SDK trang và phông chữ chép nguyên văn, không sửa, ghi trong THIRD_PARTY | Cần quyết (#8) |
+| 6. Tài liệu, giao tiếp (10) | thiếu bug tracker; thiếu changelog; thiếu README | README hai thứ tiếng, CHANGELOG, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT; Issues có nhãn, milestone | Đạt |
+
+## 6. Phân công rà lại và ký
+
+| Thành viên | Mục phụ trách | Lần 1 (trước 01/12) | Lần 2 (03/12, sau `v1.0.0`) |
+|---|---|---|---|
+| Dking2007 | 1 Giấy phép · 3 Phát hành · CI | ________ | ________ |
+| Mai1174 | 3 Đóng gói, cài vào Desktiny · gói giao diện, plugin kết nối · `requirements.txt` | ________ | ________ |
+| Raphael-Fug | 2 Thành phần bên ngoài (#8) · plugin đóng gói · ảnh chụp trong README | ________ | ________ |
+
+Chúng tôi đã tự rà soát và khai báo trung thực theo thể lệ OLP PMNM 2026.
