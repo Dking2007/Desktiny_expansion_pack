@@ -21,6 +21,7 @@ Theme packs and plugins for HR, commune one-stop service, records office, equipm
 <p align="center">
 <a href="LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue"></a>
 <a href="https://github.com/Dking2007/Desktiny_expansion_pack/actions/workflows/ci.yml"><img alt="CI on main" src="https://github.com/Dking2007/Desktiny_expansion_pack/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+<a href="https://api.reuse.software/info/github.com/Dking2007/Desktiny_expansion_pack"><img alt="REUSE" src="https://api.reuse.software/badge/github.com/Dking2007/Desktiny_expansion_pack"></a>
 <a href="https://github.com/Dking2007/Desktiny_expansion_pack/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/Dking2007/Desktiny_expansion_pack?label=release"></a>
 <img alt="Requires Desktiny 0.4.0 or later" src="https://img.shields.io/badge/requires%20Desktiny-%E2%89%A5%200.4.0-informational">
 </p>
