@@ -80,6 +80,27 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
   link ngoài chưa kiểm.
 - **Chưa kiểm**: cài các plugin `.zip` tải từ Release lên một Desktiny 0.5.0 mới (CI `cai-vao-desktiny` đã cài bản
   dựng từ cùng mã vào `v0.5.0`, 8/8).
+- **Đã kiểm 29/11 (tag `v1.0.0` `0c90b0e`, Mai1174; Ubuntu 22.04, Docker 29.8, Python 3.13.5, Node 22, clone mới):**
+  `ruff check .` sạch; `PYTHONPATH=lib pytest -q tests --ignore=tests/desktiny` **89 đạt**; `node --test
+  tests/js/*.test.mjs` **8/8**; `python scripts/dong_goi.py` đóng **19** tệp `.zip` (chạy đúng lệnh của `make lint`,
+  `make test`, `make dist` vì máy rà không có `make`); `kiem_phien_ban.py --tag v1.0.0` đạt (15 gói và plugin);
+  `reuse lint` trên `git archive` đạt REUSE 3.3. Tải lại hai tệp của Release, `sha256sum -c SHA256SUMS` **OK**.
+- **Đã kiểm 29/11 (cài từ Release lên Desktiny `v0.5.1` sạch, Mai1174):** Compose profile `workspace` trên máy Linux,
+  `bootstrap.py` mới, `seed.py`, `seed_demo.py`. Bằng tài khoản `director`, qua đúng API của trang Quản trị:
+  gói `goi-mot-cua-xa-1.2.1` cài và bật (201); `plugin-so-van-ban-1.1.0`, `plugin-ky-so-1.1.0` xem trước (200), cài
+  (201), duyệt quyền (200, nhận token và khoá ký một lần, chép vào `deploy/.env`); khai người được phân công (200).
+  Máy chủ plugin dựng từ `may-chu-plugin-1.0.0.zip` (`so-van-ban`, `ky-so`). Kết quả trên trang hồ sơ thật:
+  - người **không** được phân công bấm Cấp số → máy chủ plugin trả **403**; người được phân công → **200**, số
+    `1/UBND`, trường `so_van_ban` ghi vào hồ sơ;
+  - người lập hồ sơ (không được phân công) ký → **403** "Bạn không được phân công làm việc này."; người được phân
+    công đặt PIN, ký → **200** "Đã ký 1 tệp", có mã xác nhận, phiếu xác nhận gắn vào hồ sơ; người lập tự ký hồ sơ của
+    mình → **403**.
+  - **Không chạy được như hướng dẫn trên Linux** ([#18](https://github.com/Dking2007/Desktiny_expansion_pack/issues/18)):
+    máy chủ plugin không phân giải `host.docker.internal`, Desktiny trong container không tới được `localhost:92xx`.
+    Kết quả trên có được sau khi nối tay: máy chủ plugin vào mạng `dx` của Desktiny (`DESKTINY_URL=http://gateway`),
+    `socat` chuyển `localhost:9203`, `9204` trong `workspace-api`, `workspace-worker`.
+  - Ô người được phân công cần **mã người dùng**, khai tên đăng nhập thì chính người đó bị 403; Sổ văn bản không báo
+    lý do khi từ chối ([#19](https://github.com/Dking2007/Desktiny_expansion_pack/issues/19)).
 
 ## 4. Rủi ro còn lại và cách xử lý
 
@@ -88,6 +109,8 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
 | Chưa có Release (tiêu chí 3, 5 điểm) | Đã xử lý | `v1.0.0` phát hành 29/11/2026 ngay sau Desktiny `v0.5.0` ([#7](https://github.com/Dking2007/Desktiny_expansion_pack/issues/7)) | Dking2007 | xong |
 | `requirements.txt` ghim một commit Desktiny, chưa phải tag | Đã xử lý | Đổi sang tag `v0.5.0` ([#7](https://github.com/Dking2007/Desktiny_expansion_pack/issues/7)) | Dking2007 | xong |
 | SDK trang và phông chữ chép vào repo (tiêu chí 5) | Đã xử lý | Giữ bản chép, ghi rõ lý do, nguồn, bản; test so SDK trang với Desktiny đã ghim ([#8](https://github.com/Dking2007/Desktiny_expansion_pack/issues/8)) | Raphael-Fug | xong |
+| Gói cài từ Release không nối được với Desktiny chạy bằng Docker trên Linux (`host.docker.internal`, `localhost:92xx`) | Trung bình | Thêm `extra_hosts` cho máy chủ plugin, ghi cách chạy trên một máy ([#18](https://github.com/Dking2007/Desktiny_expansion_pack/issues/18)) | Dking2007 | sau nộp |
+| Người được phân công phải khai bằng mã người dùng; Sổ văn bản không báo khi từ chối | Thấp | Nhận tên đăng nhập hoặc bộ chọn người; hiện lỗi trong khung ([#19](https://github.com/Dking2007/Desktiny_expansion_pack/issues/19)) | Mai1174 | sau nộp |
 | Hai luồng cần bản sửa của Desktiny sau 0.4.0 | Thấp | Dùng Desktiny 0.5.0; CI `cai-vao-desktiny` chạy với cả `v0.4.0` và `v0.5.0` | Mai1174 | 03/12 |
 
 ## 5. Đối chiếu tiêu chí PoF
@@ -103,10 +126,12 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
 
 ## 6. Phân công rà lại và ký
 
-| Thành viên | Mục phụ trách | Lần 1 (trước 01/12) | Lần 2 (03/12, sau `v1.0.0`) |
-|---|---|---|---|
-| Dking2007 | 1 Giấy phép · 3 Phát hành · CI | ________ | ________ |
-| Mai1174 | 3 Đóng gói, cài vào Desktiny · gói giao diện, plugin kết nối · `requirements.txt` | ________ | ________ |
-| Raphael-Fug | 2 Thành phần bên ngoài (#8) · plugin đóng gói · ảnh chụp trong README | ________ | ________ |
+Rà một lượt trên đúng tag nộp (`v1.0.0`), theo kịch bản tự rà soát của Desktiny.
+
+| Thành viên | Mục phụ trách | Đã rà trên tag nộp và ký |
+|---|---|---|
+| Dking2007 | 1 Giấy phép · 3 Phát hành · CI | ________ |
+| Mai1174 | 3 Đóng gói, cài vào Desktiny · gói giao diện, plugin kết nối · `requirements.txt` | Mai1174, 29/11/2026 |
+| Raphael-Fug | 2 Thành phần bên ngoài (#8) · plugin đóng gói · ảnh chụp trong README | ________ |
 
 Chúng tôi đã tự rà soát và khai báo trung thực theo thể lệ OLP PMNM 2026.
