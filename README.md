@@ -21,6 +21,7 @@ Gói giao diện và plugin cho nhân sự, một cửa cấp xã, văn thư, v�
 <p align="center">
 <a href="LICENSE"><img alt="Giấy phép Apache-2.0" src="https://img.shields.io/badge/gi%E1%BA%A5y%20ph%C3%A9p-Apache--2.0-blue"></a>
 <a href="https://github.com/Dking2007/Desktiny_expansion_pack/actions/workflows/ci.yml"><img alt="CI nhánh main" src="https://github.com/Dking2007/Desktiny_expansion_pack/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+<a href="https://api.reuse.software/info/github.com/Dking2007/Desktiny_expansion_pack"><img alt="REUSE" src="https://api.reuse.software/badge/github.com/Dking2007/Desktiny_expansion_pack"></a>
 <a href="https://github.com/Dking2007/Desktiny_expansion_pack/releases"><img alt="Bản phát hành mới nhất" src="https://img.shields.io/github/v/release/Dking2007/Desktiny_expansion_pack?label=phi%C3%AAn%20b%E1%BA%A3n"></a>
 <img alt="Cần Desktiny từ 0.4.0" src="https://img.shields.io/badge/c%E1%BA%A7n%20Desktiny-%E2%89%A5%200.4.0-informational">
 </p>
