@@ -28,6 +28,7 @@ Gói giao diện và plugin cho nhân sự, một cửa cấp xã, văn thư, v�
 
 <p align="center">
 <a href="https://github.com/Dking2007/DXOS_Desktiny">Sản phẩm chính</a> ·
+<a href="https://desktiny.cloud/">Bản chạy trực tuyến</a> ·
 <a href="#đóng-gói">Tải / đóng gói bản mở rộng</a> ·
 <a href="#tự-tạo-bản-mở-rộng">Tự tạo bản mở rộng</a> ·
 <a href="sdk">SDK</a>
@@ -431,6 +432,8 @@ Quy trình: mở issue (có mẫu) → nhánh `feat/<số>-<tên>` → pull requ
 [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Lỗi và đề xuất
 gửi ở [Issues](https://github.com/Dking2007/Desktiny_expansion_pack/issues); lỗ hổng gửi riêng qua
 [Security Advisory](https://github.com/Dking2007/Desktiny_expansion_pack/security/advisories/new).
+
+Tự rà soát theo tiêu chí PoF của thể lệ, kèm rủi ro còn lại và người chịu trách nhiệm: [SELF_REVIEW.md](SELF_REVIEW.md).
 
 ## Đội
 

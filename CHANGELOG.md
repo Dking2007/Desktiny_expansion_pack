@@ -41,6 +41,8 @@ phát hành (xem Tương thích bên dưới).
   Desktiny (`tests/desktiny`, chạy trong CI với Desktiny `v0.4.0`).
 - **Tài liệu**: README tiếng Việt và tiếng Anh (banner, sơ đồ động, ảnh màn hình, GIF), hướng dẫn tự tạo bản mở rộng,
   CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, mẫu issue và PR.
+- `SELF_REVIEW.md`: tự rà soát theo tiêu chí PoF của thể lệ, rủi ro còn lại có người và hạn; README có link bản chạy
+  trực tuyến <https://desktiny.cloud/>.
 
 ### Fixed
 - SDK trang plugin (`sdk/mo-rong.js`): `server('/api/…')` ghép đường dẫn vào gốc của plugin (phần trước `/ui/`)

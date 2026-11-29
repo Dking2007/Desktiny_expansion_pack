@@ -28,6 +28,7 @@ Theme packs and plugins for HR, commune one-stop service, records office, equipm
 
 <p align="center">
 <a href="https://github.com/Dking2007/DXOS_Desktiny">Main product</a> ·
+<a href="https://desktiny.cloud/">Live instance</a> ·
 <a href="#packaging">Download / build expansions</a> ·
 <a href="#build-your-own-expansion">Build your own</a> ·
 <a href="sdk">SDK</a>
@@ -387,6 +388,8 @@ once CI is green. See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY
 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) (Vietnamese). Bugs and proposals go to
 [Issues](https://github.com/Dking2007/Desktiny_expansion_pack/issues); vulnerabilities go privately through a
 [Security Advisory](https://github.com/Dking2007/Desktiny_expansion_pack/security/advisories/new).
+
+Self-review against the contest's PoF criteria, with remaining risks and owners: [SELF_REVIEW.md](SELF_REVIEW.md) (Vietnamese).
 
 ## Team
 
