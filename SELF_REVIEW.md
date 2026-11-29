@@ -24,6 +24,8 @@ SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
 - Tệp mã có header SPDX; tệp không chèn được chú thích (JSON, ảnh, Markdown) khai trong [REUSE.toml](REUSE.toml).
 - **Đã kiểm 29/11 (`main`):** `reuse lint` trên `git archive` (không qua `core.autocrlf`): **230/230** tệp có bản
   quyền và giấy phép, đạt REUSE 3.3. Repo đã đăng ký với REUSE API (huy hiệu trên README hiện sau khi xác nhận e-mail).
+- **Đã kiểm 29/11, lần 1 (Dking2007, bản clone mới `main` `e63c8e8`):** `reuse lint` trên `git archive`: **232/232** tệp,
+  đạt REUSE 3.3.
 - **Chưa kiểm**: ScanCode.
 
 ## 2. Thành phần bên ngoài
@@ -102,6 +104,11 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
   - Ô người được phân công cần **mã người dùng**, khai tên đăng nhập thì chính người đó bị 403; Sổ văn bản không báo
     lý do khi từ chối ([#19](https://github.com/Dking2007/Desktiny_expansion_pack/issues/19)).
 
+- **Đã kiểm 29/11, lần 1 (Dking2007, `e63c8e8`, Windows 11, Python 3.13.16, Node 24.21.0):** `ruff check .` sạch;
+  `pytest -q tests --ignore=tests/desktiny` 89 đạt; `node --test tests/js/*.test.mjs` 8/8; `scripts/dong_goi.py` đóng 19
+  tệp; `kiem_phien_ban.py --tag v1.0.0`: 15 gói và plugin đúng dạng; CI `main` xanh. Tải lại hai tệp của Release
+  `v1.0.0`, `SHA256SUMS` khớp cả hai.
+
 ## 4. Rủi ro còn lại và cách xử lý
 
 | Rủi ro | Mức | Việc cần làm | Người | Hạn |
@@ -128,7 +135,7 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
 
 | Thành viên | Mục phụ trách | Lần 1 (trước 01/12) | Lần 2 (03/12, sau `v1.0.0`) |
 |---|---|---|---|
-| Dking2007 | 1 Giấy phép · 3 Phát hành · CI | ________ | ________ |
+| Dking2007 | 1 Giấy phép · 3 Phát hành · CI | Dking2007, 29/11/2026 | ________ |
 | Mai1174 | 3 Đóng gói, cài vào Desktiny · gói giao diện, plugin kết nối · `requirements.txt` | Mai1174, 29/11/2026 | ________ |
 | Raphael-Fug | 2 Thành phần bên ngoài (#8) · plugin đóng gói · ảnh chụp trong README | Raphael-Fug, 29/11/2026 | ________ |
 

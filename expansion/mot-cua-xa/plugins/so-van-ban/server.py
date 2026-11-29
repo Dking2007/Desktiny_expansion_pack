@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[3] / "lib"))
 
 from desktiny_plugin import PluginError  # noqa: E402
-from mo_rong import App, HttpError, Response, Settings, Store, require_listed  # noqa: E402
+from mo_rong import App, HttpError, Response, Settings, Store, assignment, require_listed  # noqa: E402
 from mo_rong.vn import csv_cells  # noqa: E402
 
 VN = timezone(timedelta(hours=7))
@@ -207,6 +207,12 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
         if request.json().get("type") == "plugin.settings.changed":
             app.forget_settings()
         return Response(202, b"{}")
+
+
+    @app.route("GET", "/api/quan-tri/phan-cong", admin=True)
+    def assigned_people(request):
+        """Who `nguoi_cap_so` lists, by name, and the directory to copy ids from."""
+        return assignment(app, request, "nguoi_cap_so")
 
     return app
 
