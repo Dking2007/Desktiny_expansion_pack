@@ -287,6 +287,9 @@ Open `dist/HUONG-DAN-CAI.txt` for the exact files and order. In general:
    key** exactly once; copy them into `deploy/.env` (`<NAME>_TOKEN`, `<NAME>_SECRET`) and re-run `docker compose … up -d`.
 5. **Configure:** each plugin has a **Cấu hình** button on the Plugin page (per-agency settings; secret fields are
    encrypted).
+   Before use, list the **assigned people** (user ids, comma separated): *Sổ văn bản* → who may issue numbers,
+   *Ký số* → who may sign when the step names no signer, *Tiền lương và KPI* → who sets the final KPI score. An empty
+   list lets nobody do it (error "Quản trị chưa khai người được phân công").
 
 ## Build your own expansion
 

@@ -9,7 +9,7 @@ from conftest import call, signed
 
 
 def setup(desktiny):
-    desktiny.settings = {"khoa_ky": "khoa-cua-co-quan-rat-dai"}
+    desktiny.settings["khoa_ky"] = "khoa-cua-co-quan-rat-dai"
     desktiny.cases["hs-1"] = {"id": "hs-1", "code": "HS-000001", "title": "Giấy xác nhận tình trạng hôn nhân", "payload": {}}
     desktiny.files["tep-1"] = ("hs-1", "giay-xac-nhan.pdf", b"%PDF-1.4 noi dung")
 
@@ -91,3 +91,12 @@ def test_signing_needs_the_assigned_people_and_never_the_dossiers_own_owner(make
     assert own.status == 403 and own.data["error"] == "forbidden"
     del desktiny.cases["hs-1"]["owner"]
     assert call(app, "POST", "/api/ho-so/hs-1/ky", {"pin": "246810"}, "phien-binh").status == 200
+
+
+def test_an_empty_list_lets_nobody_sign_without_a_named_signer(make_app, desktiny):
+    setup(desktiny)
+    desktiny.settings["nguoi_duoc_ky"] = ""
+    app = make_app("ky-so")
+    call(app, "POST", "/api/pin", {"pin": "246810"}, "phien-binh")
+    refused = call(app, "POST", "/api/ho-so/hs-1/ky", {"pin": "246810"}, "phien-binh")
+    assert refused.status == 403 and refused.data["error"] == "not_assigned"

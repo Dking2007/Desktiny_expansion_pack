@@ -39,7 +39,9 @@ class FakeDesktiny:
         # session token -> (user id, slot)
         self.sessions = {"phien-an": ("u-an", "page"), "phien-binh": ("u-binh", "page"),
                          "phien-qt": ("u-admin", "admin.page")}  # fmt: skip
-        self.settings: dict = {}
+        # Everyone in the test organisation is assigned; an empty list refuses everyone (tested per plugin).
+        everyone = "u-an, u-binh, u-admin"
+        self.settings: dict = {"nguoi_duoc_ky": everyone, "nguoi_cap_so": everyone, "nguoi_cham_kpi": everyone}
         self.cases: dict[str, dict] = {}
         self.files: dict[str, tuple[str, str, bytes]] = {}  # file id -> (case id, name, bytes)
         self.calls: list[tuple] = []

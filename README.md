@@ -323,6 +323,10 @@ Cổng và biến của từng plugin có trong README của bản mẫu. Nếu 
 Ở trang **Plugin**, mỗi plugin có nút **Cấu hình** (cài đặt theo cơ quan; ô bí mật được mã hoá). Plugin có trang
 quản trị thì mở từ nút tương ứng trên dòng plugin.
 
+Trước khi dùng, khai **người được phân công** (mã người dùng, cách nhau bằng dấu phẩy): *Sổ văn bản* → người được cấp
+số, *Ký số* → người được ký khi bước không chỉ định người ký, *Tiền lương và KPI* → người chấm KPI cuối. Để trống thì
+không ai làm được việc đó (trả lỗi “Quản trị chưa khai người được phân công”).
+
 ## Tự tạo bản mở rộng
 
 Không cần làm tất cả. Phần lớn nhu cầu chỉ cần gói giao diện, mà không phải viết dòng mã nào. Chỉ thêm plugin khi

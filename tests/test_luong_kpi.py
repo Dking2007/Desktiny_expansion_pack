@@ -128,3 +128,12 @@ def test_only_the_assigned_people_may_set_the_final_kpi_score_when_a_list_is_set
     refused = call(app, "POST", "/api/kpi/hs-3", {"scores": scores}, "phien-binh")
     assert refused.status == 403 and refused.data["error"] == "forbidden"
     assert call(app, "POST", "/api/kpi/hs-3", {"scores": scores}, "phien-qt").status == 200
+
+
+def test_an_empty_list_lets_nobody_set_the_final_kpi_score(make_app, desktiny):
+    desktiny.settings = {"nguoi_cham_kpi": ""}
+    app = make_app("luong-kpi")
+    desktiny.cases["hs-3"] = {"id": "hs-3", "title": "KPI", "owner": {"id": "u-an"}, "payload": {}}
+    criteria = call(app, "GET", "/api/kpi/hs-3", session="phien-qt").data["criteria"]
+    refused = call(app, "POST", "/api/kpi/hs-3", {"scores": {str(c["id"]): 80 for c in criteria}}, "phien-qt")
+    assert refused.status == 403 and refused.data["error"] == "not_assigned"
