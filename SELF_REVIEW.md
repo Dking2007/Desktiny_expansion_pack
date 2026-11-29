@@ -33,13 +33,20 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
 | Thành phần | Giấy phép | Cách dùng |
 |---|---|---|
 | `desktiny-plugin` (SDK Python của Desktiny) | Apache-2.0 | **Phụ thuộc**, cài từ mã nguồn Desktiny theo [requirements.txt](requirements.txt) (từ #5, trước đó chép vào repo) |
-| `sdk/desktiny-plugin-sdk.js` (SDK trang của Desktiny) | Apache-2.0 | **Chép vào repo**: trang plugin chạy trong iframe cô lập nên mỗi gói tự mang SDK |
-| Be Vietnam Pro, Source Sans 3 (`sdk/phong-chu/`) | OFL-1.1 | **Chép vào repo**: bản tập con latin, vietnamese; giữ thông báo bản quyền |
+| `sdk/desktiny-plugin-sdk.js` (SDK trang của Desktiny) | Apache-2.0 | **Chép nguyên văn** từ `packages/plugin-sdk/desktiny-plugin-sdk.js`, Desktiny tag `v0.5.0` ghim trong `requirements.txt` (trùng `v0.5.1`) |
+| Be Vietnam Pro, Source Sans 3 (`sdk/phong-chu/`) | OFL-1.1 | **Chép nguyên văn** từ `files/` của `@fontsource/be-vietnam-pro` 5.1.1 và `@fontsource/source-sans-3` 5.1.1 (bản Desktiny dùng); tập con latin, vietnamese; giữ thông báo bản quyền |
 | pytest, ruff | MIT | chỉ để kiểm thử, cài lúc chạy, không vào bản phân phối |
 
 - Đã kiểm 29/11: không có `vendor/`, `node_modules/` hay thư viện của bên khác ngoài hai mục chép ở trên.
-- Hai mục chép vào repo có thể bị coi là "đính kèm gói dự án khác" (tiêu chí 5). Đang đánh giá cách lấy lúc đóng gói
-  thay vì commit: [#8](https://github.com/Dking2007/Desktiny_expansion_pack/issues/8).
+- Vì sao giữ hai mục chép ([#8](https://github.com/Dking2007/Desktiny_expansion_pack/issues/8)): trang plugin chạy
+  trong iframe `sandbox` của Desktiny (origin `null`), không tải được tệp từ Desktiny hay gói khác, nên mỗi gói, mỗi
+  plugin phải tự mang SDK trang và phông trong `.zip` (`scripts/dong_goi.py` chép vào `ui/`). Đây là yêu cầu của định
+  dạng plugin, không phải đính kèm thư viện để dùng thay phụ thuộc: tệp chép nguyên văn, không sửa, ghi rõ nguồn, bản
+  và giấy phép ở [THIRD_PARTY.md](THIRD_PARTY.md); SDK trang không có trong gói Python nên không cài được qua
+  `requirements.txt`.
+- **Đã kiểm 29/11:** bản chép SDK trang trùng `v0.5.0` và `v0.5.1` của Desktiny (bỏ qua CRLF/LF); 10 tệp `.woff2` trùng
+  từng byte với `@fontsource/*` 5.1.1. Test `tests/desktiny/test_ban_chep_sdk.py` so lại SDK trang với tag trong
+  `requirements.txt`, chạy ở job CI `cai-vao-desktiny` (ô `v0.5.0`).
 
 ## 3. Đóng gói từ mã nguồn, phát hành, tài liệu
 
@@ -73,7 +80,7 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
 |---|---|---|---|---|
 | Chưa có Release (tiêu chí 3, 5 điểm) | Đã xử lý | `v1.0.0` phát hành 29/11/2026 ngay sau Desktiny `v0.5.0` ([#7](https://github.com/Dking2007/Desktiny_expansion_pack/issues/7)) | Dking2007 | xong |
 | `requirements.txt` ghim một commit Desktiny, chưa phải tag | Đã xử lý | Đổi sang tag `v0.5.0` ([#7](https://github.com/Dking2007/Desktiny_expansion_pack/issues/7)) | Dking2007 | xong |
-| SDK trang và phông chữ chép vào repo (tiêu chí 5) | Trung bình | Thử lấy lúc đóng gói, hoặc ghi rõ lý do ([#8](https://github.com/Dking2007/Desktiny_expansion_pack/issues/8)) | Raphael-Fug | 03/12 |
+| SDK trang và phông chữ chép vào repo (tiêu chí 5) | Đã xử lý | Giữ bản chép, ghi rõ lý do, nguồn, bản; test so SDK trang với Desktiny đã ghim ([#8](https://github.com/Dking2007/Desktiny_expansion_pack/issues/8)) | Raphael-Fug | xong |
 | Hai luồng cần bản sửa của Desktiny sau 0.4.0 | Thấp | Dùng Desktiny 0.5.0; CI `cai-vao-desktiny` chạy với cả `v0.4.0` và `v0.5.0` | Mai1174 | 03/12 |
 
 ## 5. Đối chiếu tiêu chí PoF
