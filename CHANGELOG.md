@@ -11,6 +11,10 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 
 ## [Unreleased]
 
+### Changed
+- `THIRD_PARTY.md` ghi rõ vì sao giữ bản chép SDK trang và phông chữ (trang plugin chạy trong iframe cô lập), nguồn và
+  bản chính xác; thêm test so `sdk/desktiny-plugin-sdk.js` với Desktiny ghim trong `requirements.txt` (#8).
+
 ### Fixed
 - Workflow phát hành cài `requirements.txt` trước khi kiểm số phiên bản và đóng gói (SDK Python là phụ thuộc từ #5,
   lần chạy theo tag `v1.0.0` lỗi vì thiếu bước này); chạy tay được cho một tag đã có (`workflow_dispatch`, đầu vào `tag`).
