@@ -150,8 +150,8 @@ customisations); Python 3.11+ for packaging; Docker for connected plugin servers
 Screenshots from the demo with fake sample data (provenance: [`docs/images/README.md`](docs/images/README.md)).
 
 <p align="center">
-<img src="docs/images/goi-truoc-sau.png" width="100%" alt="Default look and the look after installing the one-stop pack"><br>
-<sub>The same Desktiny before and after installing the “commune one-stop” pack</sub>
+<img src="docs/images/goi-truoc-sau.png" width="100%" alt="Numbered comparison before and after installing the commune one-stop pack"><br>
+<sub>Before and after installing the “commune one-stop” pack: 8 numbered differences, explained under each part (labels in Vietnamese)</sub>
 </p>
 
 <table>
@@ -173,9 +173,9 @@ Screenshots from the demo with fake sample data (provenance: [`docs/images/READM
 A citizen submits an application from their phone.
 </p>
 
-![Switching line of work by installing a pack](docs/media/gif-doi-nghiep-vu.gif)
+![Switching the theme pack: default Desktiny becomes one-stop, HR, records office](docs/media/gif-doi-nghiep-vu.gif)
 
-*An administrator picks a theme pack; the whole app turns into one-stop, then HR.*
+*An administrator picks a theme pack; default Desktiny turns into one-stop, then HR, then records office.*
 
 ![A citizen submits, an officer receives](docs/media/gif-cong-dan-nop.gif)
 

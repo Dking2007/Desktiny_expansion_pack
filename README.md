@@ -148,8 +148,8 @@ mới); Python 3.11+ để đóng gói; Docker cho máy chủ plugin kết nối
 Ảnh chụp từ bản demo với dữ liệu mẫu giả (nguồn: [`docs/images/README.md`](docs/images/README.md)).
 
 <p align="center">
-<img src="docs/images/goi-truoc-sau.png" width="100%" alt="Giao diện mặc định và giao diện sau khi cài gói Một cửa"><br>
-<sub>Cùng một Desktiny trước và sau khi cài gói “Một cửa cấp xã”</sub>
+<img src="docs/images/goi-truoc-sau.png" width="100%" alt="Bảng so sánh có đánh số trước và sau khi cài gói Một cửa cấp xã"><br>
+<sub>Trước và sau khi cài “Một cửa cấp xã”: 8 khác biệt đánh số trong ảnh, chú giải ngay dưới từng phần</sub>
 </p>
 
 <table>
@@ -171,9 +171,9 @@ mới); Python 3.11+ để đóng gói; Docker cho máy chủ plugin kết nối
 Người dân nộp hồ sơ ngay trên điện thoại.
 </p>
 
-![Đổi nghiệp vụ bằng cách cài gói](docs/media/gif-doi-nghiep-vu.gif)
+![Đổi gói giao diện: Desktiny mặc định thành Một cửa, Nhân sự, Văn thư](docs/media/gif-doi-nghiep-vu.gif)
 
-*Quản trị viên chọn gói giao diện; cả ứng dụng đổi sang Một cửa rồi Nhân sự.*
+*Quản trị viên chọn gói giao diện; Desktiny mặc định đổi lần lượt sang Một cửa, Nhân sự, Văn thư.*
 
 ![Người dân nộp hồ sơ, cán bộ nhận](docs/media/gif-cong-dan-nop.gif)
 
