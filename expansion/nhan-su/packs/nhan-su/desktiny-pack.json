@@ -9,7 +9,7 @@
   ],
   "description": "Gói cho bộ phận nhân sự của doanh nghiệp, cơ quan nhỏ: giao diện xanh ngọc, từ ngữ nhân sự; các quy trình nghỉ phép, điều chỉnh công, làm thêm giờ, đổi ca, phê duyệt bảng lương, đánh giá KPI, gia hạn hợp đồng và giấy tờ; quy chế chấm công, nghỉ phép, cách tính lương, đánh giá KPI cho trợ lý AI. Dùng cùng các plugin Chấm công GPS, Tiền lương và KPI, Nhắc hạn hồ sơ. Tên công ty là tên giả.",
   "requires": {
-    "desktiny": ">=0.2.0"
+    "desktiny": ">=0.4.0"
   },
   "appearance": {
     "app_name": "Nhân sự số",

@@ -7,7 +7,7 @@ SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
 
 # Bản mẫu: Nhân sự doanh nghiệp
 
-> Gói `vn.mo-rong.nhan-su` **1.2.1** · **3** plugin riêng · Cần Desktiny **3.1.0** trở lên · Giấy phép Apache-2.0
+> Gói `vn.mo-rong.nhan-su` **1.2.1** · **3** plugin riêng · Cần Desktiny **0.4.0** trở lên · Giấy phép Apache-2.0
 
 <p align="center">
   <img src="anh/dang-nhap.webp" alt="Trang đăng nhập Cổng nhân sự nội bộ" width="49%">

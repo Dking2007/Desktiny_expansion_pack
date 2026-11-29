@@ -7,7 +7,7 @@ SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
 
 # Bản mẫu: Vận hành – giám sát thiết bị
 
-> Gói `vn.mo-rong.van-hanh` **1.0.0** · **1** plugin riêng · Cần Desktiny **3.1.0** trở lên · Giấy phép Apache-2.0
+> Gói `vn.mo-rong.van-hanh` **1.0.0** · **1** plugin riêng · Cần Desktiny **0.4.0** trở lên · Giấy phép Apache-2.0
 
 <p align="center">
   <img src="anh/thiet-bi-cam-bien.webp" alt="Quản trị Thiết bị cảm biến: thiết bị, sự cố đang mở, sự kiện chờ gửi" width="49%">
@@ -113,6 +113,6 @@ Khối trang chủ hiện đường số đo với đoạn vượt ngưỡng.
 - Sự kiện mở sự cố được gửi ngay trong lời gọi của thiết bị; Desktiny chậm thì lời đáp cho thiết bị đó chậm theo
   (tối đa 10 giây), nhưng sự kiện vẫn nằm trong hàng đợi.
 - Hồ sơ do luồng tạo là bản nháp chờ người bật luồng trình (cách Desktiny làm với bước *Tạo hồ sơ*). Với Desktiny
-  3.1.0, trình bản nháp đó trả lỗi 404 (dữ liệu biểu mẫu tạo bằng danh tính dịch vụ của luồng nên chủ hồ sơ chưa đọc
+  0.4.0, trình bản nháp đó trả lỗi 404 (dữ liệu biểu mẫu tạo bằng danh tính dịch vụ của luồng nên chủ hồ sơ chưa đọc
   được ở Core): hồ sơ sự cố vẫn được tạo và báo cho chủ hồ sơ, nhưng bước giao người phụ trách chỉ chạy với hồ sơ trình
   được. Desktiny nhánh `tich-hop/olp-2026-11-28` đã sửa: chủ hồ sơ trình được bản nháp do luồng tạo.

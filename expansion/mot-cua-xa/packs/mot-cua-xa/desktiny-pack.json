@@ -9,7 +9,7 @@
   ],
   "description": "Gói cho bộ phận một cửa của UBND cấp xã: giao diện đỏ – vàng, từ ngữ hành chính; quy trình đăng ký khai sinh, kết hôn, khai tử, chứng thực bản sao, xác nhận tình trạng hôn nhân, hoà giải ở cơ sở; hướng dẫn tiếp nhận và thời hạn giải quyết cho trợ lý AI. Dùng cùng các plugin Tiếp nhận trực tuyến, Đọc giấy tờ, Tính hạn, Sổ văn bản, Ký số. Tên xã là tên giả.",
   "requires": {
-    "desktiny": ">=0.2.0"
+    "desktiny": ">=0.4.0"
   },
   "appearance": {
     "app_name": "Một cửa điện tử",

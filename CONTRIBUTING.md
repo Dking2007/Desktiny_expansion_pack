@@ -6,7 +6,7 @@ SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
 # Đóng góp
 
 Cảm ơn bạn đã quan tâm tới Desktiny Expansion Pack. Repo này chứa các bản mở rộng cho
-[Desktiny](https://github.com/Dking2007/DXOS_Desktiny) (cần Desktiny 3.1.0 trở lên). Xin đọc thêm
+[Desktiny](https://github.com/Dking2007/DXOS_Desktiny) (cần Desktiny 0.4.0 trở lên). Xin đọc thêm
 [Quy tắc ứng xử](CODE_OF_CONDUCT.md).
 
 ## Người duy trì
@@ -64,9 +64,16 @@ Mảng phụ trách ghi theo lịch sử commit.
 - Phiên bản của repo theo [SemVer](https://semver.org/lang/vi/) và **độc lập** với phiên bản Desktiny. Bản Desktiny tối
   thiểu cần có được ghi ở bảng tương thích trong [README](README.md).
 - Mỗi gói và mỗi plugin có trường `version` riêng trong manifest. `scripts/kiem_phien_ban.py` kiểm điều này khi phát hành.
+- Mức tăng, cho cả repo lẫn từng gói, plugin (chỉ tăng; tag đã phát hành không sửa):
+
+  | Thay đổi | Tăng |
+  |---|---|
+  | Sửa lỗi, chữ, giao diện; không đổi mã trường, quyền hay cách cài | PATCH `x.y.Z` |
+  | Thêm quy trình, plugin, khung, bước, quyền hay cấu hình mới, cài đè được bản cũ | MINOR `x.Y.0` |
+  | Đổi hoặc bỏ mã trường biểu mẫu mà plugin dùng, bỏ gói hay plugin, cần Desktiny bản chính mới hơn | MAJOR `X.0.0` |
 - Định dạng manifest (`desktiny-pack/1`, `desktiny-plugin/1`, `desktiny-plugin/2`) chỉ đổi khi có thay đổi phá vỡ
   tương thích.
-- Phát hành bằng tag `vX.Y.Z` (workflow `release.yml`). Hiện chưa có bản phát hành; `v1.1.0` là bản dự kiến.
+- Phát hành bằng tag `vX.Y.Z` (workflow `release.yml`). Hiện chưa có bản phát hành; bản đầu tiên dự kiến là `v1.0.0`.
 
 ## Giấy phép của phần đóng góp
 
