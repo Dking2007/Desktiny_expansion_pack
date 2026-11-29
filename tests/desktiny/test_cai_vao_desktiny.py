@@ -221,9 +221,11 @@ def test_flows_number_and_sign_documents_through_the_plugin_servers(world, tmp_p
         ],
     }  # fmt: skip
     enable_flow(world, "Cấp số và ký", graph)
-    # The signer's key is an organisation setting kept (encrypted) by Desktiny.
+    # The signer's key is an organisation setting kept (encrypted) by Desktiny; the step names no signer, so the
+    # organisation lists who may sign (an empty list lets nobody sign).
     director = as_(world, "director")
-    saved = director.put(f"{API}/plugins/vn.mo-rong.ky-so/settings", json={"expected_revision": 0, "values": {"khoa_ky": "khoa-thu"}})
+    values = {"khoa_ky": "khoa-thu", "nguoi_duoc_ky": world[7]["director"]}
+    saved = director.put(f"{API}/plugins/vn.mo-rong.ky-so/settings", json={"expected_revision": 0, "values": values})
     assert saved.status_code == 200, saved.text
     uploaded = as_(world, "staff").post(API + "/drive/files", files={"file": ("to-trinh.pdf", b"%PDF-1.4 to trinh", "application/pdf")},
                                          headers={"Idempotency-Key": "up-tt"}).json()  # fmt: skip

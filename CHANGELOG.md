@@ -31,9 +31,10 @@ phát hành (xem Tương thích bên dưới).
   chọn được bản, gói, plugin, dùng chung plugin giữa các bản (`dung-chung.json`); `scripts/kiem_phien_ban.py` kiểm số
   phiên bản khi phát hành; `scripts/gia_lap_cam_bien.py` giả lập thiết bị.
 - **Bộ khung plugin**: máy chủ plugin dùng chung `lib/mo_rong` (kiểm chữ ký HMAC, phiên người xem, giới hạn tần suất,
-  lỗi dạng JSON, SQLite), bản sao SDK `desktiny-plugin` 0.3.1, SDK và giao diện cho trang
+  lỗi dạng JSON, SQLite); SDK Python `desktiny-plugin` 0.3.1 là phụ thuộc cài theo `requirements.txt`; SDK và giao diện cho trang
   plugin (`sdk/`), cấu hình triển khai Docker Compose (`deploy/`).
-- **An toàn**: chỉ người được giao mới cấp số, ký, chốt KPI, người tạo không tự ký; CSV xuất ra chặn công thức; cổng
+- **An toàn**: chỉ người quản trị khai trong cấu hình plugin mới cấp số, ký (khi bước không chỉ định người ký), chốt
+  KPI; danh sách để trống thì không ai làm được, cài mới không mở cho mọi người; người tạo không tự ký; CSV xuất ra chặn công thức; cổng
   công khai giới hạn tần suất, chỉ tin `X-Forwarded-For` khi bật `TRUST_PROXY=1`; sổ văn bản chỉ hiện số của hồ sơ
   người xem mở được; Tiếp nhận và Cảm biến giữ sự kiện trong hàng chờ, gửi lại khi Desktiny lỗi; container chạy bằng
   người dùng thường, hệ tệp chỉ đọc.

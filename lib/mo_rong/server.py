@@ -54,9 +54,12 @@ class HttpError(Exception):
 
 
 def require_listed(app: "App", request: "Request", key: str):
-    """When the organisation lists user ids (comma separated) in setting `key`, only they may go on."""
+    """Only the user ids listed (comma separated) in setting `key` may go on. An empty list lets nobody through:
+    a fresh install stays closed until an administrator names the people, instead of open to everyone."""
     allowed = {x.strip() for x in str(app.org_settings().get(key) or "").split(",") if x.strip()}
-    if allowed and request.viewer["user"]["id"] not in allowed:
+    if not allowed:
+        raise HttpError(403, f"Quản trị chưa khai người được phân công việc này (cài đặt “{key}” của plugin).", "not_assigned")
+    if request.viewer["user"]["id"] not in allowed:
         raise HttpError(403, "Bạn không được phân công làm việc này.", "forbidden")
 
 

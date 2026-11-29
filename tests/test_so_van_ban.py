@@ -24,7 +24,7 @@ def test_numbers_run_without_gaps_repeat_for_the_same_key_and_restart_each_year(
     [t.start() for t in threads]
     [t.join() for t in threads]
     assert sorted(results) == list(range(2, 22))
-    desktiny.settings = {"ky_hieu_co_quan": "UBND-VP"}
+    desktiny.settings["ky_hieu_co_quan"] = "UBND-VP"
     app.forget_settings()
     letter = signed(app, "/nodes/cap-so", {"run_id": "r2", "node_id": "cap", "config": {"so": "CV"}})
     assert letter.data["output"]["so_van_ban"] == "1/UBND-VP"
@@ -72,7 +72,7 @@ def test_people_see_only_numbers_of_dossiers_they_may_open_and_managers_see_all(
 
 
 def test_the_dossier_and_managers_see_the_next_number_and_the_agency_heading_people_do_not(make_app, desktiny):
-    desktiny.settings = {"ky_hieu_co_quan": "UBND", "ten_co_quan": "Ủy ban nhân dân xã Hòa Bình", "dia_danh": "Hòa Bình"}
+    desktiny.settings |= {"ky_hieu_co_quan": "UBND", "ten_co_quan": "Ủy ban nhân dân xã Hòa Bình", "dia_danh": "Hòa Bình"}
     app = make_app("so-van-ban", now=lambda: datetime(2026, 11, 26, 9, 0, tzinfo=VN))
     desktiny.cases["hs-1"] = {"id": "hs-1", "title": "Xác nhận hôn nhân", "payload": {}, "form": {"fields": []}}
     before = call(app, "GET", "/api/ho-so/hs-1", session="phien-an").data
@@ -109,3 +109,11 @@ def test_a_csv_export_never_holds_a_formula(make_app, desktiny):
     call(app, "POST", "/api/ho-so/hs-f/cap-so", {"so": "QD", "trich_yeu": "=1+1"}, "phien-an")
     export = call(app, "GET", "/api/xuat", session="phien-qt").body.decode()
     assert ",'=1+1," in export
+
+
+def test_an_empty_list_lets_nobody_issue_a_number(make_app, desktiny):
+    desktiny.settings = {"nguoi_cap_so": ""}
+    app = make_app("so-van-ban")
+    desktiny.cases["hs-9"] = {"id": "hs-9", "title": "Quyết định", "payload": {}}
+    refused = call(app, "POST", "/api/ho-so/hs-9/cap-so", {"so": "QD"}, "phien-qt")
+    assert refused.status == 403 and refused.data["error"] == "not_assigned"
