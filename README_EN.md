@@ -41,10 +41,10 @@ Theme packs and plugins for HR, commune one-stop service, records office, equipm
 
 | Expansion Pack | Minimum Desktiny | Tested |
 |---|---|---|
-| 1.0.0 (not released yet) | 0.4.0 | 28 Nov 2026: the GitHub CI job `cai-vao-desktiny` installs every pack and plugin into Desktiny tag `v0.4.0` and runs the flows ([run 46137625759](https://github.com/Dking2007/Desktiny_expansion_pack/actions/runs/46137625759)): 6 passed, 2 skipped (B1, B8: two Desktiny bugs fixed after 0.4.0); against Desktiny `main` (to be released as 0.5.0) all pass locally; the same day a One-stop dossier was approved by hand on a Desktiny built from `main` and closed as expected |
+| [1.0.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.0.0) (29 Nov 2026) | 0.4.0, 0.5.0 recommended | 29 Nov 2026: the CI job `cai-vao-desktiny` installs into Desktiny `v0.4.0` and `v0.5.0`. 28 Nov 2026: the GitHub CI job `cai-vao-desktiny` installs every pack and plugin into Desktiny tag `v0.4.0` and runs the flows ([run 46137625759](https://github.com/Dking2007/Desktiny_expansion_pack/actions/runs/46137625759)): 6 passed, 2 skipped (B1, B8: two Desktiny bugs fixed after 0.4.0); against Desktiny `main` (to be released as 0.5.0) all pass locally; the same day a One-stop dossier was approved by hand on a Desktiny built from `main` and closed as expected |
 
-> There is no GitHub release yet (the first one is planned as `v1.0.0`). For now, get the `.zip` files by building from source, see
-> [Packaging](#packaging). Most documents linked below are in Vietnamese.
+> Download a release from [Releases](https://github.com/Dking2007/Desktiny_expansion_pack/releases): `desktiny-expansion-pack-goi-cai-*.tar.gz` holds the `.zip` packages,
+> with `SHA256SUMS`. Or build them from source, see [Packaging](#packaging). Most documents linked below are in Vietnamese.
 
 ## Contents
 

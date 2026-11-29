@@ -7,7 +7,7 @@ SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
 
 | | |
 |---|---|
-| Bản được rà | `main` `eb59b8b`, trước bản phát hành đầu `v1.0.0` |
+| Bản được rà | `main` `eb59b8b` (lần 1); bản phát hành đầu `v1.0.0` ngày 29/11/2026 (lượt 2 rà trên tag này) |
 | Lần rà | **29/11/2026** (lần 1) |
 | Người rà | Mỗi mục do thành viên phụ trách chạy lại và ký ở [mục 6](#6-phân-công-rà-lại-và-ký) |
 | Cách rà lại | Kịch bản chung của nhóm: [KICH_BAN.md](https://github.com/Dking2007/DXOS_Desktiny/blob/main/docs/tu-ra-soat/KICH_BAN.md) (mục 5) và [mẫu ghi kết quả](https://github.com/Dking2007/DXOS_Desktiny/blob/main/docs/tu-ra-soat/MAU.md) |
@@ -53,25 +53,24 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
   2 bỏ qua vì cần bản sửa của Desktiny 0.5.0).
 - CI GitHub ([ci.yml](.github/workflows/ci.yml)): job `test` (lint, pytest, test JS, đóng gói) và
   `cai-vao-desktiny` xanh trên `main`.
-- Phát hành: **chưa có Release**. Bản đầu `v1.0.0` chờ Desktiny `v0.5.0`; workflow [release.yml](.github/workflows/release.yml)
-  kiểm số phiên bản (`scripts/kiem_phien_ban.py`) rồi đính kèm mã nguồn `.tar.gz`, gói cài `.tar.gz` (chứa các `.zip`)
-  và `SHA256SUMS`. Theo dõi:
-  [#7](https://github.com/Dking2007/Desktiny_expansion_pack/issues/7), milestone [1.0.0](https://github.com/Dking2007/Desktiny_expansion_pack/milestone/1).
+- Phát hành: [v1.0.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.0.0) ngày 29/11/2026,
+  ngay sau Desktiny `v0.5.0`. Workflow [release.yml](.github/workflows/release.yml) kiểm số phiên bản
+  (`scripts/kiem_phien_ban.py`) rồi đính kèm mã nguồn `.tar.gz`, gói cài `.tar.gz` (chứa các `.zip`) và `SHA256SUMS`.
 - Tài liệu: [README.md](README.md), [README_EN.md](README_EN.md), [CHANGELOG.md](CHANGELOG.md) (Keep a Changelog,
   SemVer), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md),
   README riêng cho từng bản trong `expansion/`, mẫu issue và PR trong `.github/`.
 - Giao tiếp: [Issues](https://github.com/Dking2007/Desktiny_expansion_pack/issues) (từ 29/11, có nhãn và milestone);
   6 PR đã merge ([danh sách](https://github.com/Dking2007/Desktiny_expansion_pack/pulls?q=is%3Apr)).
-- **Chưa kiểm**: cài các `.zip` từ một Release thật (chưa có Release).
+- **Chưa kiểm**: cài các `.zip` tải từ Release `v1.0.0` lên một Desktiny 0.5.0 (lượt 2).
 
 ## 4. Rủi ro còn lại và cách xử lý
 
 | Rủi ro | Mức | Việc cần làm | Người | Hạn |
 |---|---|---|---|---|
-| Chưa có Release (tiêu chí 3, 5 điểm) | Cao | Phát hành `v1.0.0` ngay sau Desktiny `v0.5.0` ([#7](https://github.com/Dking2007/Desktiny_expansion_pack/issues/7)) | Dking2007 | 03/12 |
-| `requirements.txt` ghim một commit Desktiny, chưa phải tag | Trung bình | Đổi sang tag `v0.5.0` trong [#7](https://github.com/Dking2007/Desktiny_expansion_pack/issues/7) | Mai1174 | 03/12 |
+| Chưa có Release (tiêu chí 3, 5 điểm) | Đã xử lý | `v1.0.0` phát hành 29/11/2026 ngay sau Desktiny `v0.5.0` ([#7](https://github.com/Dking2007/Desktiny_expansion_pack/issues/7)) | Dking2007 | xong |
+| `requirements.txt` ghim một commit Desktiny, chưa phải tag | Đã xử lý | Đổi sang tag `v0.5.0` ([#7](https://github.com/Dking2007/Desktiny_expansion_pack/issues/7)) | Dking2007 | xong |
 | SDK trang và phông chữ chép vào repo (tiêu chí 5) | Trung bình | Thử lấy lúc đóng gói, hoặc ghi rõ lý do ([#8](https://github.com/Dking2007/Desktiny_expansion_pack/issues/8)) | Raphael-Fug | 03/12 |
-| Hai luồng cần bản sửa của Desktiny sau 0.4.0 | Thấp | Hết khi dùng Desktiny 0.5.0; job `cai-vao-desktiny` phải 8/8 | Mai1174 | 03/12 |
+| Hai luồng cần bản sửa của Desktiny sau 0.4.0 | Thấp | Dùng Desktiny 0.5.0; CI `cai-vao-desktiny` chạy với cả `v0.4.0` và `v0.5.0` | Mai1174 | 03/12 |
 
 ## 5. Đối chiếu tiêu chí PoF
 
@@ -79,7 +78,7 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
 |---|---|---|---|
 | 1. Quản lý mã nguồn (5) | không web viewer, không truy cập mở, không thực sự dùng | Kho công khai; commit không tính merge: Dking2007 32, Mai1174 29, Raphael-Fug 10 (29/11); PR #1–#6 | Đạt |
 | 2. Giấy phép OSI (10) | thiếu giấy phép từng tệp; không tương thích; thiếu thông báo mục đích; thiếu toàn văn | Apache-2.0, `reuse lint` 230/230, toàn văn trong `LICENSES/`, NOTICE; README mục Giấy phép | Đạt |
-| 3. Release (5) | không có; không theo phiên bản; định dạng không mở | SemVer, workflow phát hành sẵn | **Chưa có Release** (#7) |
+| 3. Release (5) | không có; không theo phiên bản; định dạng không mở | [v1.0.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.0.0) theo SemVer, `.tar.gz` kèm `SHA256SUMS` | Đạt |
 | 4. Biên dịch từ mã nguồn (10) | thiếu hướng dẫn; công cụ đóng; không cấu hình được | README mục Đóng gói; `build.sh`, `build.bat`, `make dist`; `--host`, chọn gói qua `CHON` | Đạt |
 | 5. Thư viện, gói đính kèm (10) | đính kèm gói dự án khác; sửa mã gói đính kèm | SDK Python là phụ thuộc; SDK trang và phông chữ chép nguyên văn, không sửa, ghi trong THIRD_PARTY | Cần quyết (#8) |
 | 6. Tài liệu, giao tiếp (10) | thiếu bug tracker; thiếu changelog; thiếu README | README hai thứ tiếng, CHANGELOG, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT; Issues có nhãn, milestone | Đạt |

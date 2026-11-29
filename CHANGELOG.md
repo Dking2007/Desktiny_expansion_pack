@@ -11,8 +11,10 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 
 ## [Unreleased]
 
-Bản phát hành đầu tiên, dự kiến **1.0.0**. Cần Desktiny **0.4.0** trở lên; hai luồng cần bản sửa của Desktiny chưa
-phát hành (xem Tương thích bên dưới).
+## [1.0.0] - 2026-11-29
+
+Bản phát hành đầu tiên. Cần Desktiny **0.4.0** trở lên, khuyên dùng **0.5.0** (hai luồng cần bản sửa có từ 0.5.0, xem
+Tương thích bên dưới).
 
 ### Added
 - **Năm bản mở rộng mẫu** (`expansion/<bản>/`, mỗi bản một README, logo, ảnh màn hình):
@@ -51,7 +53,11 @@ phát hành (xem Tương thích bên dưới).
   chủ của mình; trước đây trình duyệt báo lỗi CORS do gọi nhầm `https://máy-chủ/api/…`.
 
 ### Tương thích
-- Desktiny 0.4.0: cài và chạy được mọi gói, plugin. Hai luồng cần bản sửa của Desktiny sau 0.4.0 (chờ phát hành ở
-  0.5.0): chủ hồ sơ trình được hồ sơ do luồng tạo (luồng cảm biến → hồ sơ sự cố; sổ tiếp nhận gắn mã hồ sơ), và hồ sơ
-  không kẹt khi quy trình kết thúc bằng thông báo (các gói mẫu đã có bước Kết thúc nên không bị ảnh hưởng). Test cài thật
-  tự bỏ qua hai ca này, kèm lý do, khi chạy với 0.4.0.
+- Desktiny 0.4.0: cài và chạy được mọi gói, plugin. Hai luồng cần bản sửa có từ Desktiny 0.5.0: chủ hồ sơ trình được
+  hồ sơ do luồng tạo (luồng cảm biến → hồ sơ sự cố; sổ tiếp nhận gắn mã hồ sơ), và hồ sơ không kẹt khi quy trình kết
+  thúc bằng thông báo (các gói mẫu đã có bước Kết thúc nên không bị ảnh hưởng). Test cài thật tự bỏ qua hai ca này,
+  kèm lý do, khi chạy với 0.4.0.
+- Desktiny 0.5.0: chạy đủ mọi ca. CI cài thật vào cả hai bản (`v0.4.0`, `v0.5.0`); SDK Python lấy từ tag `v0.5.0`.
+
+[Unreleased]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.0.0
