@@ -61,7 +61,11 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
   README riêng cho từng bản trong `expansion/`, mẫu issue và PR trong `.github/`.
 - Giao tiếp: [Issues](https://github.com/Dking2007/Desktiny_expansion_pack/issues) (từ 29/11, có nhãn và milestone);
   6 PR đã merge ([danh sách](https://github.com/Dking2007/Desktiny_expansion_pack/pulls?q=is%3Apr)).
-- **Chưa kiểm**: cài các `.zip` tải từ Release `v1.0.0` lên một Desktiny 0.5.0 (lượt 2).
+- **Đã kiểm 29/11 (Release `v1.0.0`):** tải `desktiny-expansion-pack-goi-cai-1.0.0.tar.gz`, `SHA256SUMS` khớp; giải nén
+  ra 19 tệp `.zip`; 4 gói giao diện (`goi-mot-cua-xa-1.2.1`, `goi-nhan-su-1.2.1`, `goi-van-hanh-1.0.0`,
+  `goi-van-thu-1.1.1`) qua bước xem trước `POST /workspace/v1/packs/preview` của Desktiny 0.5.0 chạy trên máy (200).
+- **Chưa kiểm**: cài các plugin `.zip` tải từ Release lên một Desktiny 0.5.0 mới (CI `cai-vao-desktiny` đã cài bản
+  dựng từ cùng mã vào `v0.5.0`, 8/8).
 
 ## 4. Rủi ro còn lại và cách xử lý
 
