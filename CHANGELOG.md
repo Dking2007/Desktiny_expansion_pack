@@ -11,11 +11,19 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 
 ## [Unreleased]
 
+### Added
+- Trang quản trị của Sổ văn bản, Ký số, Tiền lương và KPI có khối **Người được phân công**: ai đang được phân công
+  (theo tên), mục nào không khớp người nào (ví dụ gõ tên đăng nhập thay cho mã), danh bạ có nút sao chép mã để dán vào
+  ô cấu hình. Ký số có trang quản trị mới, kèm mở khoá PIN từng người. Sổ văn bản và Ký số xin thêm quyền
+  `people.list` (quản trị duyệt lại khi cập nhật). Sổ văn bản, Ký số, Tiền lương và KPI lên 1.2.0 (#19).
+
 ### Changed
 - `THIRD_PARTY.md` ghi rõ vì sao giữ bản chép SDK trang và phông chữ (trang plugin chạy trong iframe cô lập), nguồn và
   bản chính xác; thêm test so `sdk/desktiny-plugin-sdk.js` với Desktiny ghim trong `requirements.txt` (#8).
 
 ### Fixed
+- Sổ văn bản: cấp số bị từ chối (người không được phân công) nay hiện thông báo ngay cạnh nút và trên Desktiny,
+  không còn trông như nút không có tác dụng khi khung thấp hơn form (#19).
 - Workflow phát hành cài `requirements.txt` trước khi kiểm số phiên bản và đóng gói (SDK Python là phụ thuộc từ #5,
   lần chạy theo tag `v1.0.0` lỗi vì thiếu bước này); chạy tay được cho một tag đã có (`workflow_dispatch`, đầu vào `tag`).
 

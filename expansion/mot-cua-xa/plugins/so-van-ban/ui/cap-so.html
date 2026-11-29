@@ -165,7 +165,10 @@
           desktiny.refresh()
           done(book, result, Boolean(had))
         } catch (error) {
+          // The form can be taller than the frame: bring the message into view and say it in Desktiny too.
           $('#status').replaceChildren(h('span', { class: 'gd-note tone-bad', role: 'alert' }, icon('alert', 15), error.message))
+          $('#status').scrollIntoView({ block: 'nearest' })
+          desktiny.toast(error.message)
           button()
         }
       }

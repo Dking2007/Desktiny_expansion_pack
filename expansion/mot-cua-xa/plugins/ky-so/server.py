@@ -26,7 +26,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[3] / "lib"))
 
-from mo_rong import App, HttpError, Response, Settings, Store, require_listed  # noqa: E402
+from mo_rong import App, HttpError, Response, Settings, Store, assignment, require_listed  # noqa: E402
 from mo_rong.docx import MIME, one_page  # noqa: E402
 
 VN = timezone(timedelta(hours=7))
@@ -249,6 +249,12 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
         if body.get("type") == "plugin.call.cancelled":
             db.run("UPDATE requests SET state = 'cancelled' WHERE call_id = ?", (body.get("subject") or {}).get("id"))
         return Response(202, b"{}")
+
+
+    @app.route("GET", "/api/quan-tri/phan-cong", admin=True)
+    def assigned_people(request):
+        """Who `nguoi_duoc_ky` lists, by name, and the directory to copy ids from."""
+        return assignment(app, request, "nguoi_duoc_ky")
 
     return app
 
