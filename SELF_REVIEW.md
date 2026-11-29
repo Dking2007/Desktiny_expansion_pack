@@ -130,6 +130,6 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
 |---|---|---|---|
 | Dking2007 | 1 Giấy phép · 3 Phát hành · CI | ________ | ________ |
 | Mai1174 | 3 Đóng gói, cài vào Desktiny · gói giao diện, plugin kết nối · `requirements.txt` | Mai1174, 29/11/2026 | ________ |
-| Raphael-Fug | 2 Thành phần bên ngoài (#8) · plugin đóng gói · ảnh chụp trong README | ________ | ________ |
+| Raphael-Fug | 2 Thành phần bên ngoài (#8) · plugin đóng gói · ảnh chụp trong README | Raphael-Fug, 29/11/2026 | ________ |
 
 Chúng tôi đã tự rà soát và khai báo trung thực theo thể lệ OLP PMNM 2026.
