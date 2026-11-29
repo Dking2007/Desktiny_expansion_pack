@@ -4,6 +4,8 @@
 FROM python:3.13.5-slim-bookworm
 RUN useradd --create-home --uid 10001 plugin
 WORKDIR /app
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
 COPY lib ./lib
 COPY sdk ./sdk
 COPY expansion ./expansion

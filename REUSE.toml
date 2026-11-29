@@ -9,7 +9,7 @@ SPDX-FileCopyrightText = "2026 Desktiny Expansion Pack contributors"
 SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]
-path = ["lib/desktiny_plugin/**", "sdk/desktiny-plugin-sdk.js"]
+path = ["sdk/desktiny-plugin-sdk.js"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Desktiny contributors"
 SPDX-License-Identifier = "Apache-2.0"
