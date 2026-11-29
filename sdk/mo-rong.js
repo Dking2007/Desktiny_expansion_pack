@@ -6,10 +6,15 @@ import { connect } from './desktiny-plugin-sdk.js'
 
 export const desktiny = connect()
 
+// The plugin's root URL. Pages live under <root>/ui/ (or /cong/); behind a reverse proxy the root carries a path
+// prefix (https://host/ky-so/), so '/api/x' must resolve against it, not against the host.
+const page = new URL(document.baseURI)
+const root = page.origin + (page.pathname.match(/^(.*?\/)(?:ui|cong)\//)?.[1] ?? '/')
+
 /** Call this plugin's own server (same origin as the page) as the viewer. */
 export async function server(path, { method = 'GET', body } = {}) {
   const session = await desktiny.token()
-  const response = await fetch(new URL(path, document.baseURI).href.replace('/ui/', '/'), {
+  const response = await fetch(new URL(path.replace(/^\/+/, ''), root).href, {
     method,
     headers: { 'X-Desktiny-Session': session.token, ...(body ? { 'Content-Type': 'application/json' } : {}) },
     body: body ? JSON.stringify(body) : undefined,

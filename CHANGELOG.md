@@ -42,6 +42,11 @@ phát hành (xem Tương thích bên dưới).
 - **Tài liệu**: README tiếng Việt và tiếng Anh (banner, sơ đồ động, ảnh màn hình, GIF), hướng dẫn tự tạo bản mở rộng,
   CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, mẫu issue và PR.
 
+### Fixed
+- SDK trang plugin (`sdk/mo-rong.js`): `server('/api/…')` ghép đường dẫn vào gốc của plugin (phần trước `/ui/`)
+  thay vì gốc tên miền, nên plugin kết nối chạy sau reverse proxy có tiền tố (`https://máy-chủ/ky-so/`) gọi đúng máy
+  chủ của mình; trước đây trình duyệt báo lỗi CORS do gọi nhầm `https://máy-chủ/api/…`.
+
 ### Tương thích
 - Desktiny 0.4.0: cài và chạy được mọi gói, plugin. Hai luồng cần bản sửa của Desktiny sau 0.4.0 (chờ phát hành ở
   0.5.0): chủ hồ sơ trình được hồ sơ do luồng tạo (luồng cảm biến → hồ sơ sự cố; sổ tiếp nhận gắn mã hồ sơ), và hồ sơ
