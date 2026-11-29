@@ -12,6 +12,8 @@ x-plugin: &plugin
   read_only: true
   tmpfs: [/tmp]
   security_opt: ["no-new-privileges:true"]
+  # Docker Desktop knows host.docker.internal; on Linux it has to be mapped (Docker Engine 20.10+).
+  extra_hosts: ["host.docker.internal:host-gateway"]
 
 services:
   cham-cong:

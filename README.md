@@ -312,6 +312,19 @@ Cài gói cần quyền quản lý biểu mẫu và trợ lý AI. Cài nhiều g
 Cổng và biến của từng plugin có trong README của bản mẫu. Nếu `--host` là tên miền, reverse proxy cần chuyển
 `https://<host>/<tên-plugin>/…` tới cổng tương ứng.
 
+**Cùng một máy với Desktiny chạy bằng Docker Compose** (máy thử, máy chủ nhỏ; Linux hoặc Docker Desktop). Trong
+container, `localhost` là chính container đó, còn gateway của Desktiny chỉ mở `127.0.0.1`, nên `base_url` mặc định
+`http://localhost:92xx` và `DESKTINY_URL=http://host.docker.internal:8080` không nối được hai chiều:
+
+1. Đóng gói với tên máy: `python scripts/dong_goi.py --host <tên-máy>` (tên mà trình duyệt người dùng phân giải được;
+   chỉ thử trên một máy thì thêm `127.0.0.1 <tên-máy>` vào `/etc/hosts`).
+2. Bên Desktiny, một tệp override cho `workspace-api` và `workspace-worker`:
+   `extra_hosts: ["<tên-máy>:host-gateway"]`; trong `.env` của Desktiny: `PLUGIN_ALLOWED_HOSTS=<tên-máy>`,
+   `PLUGIN_FRAME_SOURCES=http://<tên-máy>:*`.
+3. Bên máy chủ plugin: `deploy/.env` đặt `DESKTINY_URL=http://gateway` và `DESKTINY_NETWORK=<project Desktiny>_dx`
+   (xem `docker network ls`), rồi chạy
+   `docker compose -f deploy/compose.yaml -f deploy/compose.cung-may.yaml --env-file deploy/.env up -d --build`.
+
 ### 4. Plugin kết nối
 
 1. **Quản trị › Plugin › Cài plugin** → chọn `plugin-<tên>-*.zip` → **Duyệt quyền**.
