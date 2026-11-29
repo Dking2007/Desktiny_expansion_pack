@@ -11,6 +11,12 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-29
+
+**MINOR**: trang quản trị chỉ rõ người được phân công (tính năng mới), Ký số có trang quản trị; sửa triển khai cùng máy
+với Desktiny chạy bằng Docker trên Linux. Plugin: Sổ văn bản, Ký số, Tiền lương và KPI 1.2.0; Đọc giấy tờ, Tính hạn
+1.1.1 (chỉ đổi tệp CSS dùng chung đóng kèm). CI cài thật vào Desktiny 0.4.0 đến 0.6.0.
+
 ### Added
 - Trang quản trị của Sổ văn bản, Ký số, Tiền lương và KPI có khối **Người được phân công**: ai đang được phân công
   (theo tên), mục nào không khớp người nào (ví dụ gõ tên đăng nhập thay cho mã), danh bạ có nút sao chép mã để dán vào
@@ -78,5 +84,6 @@ Tương thích bên dưới).
   kèm lý do, khi chạy với 0.4.0.
 - Desktiny 0.5.0: chạy đủ mọi ca. CI cài thật vào cả hai bản (`v0.4.0`, `v0.5.0`); SDK Python lấy từ tag `v0.5.0`.
 
-[Unreleased]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.0.0

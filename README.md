@@ -41,6 +41,7 @@ Gói giao diện và plugin cho nhân sự, một cửa cấp xã, văn thư, v�
 
 | Expansion Pack | Desktiny tối thiểu | Đã chạy thử |
 |---|---|---|
+| [1.1.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.0) (29/11/2026) | 0.4.0, khuyên dùng 0.6.0 | 29/11/2026: job CI `cai-vao-desktiny` cài thật vào Desktiny `v0.4.0`, `v0.5.0`, `v0.5.1`, `v0.6.0` |
 | [1.0.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.0.0) (29/11/2026) | 0.4.0, khuyên dùng 0.5.0 | 29/11/2026: job CI `cai-vao-desktiny` cài thật vào Desktiny `v0.4.0` và `v0.5.0`. 28/11/2026: job CI `cai-vao-desktiny` trên GitHub cài mọi gói và plugin vào Desktiny tag `v0.4.0` rồi chạy luồng ([lần chạy 46137625759](https://github.com/Dking2007/Desktiny_expansion_pack/actions/runs/46137625759)): 6 đạt, 2 bỏ qua (B1, B8: hai lỗi Desktiny đã sửa sau 0.4.0); với Desktiny `main` (bản sẽ phát hành 0.5.0) chạy đủ trên máy; cùng ngày duyệt tay một hồ sơ Một cửa trên bản Desktiny dựng từ `main`, hồ sơ đóng đúng |
 
 > Tải bản phát hành ở [Releases](https://github.com/Dking2007/Desktiny_expansion_pack/releases): tệp `desktiny-expansion-pack-goi-cai-*.tar.gz` chứa các gói `.zip`, kèm

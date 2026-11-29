@@ -41,6 +41,7 @@ Theme packs and plugins for HR, commune one-stop service, records office, equipm
 
 | Expansion Pack | Minimum Desktiny | Tested |
 |---|---|---|
+| [1.1.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.0) (29 Nov 2026) | 0.4.0, 0.6.0 recommended | 29 Nov 2026: the CI job `cai-vao-desktiny` installs into Desktiny `v0.4.0`, `v0.5.0`, `v0.5.1`, `v0.6.0` |
 | [1.0.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.0.0) (29 Nov 2026) | 0.4.0, 0.5.0 recommended | 29 Nov 2026: the CI job `cai-vao-desktiny` installs into Desktiny `v0.4.0` and `v0.5.0`. 28 Nov 2026: the GitHub CI job `cai-vao-desktiny` installs every pack and plugin into Desktiny tag `v0.4.0` and runs the flows ([run 46137625759](https://github.com/Dking2007/Desktiny_expansion_pack/actions/runs/46137625759)): 6 passed, 2 skipped (B1, B8: two Desktiny bugs fixed after 0.4.0); against Desktiny `main` (to be released as 0.5.0) all pass locally; the same day a One-stop dossier was approved by hand on a Desktiny built from `main` and closed as expected |
 
 > Download a release from [Releases](https://github.com/Dking2007/Desktiny_expansion_pack/releases): `desktiny-expansion-pack-goi-cai-*.tar.gz` holds the `.zip` packages,
