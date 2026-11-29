@@ -22,9 +22,9 @@ trong ảnh là **dữ liệu mẫu giả**: tên người, cơ quan, số CCCD,
 | `plugin-cam-bien.png` | Plugin Cảm biến thiết bị | như trên | Playwright, demo, 28/11/2026 |
 | `plugin-luu-tru.png` | Plugin Lưu trữ lịch sử hồ sơ | như trên | Playwright, demo, 28/11/2026 |
 | `cong-nop-dien-thoai.png` | Cổng nộp hồ sơ trực tuyến trên màn hình điện thoại | như trên | Playwright, demo, 28/11/2026 |
-| `../media/gif-doi-nghiep-vu.gif` | Quản trị viên cài một gói, Desktiny đổi nghiệp vụ | như trên | Playwright (chuỗi khung hình), demo, 28/11/2026 |
+| `../media/gif-doi-nghiep-vu.gif` | Đổi gói giao diện: mặc định → Một cửa → Nhân sự → Văn thư | như trên | Chụp bằng Playwright từ bản demo (mã `main`, 29/11/2026, logo mới), dữ liệu mẫu giả |
 | `../media/gif-cong-dan-nop.gif` | Người dân nộp hồ sơ, cán bộ nhận | như trên | Playwright (chuỗi khung hình), demo, 28/11/2026 |
-| `goi-truoc-sau.png` | Trước và sau khi cài gói Một cửa | README, README_EN | Ghép bằng Pillow từ ảnh chụp Playwright, dữ liệu mẫu giả |
+| `goi-truoc-sau.png` | Trước/Sau khi cài gói Một cửa: 8 khác biệt đánh số (trang chủ, chi tiết hồ sơ) và trang đăng nhập | README, README_EN | Ghép bằng Pillow từ ảnh chụp Playwright (29/11/2026): Trước/Sau có khung đánh số từng khác biệt, dữ liệu mẫu giả |
 | `goi-mot-cua.png` | Trang chủ với gói Một cửa cấp xã | README, README_EN | Chụp bằng Playwright từ bản demo (mã nhánh tích hợp ngày 28/11/2026), dữ liệu mẫu giả |
 | `goi-nhan-su.png` | Trang chủ với gói Nhân sự doanh nghiệp | README, README_EN | Chụp bằng Playwright từ bản demo (mã nhánh tích hợp ngày 28/11/2026), dữ liệu mẫu giả |
 | `goi-van-thu.png` | Trang chủ với gói Văn thư – điều hành | README, README_EN | Chụp bằng Playwright từ bản demo (mã nhánh tích hợp ngày 28/11/2026), dữ liệu mẫu giả |
