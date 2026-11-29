@@ -303,8 +303,10 @@
     <div id="status" aria-live="polite"></div>
     <main id="main" aria-busy="true"></main>
 
+    <section class="gd-panel" aria-label="Người được phân công"><div class="gd-panel-body" id="phan-cong"></div></section>
+
     <script type="module">
-      import { $, desktiny, h, money, server } from './mo-rong.js'
+      import { $, desktiny, h, money, phanCong, server } from './mo-rong.js'
       import { avatar, bars, chip, empty, icon, localDay, monthName, monthStepper, skeleton, spark, stack, stat } from './bieu-do.js'
 
       const TABS = [
@@ -762,6 +764,7 @@
       header()
       load()
       server('/api/nguoi').then((list) => { people = list.items }, () => { people = [] }).finally(() => { if (data && tab === 'ho-so') render() })
+      phanCong($('#phan-cong'), { what: 'chấm điểm KPI cuối cùng', field: 'Người được chấm điểm KPI cuối cùng' })
     </script>
   </body>
 </html>

@@ -63,6 +63,33 @@ def require_listed(app: "App", request: "Request", key: str):
         raise HttpError(403, "Bạn không được phân công làm việc này.", "forbidden")
 
 
+def assignment(app: "App", request: "Request", key: str) -> dict:
+    """For an admin page: whom setting `key` lists, by name; ids that match nobody (a login name typed instead of
+    an id); and the directory to copy ids from. The directory needs the plugin's `people.list` permission."""
+    listed = [x.strip() for x in str(app.org_settings().get(key) or "").split(",") if x.strip()]
+    people, cursor, note = [], None, ""
+    try:
+        client = app.as_viewer(request)
+        while True:
+            page = client.people(cursor=cursor, limit=200)
+            people += [{"id": p["id"], "display_name": p.get("display_name") or "", "job_title": p.get("job_title")}
+                       for p in page.get("items", [])]  # fmt: skip
+            cursor = page.get("next_cursor")
+            if not cursor:
+                break
+    except (PluginError, OSError):
+        people, note = [], "Chưa đọc được danh bạ: duyệt quyền “Liệt kê danh bạ” cho plugin ở Quản trị › Plugin."
+    names = {p["id"]: p for p in people}
+    return {
+        "key": key,
+        "assigned": [names[i] for i in listed if i in names],
+        "unknown": [i for i in listed if i not in names] if people else [],
+        "listed": listed,
+        "people": people,
+        "note": note,
+    }
+
+
 @dataclass
 class Request:
     method: str

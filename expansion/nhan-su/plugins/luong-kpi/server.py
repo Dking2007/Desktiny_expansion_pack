@@ -25,7 +25,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[3] / "lib"))
 
-from mo_rong import App, HttpError, Response, Settings, Store, require_listed  # noqa: E402
+from mo_rong import App, HttpError, Response, Settings, Store, assignment, require_listed  # noqa: E402
 from mo_rong.vn import month_of  # noqa: E402
 
 SCHEMA = """
@@ -390,6 +390,12 @@ def build(settings: Settings | None = None, store: Store | None = None, fetch_at
         if request.json().get("type") == "plugin.settings.changed":
             app.forget_settings()
         return Response(202, b"{}")
+
+
+    @app.route("GET", "/api/quan-tri/phan-cong", admin=True)
+    def assigned_people(request):
+        """Who `nguoi_cham_kpi` lists, by name, and the directory to copy ids from."""
+        return assignment(app, request, "nguoi_cham_kpi")
 
     return app
 

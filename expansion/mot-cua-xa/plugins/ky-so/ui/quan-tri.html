@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors -->
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Phân công ký số</title>
+    <link rel="stylesheet" href="chung.css" />
+    <link rel="stylesheet" href="giao-dien.css" />
+    <link rel="stylesheet" href="ky-so.css" />
+  </head>
+  <body>
+    <header class="gd-hero">
+      <div>
+        <h1>Phân công ký số</h1>
+        <p>Ai được ký khi bước quy trình không chỉ định người ký. Người lập hồ sơ không bao giờ tự ký hồ sơ của mình.</p>
+      </div>
+    </header>
+    <section class="gd-panel" aria-label="Người được phân công"><div class="gd-panel-body" id="phan-cong"></div></section>
+
+    <script type="module">
+      import { $, desktiny, h, phanCong, server } from './mo-rong.js'
+
+      // Someone who forgot their PIN, or got locked out after wrong tries, sets a new one after this.
+      const unlock = (person) =>
+        h('button', {
+          type: 'button',
+          class: 'gd-ghost',
+          onclick: async (event) => {
+            if (!(await desktiny.confirm(`Xoá mã PIN ký của ${person.display_name}? Người này đặt PIN mới ở lần ký sau.`))) return
+            try {
+              await server('/api/quan-tri/mo-khoa-pin', { method: 'POST', body: { user_id: person.id } })
+              event.currentTarget.disabled = true
+              desktiny.toast(`Đã xoá mã PIN của ${person.display_name}.`)
+            } catch (error) {
+              desktiny.toast(error.message)
+            }
+          },
+        }, 'Mở khoá PIN')
+
+      phanCong($('#phan-cong'), { what: 'ký số', field: 'Người được ký khi bước không chỉ định người ký', action: unlock })
+    </script>
+  </body>
+</html>

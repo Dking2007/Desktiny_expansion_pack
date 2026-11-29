@@ -185,8 +185,10 @@
       <div class="gd-panel-body gd-scroll" id="entries" aria-live="polite"></div>
     </section>
 
+    <section class="gd-panel" aria-label="Người được phân công"><div class="gd-panel-body" id="phan-cong"></div></section>
+
     <script type="module">
-      import { $, desktiny, h, server } from './mo-rong.js'
+      import { $, desktiny, h, phanCong, server } from './mo-rong.js'
       import { chip, empty, icon, skeleton } from './bieu-do.js'
       import { dayOf, docSheet, numberMark, today } from './van-ban.js'
 
@@ -340,6 +342,7 @@
       }
       $('#books').replaceChildren(skeleton(3, 16))
       load().then(() => $('#books').setAttribute('aria-busy', 'false'), (error) => fail(error, $('#books')))
+      phanCong($('#phan-cong'), { what: 'cấp số trên hồ sơ', field: 'Người được cấp số trên hồ sơ' })
     </script>
   </body>
 </html>
