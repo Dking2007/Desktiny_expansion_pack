@@ -325,7 +325,7 @@ Report vulnerabilities: see [SECURITY.md](SECURITY.md).
 | Plugin server | Python standard library (`http.server`) | Python ≥ 3.11 (CI uses 3.13) | PSF (the language) | HTTP server, routing, signature checks (`lib/mo_rong`) | No pip dependencies |
 | Data | SQLite (standard library) | follows Python | Public domain | Each plugin's own data, one volume per plugin | Embedded in the process |
 | Deployment | Docker Compose, image `python:3.13.5-slim-bookworm` | 3.13.5 | Licence of the base image | One shared image for all connected plugins | Separate service |
-| Python SDK | `lib/desktiny_plugin` | copy of Desktiny's SDK | Apache-2.0 | Sign, verify, call the plugin API | Bundled code |
+| Python SDK | `desktiny-plugin` 0.3.1 | Desktiny | Apache-2.0 | Sign, verify, call the plugin API | Dependency, installed from `requirements.txt` |
 | Page SDK | `sdk/desktiny-plugin-sdk.js`, `mo-rong.js`, `bieu-do.js`, `chung.css` | same as this repo | Apache-2.0 | Plugin pages talk to Desktiny's frame and the plugin server | Bundled code |
 | Fonts | Be Vietnam Pro, Source Sans 3 (`sdk/phong-chu/`) | latin, vietnamese subsets | OFL-1.1 | Type for plugin pages | Bundled `.woff2` files |
 | Tools | pytest ≥ 8, ruff ≥ 0.6, Node 22 (`node --test`) | see `pyproject.toml` | MIT / MIT / MIT | Tests, lint | Not part of the product |
@@ -349,12 +349,14 @@ build.bat, build.sh     packaging button (calls scripts/dong_goi.py)
 scripts/                dong_goi.py (validate, package), kiem_phien_ban.py, gia_lap_cam_bien.py
 expansion/<name>/       the expansions (README.md, logo, packs/, plugins/, dung-chung.json)
 lib/mo_rong/            plugin server kit: routing, signature checks, viewer sessions, rate limits, SQLite, Word files, Vietnamese helpers
-lib/desktiny_plugin/    copy of Desktiny's Python SDK, updated together with Desktiny
 sdk/                    Desktiny's frame SDK, mo-rong.js (pages call the plugin server), chung.css, fonts
 tests/                  plugin server tests (fake Desktiny), packaging tests, tests/js (Node), tests/desktiny (real Desktiny)
 deploy/                 Dockerfile, compose.yaml, .env.example
+requirements.txt        Desktiny's Python SDK (desktiny-plugin), installed from Desktiny's source
 docs/                   build-your-own guide; images/ (banner, Desktiny logo, screenshots, animated diagrams), media/ (GIFs)
 ```
+
+Once: `pip install -r requirements.txt pytest ruff` (Desktiny's Python SDK and the test tools).
 
 | Command | Checks | Needs |
 |---|---|---|

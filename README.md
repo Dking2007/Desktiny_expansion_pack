@@ -360,7 +360,7 @@ Báo lỗ hổng: xem [SECURITY.md](SECURITY.md).
 | Máy chủ plugin | Thư viện chuẩn Python (`http.server`) | Python ≥ 3.11 (CI dùng 3.13) | PSF (ngôn ngữ) | Máy chủ HTTP, định tuyến, kiểm chữ ký (`lib/mo_rong`) | Không có phụ thuộc pip |
 | Dữ liệu | SQLite (thư viện chuẩn) | theo Python | Phạm vi công cộng | Dữ liệu riêng của từng plugin, một volume mỗi plugin | Nhúng trong tiến trình |
 | Triển khai | Docker Compose, ảnh `python:3.13.5-slim-bookworm` | 3.13.5 | Giấy phép của ảnh nền | Một ảnh chung cho mọi plugin kết nối | Dịch vụ riêng |
-| SDK Python | `lib/desktiny_plugin` | bản sao SDK của Desktiny | Apache-2.0 | Ký, kiểm chữ ký, gọi API plugin | Mã đi kèm |
+| SDK Python | `desktiny-plugin` 0.3.1 | Desktiny | Apache-2.0 | Ký, kiểm chữ ký, gọi API plugin | Phụ thuộc, cài theo `requirements.txt` |
 | SDK trang | `sdk/desktiny-plugin-sdk.js`, `mo-rong.js`, `bieu-do.js`, `chung.css` | cùng bản repo | Apache-2.0 | Trang plugin nói chuyện với khung Desktiny và máy chủ plugin | Mã đi kèm |
 | Phông chữ | Be Vietnam Pro, Source Sans 3 (`sdk/phong-chu/`) | tập con latin, vietnamese | OFL-1.1 | Chữ cho trang plugin | Tệp `.woff2` đi kèm |
 | Công cụ | pytest ≥ 8, ruff ≥ 0.6, Node 22 (`node --test`) | xem `pyproject.toml` | MIT / MIT / MIT | Kiểm thử, lint | Không đi vào sản phẩm |
@@ -391,14 +391,16 @@ build.bat, build.sh     nút đóng gói (gọi scripts/dong_goi.py)
 scripts/                dong_goi.py (kiểm manifest, đóng gói), kiem_phien_ban.py, gia_lap_cam_bien.py
 expansion/<bản>/        các bản mở rộng (README.md, logo, packs/, plugins/, dung-chung.json)
 lib/mo_rong/            bộ khung máy chủ plugin: định tuyến, kiểm chữ ký, phiên người xem, giới hạn tần suất, SQLite, tệp Word, tiện ích tiếng Việt
-lib/desktiny_plugin/    bản sao SDK Python của Desktiny, cập nhật cùng Desktiny
 sdk/                    SDK khung của Desktiny, mo-rong.js (trang gọi máy chủ plugin), chung.css, phông chữ
 tests/                  test máy chủ plugin (Desktiny giả), test đóng gói, tests/js (Node), tests/desktiny (Desktiny thật)
 deploy/                 Dockerfile, compose.yaml, .env.example
+requirements.txt        SDK Python của Desktiny (desktiny-plugin), cài từ mã nguồn Desktiny
 docs/                   hướng dẫn tự tạo bản mở rộng; images/ (banner, logo Desktiny, ảnh, sơ đồ động), media/ (GIF)
 ```
 
 ### Kiểm thử
+
+Cài một lần: `pip install -r requirements.txt pytest ruff` (SDK Python của Desktiny và công cụ kiểm thử).
 
 | Lệnh | Kiểm gì | Cần gì |
 |---|---|---|

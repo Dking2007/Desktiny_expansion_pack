@@ -19,5 +19,6 @@ yêu cầu giữ thông báo bản quyền và không bán riêng phông chữ; 
 
 ## Mã của Desktiny
 
-`lib/desktiny_plugin/` và `sdk/desktiny-plugin-sdk.js` là bản sao SDK của Desktiny
-([DXOS_Desktiny](https://github.com/Dking2007/DXOS_Desktiny)), giấy phép Apache-2.0.
+SDK Python `desktiny-plugin` là phụ thuộc, cài từ mã nguồn Desktiny theo `requirements.txt`, không chép vào repo.
+`sdk/desktiny-plugin-sdk.js` là bản sao SDK trang của Desktiny ([DXOS_Desktiny](https://github.com/Dking2007/DXOS_Desktiny)),
+giấy phép Apache-2.0: định dạng plugin của Desktiny yêu cầu mỗi gói tự mang SDK trang vì trang chạy trong iframe cô lập.

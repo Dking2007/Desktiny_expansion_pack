@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
+# SDK Python của Desktiny, cài từ mã nguồn Desktiny (ghim một commit có desktiny-plugin 0.3.1), không chép vào repo.
+# Khi Desktiny phát hành 0.5.0: đổi sang .../archive/refs/tags/v0.5.0.tar.gz
+desktiny-plugin @ https://github.com/Dking2007/DXOS_Desktiny/archive/175d0f47f2fb9275092b848acc55000068c5a402.tar.gz#subdirectory=packages/desktiny-plugin

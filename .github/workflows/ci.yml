@@ -11,7 +11,7 @@ jobs:
         with: { python-version: "3.13" }
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
-      - run: pip install pytest ruff
+      - run: pip install pytest ruff -r requirements.txt
       - run: make lint
       - run: make test
       - run: make test-js
@@ -35,5 +35,6 @@ jobs:
       - name: Cài phụ thuộc kiểm thử của Desktiny
         working-directory: desktiny
         run: pip install -r requirements-dev.txt
+      - run: pip install -r requirements.txt
       - name: Cài mọi gói và plugin vào Desktiny rồi chạy luồng
         run: DESKTINY_DIR="$GITHUB_WORKSPACE/desktiny" PYTHONPATH=lib python -m pytest -q tests/desktiny

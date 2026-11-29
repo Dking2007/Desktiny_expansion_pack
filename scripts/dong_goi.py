@@ -166,7 +166,8 @@ def connected_plugin_files(name: str, host: str | None = None) -> dict[str, byte
 
 
 def server_files(connected: list[str] | None = None) -> dict[str, bytes]:
-    """What the plugin servers need to run: the server kit, the SDK, the connected plugins (same layout), Docker files."""
+    """What the plugin servers need to run: the server kit, the page SDK, the connected plugins (same layout), Docker
+    files, and requirements.txt (the Python SDK is installed from Desktiny's source, not shipped here)."""
     connected = plugins()[1] if connected is None else connected
     files: dict[str, bytes] = {}
     for part in ("lib", "sdk", "deploy"):
@@ -176,6 +177,7 @@ def server_files(connected: list[str] | None = None) -> dict[str, bytes]:
         prefix = base.relative_to(ROOT).as_posix()
         files |= {f"{prefix}/{path}": data for path, data in folder(base).items()}
     files["LICENSE"] = (ROOT / "LICENSE").read_bytes()
+    files["requirements.txt"] = (ROOT / "requirements.txt").read_bytes()
     return files
 
 
