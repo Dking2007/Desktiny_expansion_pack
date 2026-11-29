@@ -46,7 +46,7 @@ Mảng phụ trách ghi theo lịch sử commit.
    reuse lint          # khai báo giấy phép
    make test-desktiny DESKTINY_DIR=/đường/dẫn/tới/Desktiny   # cài thật vào một bản Desktiny
    ```
-5. **Commit**: theo [Conventional Commits](https://www.conventionalcommits.org/vi) (`feat:`, `fix:`, `docs:`, `test:`,
+5. **Commit**: theo [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) (`feat:`, `fix:`, `docs:`, `test:`,
    `refactor:`, `chore:`), mô tả bằng tiếng Việt, mỗi commit một việc, có số issue khi có.
 6. **Pull request**: dùng mẫu có sẵn, mô tả có dòng `Fixes #<số issue>`.
 
