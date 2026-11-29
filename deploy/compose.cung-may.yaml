@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
+# Plugin servers on the same machine as a Desktiny run by Docker Compose (Linux or Docker Desktop). Desktiny's gateway
+# listens on 127.0.0.1 only, so a plugin container cannot reach it through the host: join Desktiny's network and call
+# the gateway by name. In deploy/.env:
+#   DESKTINY_URL=http://gateway
+#   DESKTINY_NETWORK=<Desktiny's Compose project>_dx       (see `docker network ls`)
+#   docker compose -f deploy/compose.yaml -f deploy/compose.cung-may.yaml --env-file deploy/.env up -d --build
+# The other direction (Desktiny calling the plugins, the browser opening their pages) needs the zips packaged with
+# --host <machine name> and that name mapped to host-gateway on Desktiny's side: README, "Cùng một máy với Desktiny".
+x-desktiny-network: &desktiny-network
+  networks: [default, desktiny]
+
+services:
+  cham-cong: *desktiny-network
+  luong-kpi: *desktiny-network
+  so-van-ban: *desktiny-network
+  ky-so: *desktiny-network
+  nhac-han: *desktiny-network
+  tiep-nhan: *desktiny-network
+  so-van-ban-den: *desktiny-network
+  cam-bien: *desktiny-network
+  luu-tru-lich-su: *desktiny-network
+
+networks:
+  desktiny:
+    external: true
+    name: ${DESKTINY_NETWORK:?đặt DESKTINY_NETWORK là mạng của Desktiny, ví dụ desktiny_dx}

@@ -393,6 +393,8 @@ def guide(built: list[tuple[str, str, str]], host: str | None, services: list[st
             "(<TÊN>_TOKEN, <TÊN>_SECRET) rồi chạy lại docker compose. Thêm máy chủ plugin vào PLUGIN_ALLOWED_HOSTS",
             "và PLUGIN_FRAME_SOURCES của Desktiny.",
             f"base_url của plugin kết nối: {'trỏ tới ' + host if host else 'http://localhost:92xx (đóng gói lại với --host <máy chủ> khi triển khai thật)'}.",
+            "localhost chỉ dùng được khi Desktiny không chạy trong container. Desktiny chạy bằng Docker Compose trên cùng",
+            "máy: đóng gói với --host <tên máy> và dùng deploy/compose.cung-may.yaml (README, mục Cùng một máy với Desktiny).",
             "",
         ]  # fmt: skip
     lines.append("Chi tiết: README.md của bộ mở rộng.")

@@ -283,6 +283,12 @@ Open `dist/HUONG-DAN-CAI.txt` for the exact files and order. In general:
    `DESKTINY_URL`; run `docker compose -f deploy/compose.yaml --env-file deploy/.env up -d --build` (from source:
    `make up`). One image serves all plugins; each plugin's SQLite data lives in its own volume. In Desktiny's
    configuration add the server to `PLUGIN_ALLOWED_HOSTS` and its origin to `PLUGIN_FRAME_SOURCES`.
+   *Same machine as a Desktiny run by Docker Compose* (Linux or Docker Desktop): inside a container `localhost` is the
+   container itself and Desktiny's gateway listens on `127.0.0.1` only, so the defaults connect neither way. Package with
+   `python scripts/dong_goi.py --host <machine-name>`; on Desktiny's side map that name with
+   `extra_hosts: ["<machine-name>:host-gateway"]` for `workspace-api` and `workspace-worker` and set
+   `PLUGIN_ALLOWED_HOSTS`, `PLUGIN_FRAME_SOURCES`; on the plugin side set `DESKTINY_URL=http://gateway` and
+   `DESKTINY_NETWORK=<Desktiny project>_dx`, then add `-f deploy/compose.cung-may.yaml` to the command.
 4. **Connected plugin:** install `plugin-<name>-*.zip` and approve permissions. Desktiny shows the **token** and **signing
    key** exactly once; copy them into `deploy/.env` (`<NAME>_TOKEN`, `<NAME>_SECRET`) and re-run `docker compose … up -d`.
 5. **Configure:** each plugin has a **Cấu hình** button on the Plugin page (per-agency settings; secret fields are

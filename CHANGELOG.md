@@ -24,6 +24,9 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 ### Fixed
 - Sổ văn bản: cấp số bị từ chối (người không được phân công) nay hiện thông báo ngay cạnh nút và trên Desktiny,
   không còn trông như nút không có tác dụng khi khung thấp hơn form (#19).
+- Máy chủ plugin chạy cùng máy với Desktiny dựng bằng Docker Compose (Linux): `deploy/compose.yaml` ánh xạ
+  `host.docker.internal`; thêm `deploy/compose.cung-may.yaml` cho máy chủ plugin vào mạng của Desktiny và gọi
+  `http://gateway`; README và `HUONG-DAN-CAI.txt` hướng dẫn đóng gói với `--host` và ánh xạ tên máy bên Desktiny (#18).
 - Workflow phát hành cài `requirements.txt` trước khi kiểm số phiên bản và đóng gói (SDK Python là phụ thuộc từ #5,
   lần chạy theo tag `v1.0.0` lỗi vì thiếu bước này); chạy tay được cho một tag đã có (`workflow_dispatch`, đầu vào `tag`).
 
