@@ -71,6 +71,13 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
 - **Đã kiểm 29/11 (Release `v1.0.0`):** tải `desktiny-expansion-pack-goi-cai-1.0.0.tar.gz`, `SHA256SUMS` khớp; giải nén
   ra 19 tệp `.zip`; 4 gói giao diện (`goi-mot-cua-xa-1.2.1`, `goi-nhan-su-1.2.1`, `goi-van-hanh-1.0.0`,
   `goi-van-thu-1.1.1`) qua bước xem trước `POST /workspace/v1/packs/preview` của Desktiny 0.5.0 chạy trên máy (200).
+- **Đã kiểm 29/11 (tag `v1.0.0` `0c90b0e`, Raphael-Fug; Windows 11, Python 3.13.5 venv mới, Node 22.17.0, không
+  Docker):** `pip install pytest ruff -r requirements.txt` (`desktiny-plugin` 0.3.1 từ Desktiny `v0.5.0`); `ruff check .`
+  sạch; `pytest -q tests --ignore=tests/desktiny` **89 đạt**, 0 bỏ qua; `node --test tests/js/*.test.mjs` **8/8**;
+  `scripts/dong_goi.py --out <thư mục tạm>` đóng 19 tệp `.zip`, kho không đổi; `kiem_phien_ban.py --tag v1.0.0` đạt (15 gói
+  và plugin), nhưng trên console Windows mặc định (cp1252) lỗi `UnicodeEncodeError`, phải đặt `PYTHONIOENCODING=utf-8`.
+  Ảnh trong 8 README: 78 tham chiếu tới 51 tệp (4,34 MB), **0 thiếu**; 88 link cục bộ và 37 neo, **0 hỏng**; huy hiệu và
+  link ngoài chưa kiểm.
 - **Chưa kiểm**: cài các plugin `.zip` tải từ Release lên một Desktiny 0.5.0 mới (CI `cai-vao-desktiny` đã cài bản
   dựng từ cùng mã vào `v0.5.0`, 8/8).
 
