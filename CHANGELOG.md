@@ -5,7 +5,7 @@ SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
 
 # Changelog
 
-Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), đánh số theo [SemVer](https://semver.org/lang/vi/);
+Định dạng theo [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), đánh số theo [SemVer](https://semver.org/lang/vi/);
 mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBUTING.md#đánh-phiên-bản-và-phát-hành). Số của repo
 độc lập với số của Desktiny.
 
