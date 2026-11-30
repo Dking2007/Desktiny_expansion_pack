@@ -24,6 +24,8 @@ SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
 - Tệp mã có header SPDX; tệp không chèn được chú thích (JSON, ảnh, Markdown) khai trong [REUSE.toml](REUSE.toml).
 - **Đã kiểm 29/11 (`main`):** `reuse lint` trên `git archive` (không qua `core.autocrlf`): **230/230** tệp có bản
   quyền và giấy phép, đạt REUSE 3.3. Repo đã đăng ký với REUSE API (huy hiệu trên README hiện sau khi xác nhận e-mail).
+- 30/11/2026: đã xác nhận e-mail nhưng máy chủ REUSE vẫn trả `uninitialised`, nên huy hiệu trên README đổi sang workflow
+  `reuse.yml` (`fsfe/reuse-action` chạy `reuse lint` trên mỗi lần push và PR; trước đó CI của kho này chưa có bước REUSE).
 - **Đã kiểm 29/11, lần 1 (Dking2007, bản clone mới `main` `e63c8e8`):** `reuse lint` trên `git archive`: **232/232** tệp,
   đạt REUSE 3.3.
 - **Chưa kiểm**: ScanCode.

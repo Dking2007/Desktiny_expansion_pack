@@ -11,6 +11,11 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 
 ## [Unreleased]
 
+### Changed
+- Huy hiệu REUSE lấy từ workflow `reuse.yml` (`fsfe/reuse-action` chạy `reuse lint` trên mỗi lần push và PR), thay
+  huy hiệu của api.reuse.software: kho đã đăng ký và xác nhận e-mail nhưng máy chủ REUSE chưa trả kết quả
+  (`uninitialised`).
+
 ## [1.1.1] - 2026-11-30
 
 **PATCH**: cách phát hành, gói và plugin không đổi.
