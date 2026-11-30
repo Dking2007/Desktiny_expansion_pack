@@ -27,24 +27,23 @@ jobs:
         run: |
           PREVIOUS="$(git describe --tags --abbrev=0 --match 'v[0-9]*.[0-9]*.[0-9]*' "${TAG}^" 2>/dev/null || true)"
           python scripts/kiem_phien_ban.py --tag "${TAG}" ${PREVIOUS:+--since "${PREVIOUS}"}
-      - name: Đóng gói mã nguồn và các gói cài
+      - name: Đóng gói mã nguồn; kiểm tự đóng gói được các gói cài
         run: |
           VERSION="${TAG#v}"
           mkdir -p out
           git archive --format=tar.gz --prefix="desktiny-expansion-pack-${VERSION}/" -o "out/desktiny-expansion-pack-${VERSION}.tar.gz" "${TAG}"
-          python scripts/dong_goi.py
-          tar -czf "out/desktiny-expansion-pack-goi-cai-${VERSION}.tar.gz" dist
+          python scripts/dong_goi.py  # chỉ kiểm: các .zip không đính kèm Release (định dạng mở: mã nguồn .tar.gz)
           (cd out && sha256sum *.tar.gz > SHA256SUMS)
       - name: Lấy ghi chú từ CHANGELOG.md
         run: |
           VERSION="${TAG#v}"
           awk -v v="[${VERSION}]" 'index($0,"## "v)==1{f=1;next} f&&/^## /{exit} f' CHANGELOG.md > RELEASE_NOTES.md
-          printf '\n---\nTệp chính: `desktiny-expansion-pack-goi-cai-%s.tar.gz` chứa các gói `.zip` để cài vào Desktiny (giải nén rồi tải từng `.zip` lên trang quản trị); kèm mã nguồn và `SHA256SUMS`. Mục "Source code (zip)" do GitHub tự thêm, không phải bản phân phối chính thức.\n' "${VERSION}" >> RELEASE_NOTES.md
+          printf '\n---\nTệp chính: mã nguồn `desktiny-expansion-pack-%s.tar.gz`, kèm `SHA256SUMS`. Đóng gói các tệp cài vào Desktiny từ mã nguồn: giải nén, `make dist` (Windows: `build.bat`), các gói nằm trong `dist/`. Mục "Source code (zip)" do GitHub tự thêm, không phải bản phân phối chính thức.\n' "${VERSION}" >> RELEASE_NOTES.md
           test -s RELEASE_NOTES.md
       - name: Tạo GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSION="${TAG#v}"
-          gh release create "${TAG}" "out/desktiny-expansion-pack-${VERSION}.tar.gz" "out/desktiny-expansion-pack-goi-cai-${VERSION}.tar.gz" out/SHA256SUMS \
+          gh release create "${TAG}" "out/desktiny-expansion-pack-${VERSION}.tar.gz" out/SHA256SUMS \
             --title "Desktiny Expansion Pack ${TAG}" --notes-file RELEASE_NOTES.md

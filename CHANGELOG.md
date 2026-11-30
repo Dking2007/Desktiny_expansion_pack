@@ -11,6 +11,15 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-11-30
+
+**PATCH**: cách phát hành, gói và plugin không đổi.
+
+### Changed
+- Release chỉ đính kèm mã nguồn `desktiny-expansion-pack-<số>.tar.gz` và `SHA256SUMS`, không còn tệp gói cài chứa các
+  `.zip` (định dạng mở, theo yêu cầu bản phát hành của thể lệ). Các gói cài đóng từ mã nguồn bằng `make dist`
+  (Windows: `build.bat`); workflow vẫn chạy `dong_goi.py` để kiểm đóng gói được. README, CONTRIBUTING cập nhật theo.
+
 ## [1.1.0] - 2026-11-29
 
 **MINOR**: trang quản trị chỉ rõ người được phân công (tính năng mới), Ký số có trang quản trị; sửa triển khai cùng máy
@@ -84,6 +93,7 @@ Tương thích bên dưới).
   kèm lý do, khi chạy với 0.4.0.
 - Desktiny 0.5.0: chạy đủ mọi ca. CI cài thật vào cả hai bản (`v0.4.0`, `v0.5.0`); SDK Python lấy từ tag `v0.5.0`.
 
-[Unreleased]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.0.0

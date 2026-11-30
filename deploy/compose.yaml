@@ -7,7 +7,7 @@ x-plugin: &plugin
   build:
     context: ..
     dockerfile: deploy/Dockerfile
-  image: desktiny-expansion-plugins:1.1.0
+  image: desktiny-expansion-plugins:1.1.1
   restart: unless-stopped
   read_only: true
   tmpfs: [/tmp]
