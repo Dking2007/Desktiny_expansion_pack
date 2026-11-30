@@ -41,7 +41,7 @@ def test_each_expansion_gets_its_pack_and_plugins_as_zips_with_an_install_guide(
         # Văn thư borrows these from Một cửa: the same zips are also in its own folder.
         "van-thu/plugin-so-van-ban-1.2.0.zip", "van-thu/plugin-ky-so-1.2.0.zip", "van-thu/plugin-tinh-han-1.1.1.zip",
         "van-hanh/goi-van-hanh-1.0.0.zip", "van-hanh/plugin-cam-bien-1.0.0.zip",
-        "quan-tri-du-lieu/plugin-luu-tru-lich-su-1.0.0.zip", "may-chu-plugin/may-chu-plugin-1.1.0.zip",
+        "quan-tri-du-lieu/plugin-luu-tru-lich-su-1.0.0.zip", "may-chu-plugin/may-chu-plugin-1.1.1.zip",
     } == paths  # fmt: skip
     guide = (out / "HUONG-DAN-CAI.txt").read_text(encoding="utf-8")
     assert all(path in guide for path in paths)
@@ -53,7 +53,7 @@ def test_each_expansion_gets_its_pack_and_plugins_as_zips_with_an_install_guide(
     assert {"ui/giao-dien.css", "ui/bieu-do.js", "ui/mo-rong.js", "ui/phong-chu/be-vietnam-pro-vietnamese-700-normal.woff2"} <= tinh_han
     # A connected plugin's zip is its manifest; its server is in the server bundle, in the same layout as here.
     assert names(out / "mot-cua-xa/plugin-so-van-ban-1.2.0.zip") == {"desktiny-plugin.json"}
-    server = names(out / "may-chu-plugin/may-chu-plugin-1.1.0.zip")
+    server = names(out / "may-chu-plugin/may-chu-plugin-1.1.1.zip")
     assert {"lib/mo_rong/server.py", "deploy/compose.yaml", "deploy/Dockerfile",
             "expansion/mot-cua-xa/plugins/so-van-ban/server.py", "expansion/nhan-su/plugins/cham-cong/server.py",
             "expansion/van-hanh/plugins/cam-bien/server.py"} <= server  # fmt: skip
@@ -83,9 +83,9 @@ def test_host_points_connected_plugins_at_the_real_server(tmp_path):
 def test_only_the_chosen_packs_and_plugins_are_built(tmp_path):
     built = {path for path, _, _ in dong_goi.build(out=tmp_path, only=["tinh-han", "plugin-cham-cong, ky-so"])}
     assert built == {"mot-cua-xa/plugin-tinh-han-1.1.1.zip", "nhan-su/plugin-cham-cong-1.1.0.zip",
-                     "mot-cua-xa/plugin-ky-so-1.2.0.zip", "may-chu-plugin/may-chu-plugin-1.1.0.zip"}  # fmt: skip
+                     "mot-cua-xa/plugin-ky-so-1.2.0.zip", "may-chu-plugin/may-chu-plugin-1.1.1.zip"}  # fmt: skip
     # The server bundle holds only the chosen connected plugins, and the guide starts just those services.
-    server = names(tmp_path / "may-chu-plugin/may-chu-plugin-1.1.0.zip")
+    server = names(tmp_path / "may-chu-plugin/may-chu-plugin-1.1.1.zip")
     assert "expansion/nhan-su/plugins/cham-cong/server.py" in server and "expansion/mot-cua-xa/plugins/ky-so/server.py" in server
     assert not any("so-van-ban" in path or "luong-kpi" in path for path in server)
     assert "up -d --build ky-so cham-cong" in (tmp_path / "HUONG-DAN-CAI.txt").read_text(encoding="utf-8")
@@ -108,11 +108,11 @@ def test_a_borrowing_expansion_builds_complete_without_opening_the_lenders_folde
     built = {path for path, _, _ in dong_goi.build(out=tmp_path, only=["van-thu"])}
     assert all(path.startswith(("van-thu/", "may-chu-plugin/")) for path in built)
     assert (tmp_path / "van-thu/plugin-ky-so-1.2.0.zip").read_bytes() == dong_goi.zipped(dong_goi.connected_plugin_files("ky-so"))
-    server = names(tmp_path / "may-chu-plugin/may-chu-plugin-1.1.0.zip")
+    server = names(tmp_path / "may-chu-plugin/may-chu-plugin-1.1.1.zip")
     assert {"expansion/van-thu/plugins/so-van-ban-den/server.py", "expansion/mot-cua-xa/plugins/ky-so/server.py"} <= server
     # Building a lender's plugin on its own puts it in the lender's folder only.
     assert {p for p, _, _ in dong_goi.build(out=tmp_path, only=["ky-so"])} == {
-        "mot-cua-xa/plugin-ky-so-1.2.0.zip", "may-chu-plugin/may-chu-plugin-1.1.0.zip"}  # fmt: skip
+        "mot-cua-xa/plugin-ky-so-1.2.0.zip", "may-chu-plugin/may-chu-plugin-1.1.1.zip"}  # fmt: skip
 
 
 def test_menu_numbers_follow_the_catalog_and_unknown_names_are_refused(tmp_path):

@@ -73,7 +73,7 @@ Mảng phụ trách ghi theo lịch sử commit.
   | Đổi hoặc bỏ mã trường biểu mẫu mà plugin dùng, bỏ gói hay plugin, cần Desktiny bản chính mới hơn | MAJOR `X.0.0` |
 - Định dạng manifest (`desktiny-pack/1`, `desktiny-plugin/1`, `desktiny-plugin/2`) chỉ đổi khi có thay đổi phá vỡ
   tương thích.
-- Phát hành bằng tag `vX.Y.Z` (workflow `release.yml`). Hiện chưa có bản phát hành; bản đầu tiên dự kiến là `v1.0.0`.
+- Phát hành bằng tag `vX.Y.Z` (workflow `release.yml`). Release đính kèm mã nguồn `.tar.gz` và `SHA256SUMS`; các gói `.zip` đóng từ mã nguồn (`make dist`).
 
 ## Giấy phép của phần đóng góp
 
