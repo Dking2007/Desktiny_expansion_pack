@@ -41,6 +41,7 @@ Theme packs and plugins for HR, commune one-stop service, records office, equipm
 
 | Expansion Pack | Minimum Desktiny | Tested |
 |---|---|---|
+| [1.1.2](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.2) (30 Nov 2026) | 0.4.0, 0.8.0 recommended | Every `.zip` carries `LICENSE`, `NOTICE` and the fonts' OFL; the CI job `cai-vao-desktiny` installs into Desktiny `v0.4.0` to `v0.8.0` |
 | [1.1.1](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.1) (30 Nov 2026) | 0.4.0, 0.6.0 recommended | As 1.1.0; the release attaches source `.tar.gz` only, build with `make dist` |
 | [1.1.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.0) (29 Nov 2026) | 0.4.0, 0.6.0 recommended | 29 Nov 2026: the CI job `cai-vao-desktiny` installs into Desktiny `v0.4.0`, `v0.5.0`, `v0.5.1`, `v0.6.0` |
 | [1.0.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.0.0) (29 Nov 2026) | 0.4.0, 0.5.0 recommended | 29 Nov 2026: the CI job `cai-vao-desktiny` installs into Desktiny `v0.4.0` and `v0.5.0`. 28 Nov 2026: the GitHub CI job `cai-vao-desktiny` installs every pack and plugin into Desktiny tag `v0.4.0` and runs the flows ([run 46137625759](https://github.com/Dking2007/Desktiny_expansion_pack/actions/runs/46137625759)): 6 passed, 2 skipped (B1, B8: two Desktiny bugs fixed after 0.4.0); against Desktiny `main` (to be released as 0.5.0) all pass locally; the same day a One-stop dossier was approved by hand on a Desktiny built from `main` and closed as expected |
@@ -220,12 +221,14 @@ owner cannot yet submit a case created by a flow (fixed after 0.4.0). Details (i
 
 ## Packaging
 
+Once first: `pip install -r requirements.txt` (Python 3.11+; installs the `desktiny-plugin` SDK from Desktiny's source to
+check manifests as Desktiny does). Without it, packaging stops with `ModuleNotFoundError: desktiny_plugin`.
+
 Pick one:
 
 | Way | Command |
 |---|---|
 | Windows | **Double-click `build.bat`** → choose from the list (Enter = all); `dist` opens when done |
-| VS Code | **Ctrl+Shift+B** → "Đóng gói (dist/*.zip)" |
 | Command line | `python scripts/dong_goi.py` · `./build.sh` · `make build` |
 
 Choose what to package by number or name, for example:
@@ -382,7 +385,7 @@ Once: `pip install -r requirements.txt pytest ruff` (Desktiny's Python SDK and t
 | `reuse lint` | Every file declares its licence | the `reuse` tool |
 
 Without `make` (Windows): `set PYTHONPATH=lib`, then `python -m pytest -q tests --ignore=tests/desktiny` and
-`node --test tests/js/*.test.mjs`. CI runs lint, tests, JS tests, packaging, and a trial install into Desktiny `v0.4.0`.
+`node --test tests/js/*.test.mjs`. CI runs lint, tests, JS tests, packaging, and a trial install into every released Desktiny (`v0.4.0` to `v0.8.0`).
 
 Run a plugin by hand:
 

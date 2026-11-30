@@ -41,12 +41,14 @@ Gói giao diện và plugin cho nhân sự, một cửa cấp xã, văn thư, v�
 
 | Expansion Pack | Desktiny tối thiểu | Đã chạy thử |
 |---|---|---|
+| [1.1.2](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.2) (30/11/2026) | 0.4.0, khuyên dùng 0.8.0 | Mỗi `.zip` kèm `LICENSE`, `NOTICE`, bản OFL của phông; job CI `cai-vao-desktiny` cài thật vào Desktiny `v0.4.0` tới `v0.8.0` |
 | [1.1.1](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.1) (30/11/2026) | 0.4.0, khuyên dùng 0.6.0 | Như 1.1.0; Release chỉ đính kèm mã nguồn `.tar.gz`, đóng gói bằng `make dist` |
 | [1.1.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.0) (29/11/2026) | 0.4.0, khuyên dùng 0.6.0 | 29/11/2026: job CI `cai-vao-desktiny` cài thật vào Desktiny `v0.4.0`, `v0.5.0`, `v0.5.1`, `v0.6.0` |
 | [1.0.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.0.0) (29/11/2026) | 0.4.0, khuyên dùng 0.5.0 | 29/11/2026: job CI `cai-vao-desktiny` cài thật vào Desktiny `v0.4.0` và `v0.5.0`. 28/11/2026: job CI `cai-vao-desktiny` trên GitHub cài mọi gói và plugin vào Desktiny tag `v0.4.0` rồi chạy luồng ([lần chạy 46137625759](https://github.com/Dking2007/Desktiny_expansion_pack/actions/runs/46137625759)): 6 đạt, 2 bỏ qua (B1, B8: hai lỗi Desktiny đã sửa sau 0.4.0); với Desktiny `main` (bản sẽ phát hành 0.5.0) chạy đủ trên máy; cùng ngày duyệt tay một hồ sơ Một cửa trên bản Desktiny dựng từ `main`, hồ sơ đóng đúng |
 
 > Tải mã nguồn của bản phát hành ở [Releases](https://github.com/Dking2007/Desktiny_expansion_pack/releases) (`desktiny-expansion-pack-*.tar.gz`, kiểm bằng `SHA256SUMS`),
-> giải nén rồi đóng gói: `make dist` (Windows: `build.bat`), các tệp `.zip` để cài nằm trong `dist/`. Xem mục
+> giải nén, cài phụ thuộc đóng gói một lần (`pip install -r requirements.txt`, cần Python 3.11+ và mạng) rồi đóng gói:
+> `make dist` (Windows: `build.bat`), các tệp `.zip` để cài nằm trong `dist/`. Xem mục
 > [Đóng gói](#đóng-gói). Từ `v1.1.1`, Release chỉ đính kèm mã nguồn ở định dạng mở.
 
 ## Mục lục
@@ -217,12 +219,14 @@ trình hồ sơ nháp còn lỗi B8 (xem [Giới hạn](#giới-hạn)). Chi ti�
 
 ## Đóng gói
 
+Cần một lần trước: `pip install -r requirements.txt` (Python 3.11+; cài SDK `desktiny-plugin` từ mã nguồn Desktiny để
+kiểm manifest như Desktiny). Thiếu bước này thì đóng gói báo `ModuleNotFoundError: desktiny_plugin`.
+
 Chọn một cách:
 
 | Cách | Lệnh |
 |---|---|
 | Windows | **Bấm đúp `build.bat`** → chọn từ danh sách (Enter = tất cả); xong sẽ mở thư mục `dist` |
-| VS Code | **Ctrl+Shift+B** → “Đóng gói (dist/*.zip)” |
 | Dòng lệnh | `python scripts/dong_goi.py` · `./build.sh` · `make build` |
 
 ### Chọn gói, plugin cần đóng gói
@@ -398,7 +402,7 @@ Chi tiết và nguồn: [THIRD_PARTY.md](THIRD_PARTY.md), [NOTICE](NOTICE). Mọ
   khi dùng với dữ liệu thật.
 - **Ký số** là chữ ký mô phỏng bằng HMAC, không phải chữ ký số có giá trị pháp lý.
 - Quy chế, thủ tục, thời hạn, ngày lễ và mức tiền trong các bản mẫu chỉ để minh hoạ.
-- **Với Desktiny 0.4.0** còn hai lỗi phía Desktiny, đã sửa ở nhánh `tich-hop/olp-2026-11-28` (bản phát hành sau 0.4.0):
+- **Với Desktiny 0.4.0** còn hai lỗi phía Desktiny, đã sửa từ Desktiny 0.5.0:
   - Hồ sơ của các quy trình trong gói (kết thúc bằng bước thông báo, không có bước Kết thúc) kẹt ở “Đang xử lý” sau
     bước duyệt cuối (B1).
   - Chủ hồ sơ không trình được hồ sơ do bước **Tạo hồ sơ** của luồng tạo ra, nên sổ tiếp nhận trực tuyến không gắn được
@@ -434,8 +438,8 @@ Cài một lần: `pip install -r requirements.txt pytest ruff` (SDK Python củ
 | `reuse lint` | Mọi tệp có khai báo giấy phép | công cụ `reuse` |
 
 Không có `make` (Windows): `set PYTHONPATH=lib` rồi `python -m pytest -q tests --ignore=tests/desktiny`;
-`node --test tests/js/*.test.mjs`. Trong VS Code: tác vụ “Kiểm thử”. CI chạy lint, test, test-js, đóng gói, và cài thử
-vào Desktiny `v0.4.0`.
+`node --test tests/js/*.test.mjs`. CI chạy lint, test, test-js, đóng gói, và cài thử vào các bản Desktiny đã phát hành
+(`v0.4.0` tới `v0.8.0`, xem `cai-vao-desktiny` trong `.github/workflows/ci.yml`).
 
 ### Chạy thử một plugin
 

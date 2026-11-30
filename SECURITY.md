@@ -12,7 +12,8 @@ thể làm lộ hoặc sửa dữ liệu thật. Vì vậy **đừng mở issue 
 
 | Phiên bản | Nhận bản vá bảo mật |
 |---|---|
-| 1.0.x | Có (sau khi phát hành `v1.0.0`; hiện nhánh `main` là bản phát triển của 1.0.x) |
+| 1.1.x (mới nhất: 1.1.2) | Có |
+| 1.0.x | Không; hãy nâng lên 1.1.2 |
 | Nhánh, commit chưa phát hành | Không, hãy dùng bản phát hành mới nhất |
 
 ## Cách báo
