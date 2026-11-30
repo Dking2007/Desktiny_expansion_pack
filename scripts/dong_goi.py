@@ -128,7 +128,7 @@ def plugins(expansion: str | None = None) -> tuple[list[str], list[str]]:
 
 
 def pack_files(name: str) -> dict[str, bytes]:
-    return folder(pack_dir(name))
+    return folder(pack_dir(name)) | legal_files()
 
 
 def manifest(name: str, host: str | None = None) -> dict:
@@ -139,6 +139,32 @@ def manifest(name: str, host: str | None = None) -> dict:
         # A domain name sits behind a reverse proxy (https, one path per plugin); a bare host keeps the port.
         data["base_url"] = f"https://{host}/{name}" if "." in host else f"{parts.scheme}://{host}:{parts.port}"
     return data
+
+
+NOTICES = """# Giấy phép và thành phần bên thứ ba trong gói này
+
+Mã của gói (manifest, trang, `ui/chung.css`, `ui/giao-dien.css`, `ui/mo-rong.js`, `ui/bieu-do.js`) thuộc
+Desktiny Expansion Pack, giấy phép Apache-2.0: toàn văn ở `LICENSE` cạnh tệp này.
+
+| Thành phần | Tệp trong gói | Giấy phép | Nguồn |
+|---|---|---|---|
+| SDK khung plugin của Desktiny, © 2026 Desktiny contributors | `ui/desktiny-plugin-sdk.js` | Apache-2.0 (`LICENSE`) | https://github.com/Dking2007/DXOS_Desktiny |
+| Be Vietnam Pro, © 2021 The Be Vietnam Pro Project Authors | `ui/phong-chu/be-vietnam-pro-*.woff2` | SIL OFL 1.1 (`ui/phong-chu/OFL-BeVietnamPro.txt`) | https://github.com/bettergui/BeVietnamPro |
+| Source Sans 3, © 2023 Adobe, tên dành riêng "Source" | `ui/phong-chu/source-sans-3-*.woff2` | SIL OFL 1.1 (`ui/phong-chu/OFL-SourceSans3.txt`) | https://github.com/adobe-fonts/source-sans |
+
+Phông chữ dùng nguyên bản, không sửa; OFL cho phép phân phối kèm phần mềm, không bán riêng phông.
+"""
+
+
+def legal_files(fonts: bool = False) -> dict[str, bytes]:
+    """What every zip carries so it can be passed on alone: the Apache LICENSE and NOTICE of this project, and,
+    when it bundles the shared page SDK and fonts, THIRD_PARTY_NOTICES.md and the two OFL texts next to the fonts."""
+    files = {"LICENSE": (ROOT / "LICENSE").read_bytes(), "NOTICE": (ROOT / "NOTICE").read_bytes()}
+    if fonts:
+        files["THIRD_PARTY_NOTICES.md"] = NOTICES.encode()
+        for text in sorted((ROOT / "sdk" / "phong-chu").glob("OFL-*.txt")):
+            files[f"ui/phong-chu/{text.name}"] = text.read_bytes()
+    return files
 
 
 def packaged_plugin_files(name: str) -> dict[str, bytes]:
@@ -153,7 +179,7 @@ def packaged_plugin_files(name: str) -> dict[str, bytes]:
         files[f"ui/phong-chu/{font.name}"] = font.read_bytes()
     if (base / "README.md").is_file():
         files["README.md"] = (base / "README.md").read_bytes()
-    return files
+    return files | legal_files(fonts=True)
 
 
 def connected_plugin_files(name: str, host: str | None = None) -> dict[str, bytes]:
@@ -162,7 +188,7 @@ def connected_plugin_files(name: str, host: str | None = None) -> dict[str, byte
     files = {"desktiny-plugin.json": text.encode()}
     if (plugin_dir(name) / "README.md").is_file():
         files["README.md"] = (plugin_dir(name) / "README.md").read_bytes()
-    return files
+    return files | legal_files()
 
 
 def server_files(connected: list[str] | None = None) -> dict[str, bytes]:
@@ -176,7 +202,8 @@ def server_files(connected: list[str] | None = None) -> dict[str, bytes]:
         base = plugin_dir(name)
         prefix = base.relative_to(ROOT).as_posix()
         files |= {f"{prefix}/{path}": data for path, data in folder(base).items()}
-    files["LICENSE"] = (ROOT / "LICENSE").read_bytes()
+    files |= legal_files()  # sdk/phong-chu/ above already carries the two OFL texts next to the fonts
+    files["THIRD_PARTY.md"] = (ROOT / "THIRD_PARTY.md").read_bytes()
     files["requirements.txt"] = (ROOT / "requirements.txt").read_bytes()
     return files
 

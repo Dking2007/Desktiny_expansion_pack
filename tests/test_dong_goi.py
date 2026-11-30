@@ -52,7 +52,7 @@ def test_each_expansion_gets_its_pack_and_plugins_as_zips_with_an_install_guide(
     assert {"desktiny-plugin.json", "ui/tinh-han.html", "ui/desktiny-plugin-sdk.js", "ui/chung.css"} <= tinh_han
     assert {"ui/giao-dien.css", "ui/bieu-do.js", "ui/mo-rong.js", "ui/phong-chu/be-vietnam-pro-vietnamese-700-normal.woff2"} <= tinh_han
     # A connected plugin's zip is its manifest; its server is in the server bundle, in the same layout as here.
-    assert names(out / "mot-cua-xa/plugin-so-van-ban-1.2.0.zip") == {"desktiny-plugin.json"}
+    assert names(out / "mot-cua-xa/plugin-so-van-ban-1.2.0.zip") == {"desktiny-plugin.json", "LICENSE", "NOTICE"}
     server = names(out / "may-chu-plugin/may-chu-plugin-1.1.1.zip")
     assert {"lib/mo_rong/server.py", "deploy/compose.yaml", "deploy/Dockerfile",
             "expansion/mot-cua-xa/plugins/so-van-ban/server.py", "expansion/nhan-su/plugins/cham-cong/server.py",
@@ -190,3 +190,25 @@ def test_a_dossier_flow_without_an_ending_is_reported_but_still_built(tmp_path, 
     # Every shipped pack now ends each path explicitly.
     for name in ("nhan-su", "mot-cua-xa", "van-thu", "van-hanh"):
         assert dong_goi.pack_warnings(name) == [], name
+
+
+def test_every_zip_carries_its_licences(tmp_path):
+    """Một tệp .zip chuyển đi một mình vẫn kèm giấy phép: Apache LICENSE và NOTICE ở mọi gói; gói có phông và SDK trang
+    thêm THIRD_PARTY_NOTICES.md và hai bản OFL cạnh phông."""
+    out = tmp_path / "dist"
+    dong_goi.build(out=out)
+    zips = sorted(out.rglob("*.zip"))
+    assert zips
+    for path in zips:
+        inside = names(path)
+        assert {"LICENSE", "NOTICE"} <= inside, path.name
+        if any(name.endswith(".woff2") for name in inside):
+            fonts = {n.rsplit("/", 1)[0] for n in inside if n.endswith(".woff2")}
+            for folder in fonts:
+                assert {f"{folder}/OFL-BeVietnamPro.txt", f"{folder}/OFL-SourceSans3.txt"} <= inside, path.name
+        if any(name.endswith("desktiny-plugin-sdk.js") for name in inside) and path.name.startswith("plugin-"):
+            assert "THIRD_PARTY_NOTICES.md" in inside, path.name
+    with zipfile.ZipFile(next(p for p in zips if p.name.startswith("plugin-") and "ui/desktiny-plugin-sdk.js" in names(p))) as z:
+        notices = z.read("THIRD_PARTY_NOTICES.md").decode()
+        assert "SIL OFL 1.1" in notices and "Apache-2.0" in notices
+        assert b"Apache License" in z.read("LICENSE")
