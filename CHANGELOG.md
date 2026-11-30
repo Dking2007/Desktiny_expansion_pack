@@ -11,6 +11,11 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 
 ## [Unreleased]
 
+### Added
+- Mỗi `.zip` tự mang giấy phép: `LICENSE` và `NOTICE` ở mọi gói giao diện, plugin và gói máy chủ; plugin có SDK trang và
+  phông thêm `THIRD_PARTY_NOTICES.md` cùng hai bản SIL OFL 1.1 cạnh phông; gói máy chủ thêm `THIRD_PARTY.md`. Trước đây
+  phông OFL và SDK Apache-2.0 nằm trong `.zip` mà không kèm văn bản giấy phép. Test mở từng `.zip` sau khi đóng gói.
+
 ### Changed
 - Huy hiệu REUSE lấy từ workflow `reuse.yml` (`fsfe/reuse-action` chạy `reuse lint` trên mỗi lần push và PR), thay
   huy hiệu của api.reuse.software: kho đã đăng ký và xác nhận e-mail nhưng máy chủ REUSE chưa trả kết quả

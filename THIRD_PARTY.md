@@ -15,6 +15,11 @@ plugin khác (không cookie, không cùng origin). Vì vậy mỗi gói, mỗi p
 gói. Các tệp này chép **nguyên văn, không sửa** (chỉ khác ký tự xuống dòng), giữ header và giấy phép gốc; không phải mã
 của nhóm và không tính là phần đóng góp của repo ([#8](https://github.com/Dking2007/Desktiny_expansion_pack/issues/8)).
 
+Mỗi `.zip` do `scripts/dong_goi.py` tạo đều mang theo giấy phép để chuyển đi một mình vẫn đủ: `LICENSE` (Apache-2.0) và
+`NOTICE` ở gốc mọi gói; plugin có SDK trang và phông thêm `THIRD_PARTY_NOTICES.md` (bảng thành phần bên thứ ba) và hai
+bản OFL (`ui/phong-chu/OFL-BeVietnamPro.txt`, `ui/phong-chu/OFL-SourceSans3.txt`) cạnh phông; gói máy chủ plugin thêm
+`THIRD_PARTY.md`. `tests/test_dong_goi.py` mở từng `.zip` sau khi đóng gói để kiểm.
+
 ## Phông chữ (`sdk/phong-chu/`)
 
 | Thành phần | Giấy phép | Nguồn | Tệp |
