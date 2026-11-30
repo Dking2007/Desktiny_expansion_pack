@@ -18,6 +18,7 @@ from __future__ import annotations
 import json
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -143,6 +144,8 @@ def build(settings: Settings | None = None, store: Store | None = None, fetch_at
         url, key = str(config().get("url_cham_cong") or ""), str(config().get("khoa_cham_cong") or "")
         if not url or not key:
             return None, "Chưa nối plugin Chấm công: tính đủ công."
+        if urllib.parse.urlsplit(url).scheme not in ("http", "https"):  # không đọc file:, ftp: từ cấu hình
+            return None, "Địa chỉ plugin Chấm công phải là http hoặc https: tính đủ công."
         request = urllib.request.Request(url.rstrip("/") + f"/share/cong?thang={month}", headers={"X-Share-Key": key})
         try:
             with urllib.request.urlopen(request, timeout=10) as response:  # noqa: S310 (an administrator's URL)

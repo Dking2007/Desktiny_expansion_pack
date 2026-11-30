@@ -11,15 +11,28 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-11-30
+
+**PATCH**: đổi cách đóng gói, tài liệu và một bản vá nhỏ ở plugin Lương KPI (1.2.1). Các `.zip` khác giữ nguyên tên;
+nội dung chỉ thêm tệp giấy phép. Tương thích: Desktiny tối thiểu 0.4.0, khuyên dùng 0.8.0; CI cài thật vào Desktiny `v0.4.0` tới
+`v0.8.0`.
+
 ### Added
 - Mỗi `.zip` tự mang giấy phép: `LICENSE` và `NOTICE` ở mọi gói giao diện, plugin và gói máy chủ; plugin có SDK trang và
   phông thêm `THIRD_PARTY_NOTICES.md` cùng hai bản SIL OFL 1.1 cạnh phông; gói máy chủ thêm `THIRD_PARTY.md`. Trước đây
   phông OFL và SDK Apache-2.0 nằm trong `.zip` mà không kèm văn bản giấy phép. Test mở từng `.zip` sau khi đóng gói.
 
 ### Changed
+- Tài liệu: bước `pip install -r requirements.txt` trước khi đóng gói (README, ghi chú phát hành); bảng tương thích
+  thêm 1.1.2; bỏ nhắc tác vụ VS Code không có trong kho; `SECURITY.md` hỗ trợ dòng 1.1.x.
+- CI: token chỉ đọc, ghim phiên bản `pytest` và `ruff`.
 - Huy hiệu REUSE lấy từ workflow `reuse.yml` (`fsfe/reuse-action` chạy `reuse lint` trên mỗi lần push và PR), thay
   huy hiệu của api.reuse.software: kho đã đăng ký và xác nhận e-mail nhưng máy chủ REUSE chưa trả kết quả
   (`uninitialised`).
+
+### Security
+- Plugin Lương KPI 1.2.0 → 1.2.1: chỉ gọi địa chỉ plugin Chấm công bằng `http` hoặc `https` (không đọc `file:`, `ftp:`
+  từ cấu hình). Tên tệp đổi thành `plugin-luong-kpi-1.2.1.zip`; các gói và plugin khác giữ nguyên tên.
 
 ## [1.1.1] - 2026-11-30
 
@@ -103,7 +116,8 @@ Tương thích bên dưới).
   kèm lý do, khi chạy với 0.4.0.
 - Desktiny 0.5.0: chạy đủ mọi ca. CI cài thật vào cả hai bản (`v0.4.0`, `v0.5.0`); SDK Python lấy từ tag `v0.5.0`.
 
-[Unreleased]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.2...HEAD
+[1.1.2]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.0.0
