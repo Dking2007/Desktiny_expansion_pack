@@ -13,11 +13,23 @@ jobs:
         with: { python-version: "3.13" }
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
-      - run: pip install pytest==8.4.2 ruff==0.13.3 -r requirements.txt
+      - run: pip install -r requirements-dev.txt
       - run: make lint
       - run: make test
       - run: make test-js
       - run: make dist
+  may-sach:
+    # Đúng như BUILD.md trên Ubuntu 24.04 sạch: Python hệ thống 3.12, chưa cài gì bằng pip, từ gói nguồn phát hành.
+    runs-on: ubuntu-24.04
+    container: ubuntu:24.04
+    steps:
+      - run: apt-get update && apt-get install -y --no-install-recommends ca-certificates git make python3 python3-venv
+      - uses: actions/checkout@v4
+      - name: Giải nén gói nguồn, đóng gói và chạy test
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          mkdir /tmp/nguon && git archive HEAD | tar -x -C /tmp/nguon
+          cd /tmp/nguon && make dist && make test && ./build.sh nhan-su
   cai-vao-desktiny:
     runs-on: ubuntu-24.04
     strategy:

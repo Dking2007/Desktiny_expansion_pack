@@ -41,13 +41,14 @@ Gói giao diện và plugin cho nhân sự, một cửa cấp xã, văn thư, v�
 
 | Expansion Pack | Desktiny tối thiểu | Đã chạy thử |
 |---|---|---|
+| [1.1.3](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.3) (02/12/2026) | 0.4.0, khuyên dùng 0.8.0 trở lên | Như 1.1.2; phông chữ tải lúc đóng gói thay vì chép trong kho, `make dist` chạy được ngay trên Ubuntu sạch; CI dựng từ gói nguồn trong `ubuntu:24.04` |
 | [1.1.2](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.2) (30/11/2026) | 0.4.0, khuyên dùng 0.8.0 | Mỗi `.zip` kèm `LICENSE`, `NOTICE`, bản OFL của phông; job CI `cai-vao-desktiny` cài thật vào Desktiny `v0.4.0` tới `v0.8.0` |
 | [1.1.1](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.1) (30/11/2026) | 0.4.0, khuyên dùng 0.6.0 | Như 1.1.0; Release chỉ đính kèm mã nguồn `.tar.gz`, đóng gói bằng `make dist` |
 | [1.1.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.0) (29/11/2026) | 0.4.0, khuyên dùng 0.6.0 | 29/11/2026: job CI `cai-vao-desktiny` cài thật vào Desktiny `v0.4.0`, `v0.5.0`, `v0.5.1`, `v0.6.0` |
 | [1.0.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.0.0) (29/11/2026) | 0.4.0, khuyên dùng 0.5.0 | 29/11/2026: job CI `cai-vao-desktiny` cài thật vào Desktiny `v0.4.0` và `v0.5.0`. 28/11/2026: job CI `cai-vao-desktiny` trên GitHub cài mọi gói và plugin vào Desktiny tag `v0.4.0` rồi chạy luồng ([lần chạy 46137625759](https://github.com/Dking2007/Desktiny_expansion_pack/actions/runs/46137625759)): 6 đạt, 2 bỏ qua (B1, B8: hai lỗi Desktiny đã sửa sau 0.4.0); với Desktiny `main` (bản sẽ phát hành 0.5.0) chạy đủ trên máy; cùng ngày duyệt tay một hồ sơ Một cửa trên bản Desktiny dựng từ `main`, hồ sơ đóng đúng |
 
 > Tải mã nguồn của bản phát hành ở [Releases](https://github.com/Dking2007/Desktiny_expansion_pack/releases) (`desktiny-expansion-pack-*.tar.gz`, kiểm bằng `SHA256SUMS`),
-> giải nén, cài phụ thuộc đóng gói một lần (`pip install -r requirements.txt`, cần Python 3.11+ và mạng) rồi đóng gói:
+> giải nén rồi đóng gói (cần Python 3.11+, lần đầu cần mạng; chi tiết [BUILD.md](BUILD.md)):
 > `make dist` (Windows: `build.bat`), các tệp `.zip` để cài nằm trong `dist/`. Xem mục
 > [Đóng gói](#đóng-gói). Từ `v1.1.1`, Release chỉ đính kèm mã nguồn ở định dạng mở.
 
@@ -219,8 +220,8 @@ trình hồ sơ nháp còn lỗi B8 (xem [Giới hạn](#giới-hạn)). Chi ti�
 
 ## Đóng gói
 
-Cần một lần trước: `pip install -r requirements.txt` (Python 3.11+; cài SDK `desktiny-plugin` từ mã nguồn Desktiny để
-kiểm manifest như Desktiny). Thiếu bước này thì đóng gói báo `ModuleNotFoundError: desktiny_plugin`.
+Máy sạch cần gì, dựng thế nào: [BUILD.md](BUILD.md). `make dist`, `build.sh`, `build.bat` tự tạo `.venv` và cài SDK
+`desktiny-plugin` lần đầu (để kiểm manifest như Desktiny), rồi tải phông chữ đã ghim SHA-256 vào `sdk/phong-chu/`.
 
 Chọn một cách:
 
@@ -286,7 +287,7 @@ dist/
 │                       + bản sao plugin-so-van-ban, plugin-ky-so, plugin-tinh-han (dùng chung)
 ├── van-hanh/           goi-van-hanh-1.0.0.zip, plugin-cam-bien-1.0.0.zip
 ├── quan-tri-du-lieu/   plugin-luu-tru-lich-su-1.0.0.zip
-└── may-chu-plugin/     may-chu-plugin-1.0.0.zip   mã máy chủ 9 plugin kết nối + Dockerfile + compose.yaml
+└── may-chu-plugin/     may-chu-plugin-1.1.3.zip   mã máy chủ 9 plugin kết nối + Dockerfile + compose.yaml
 ```
 
 Plugin kết nối chỉ có manifest trong `.zip` (trang do máy chủ plugin phục vụ); plugin đóng gói có cả manifest, trang và
@@ -388,7 +389,7 @@ Báo lỗ hổng: xem [SECURITY.md](SECURITY.md).
 | Triển khai | Docker Compose, ảnh `python:3.13.5-slim-bookworm` | 3.13.5 | Giấy phép của ảnh nền | Một ảnh chung cho mọi plugin kết nối | Dịch vụ riêng |
 | SDK Python | `desktiny-plugin` 0.3.1 | Desktiny | Apache-2.0 | Ký, kiểm chữ ký, gọi API plugin | Phụ thuộc, cài theo `requirements.txt` |
 | SDK trang | `sdk/desktiny-plugin-sdk.js`, `mo-rong.js`, `bieu-do.js`, `chung.css` | cùng bản repo | Apache-2.0 | Trang plugin nói chuyện với khung Desktiny và máy chủ plugin | Mã đi kèm |
-| Phông chữ | Be Vietnam Pro, Source Sans 3 (`sdk/phong-chu/`) | tập con latin, vietnamese | OFL-1.1 | Chữ cho trang plugin | Tệp `.woff2` đi kèm |
+| Phông chữ | Be Vietnam Pro, Source Sans 3 (`sdk/phong-chu/`) | tập con latin, vietnamese | OFL-1.1 | Chữ cho trang plugin | Tải từ npm lúc đóng gói, không nằm trong kho |
 | Công cụ | pytest ≥ 8, ruff ≥ 0.6, Node 22 (`node --test`) | xem `pyproject.toml` | MIT / MIT / MIT | Kiểm thử, lint | Không đi vào sản phẩm |
 
 Chi tiết và nguồn: [THIRD_PARTY.md](THIRD_PARTY.md), [NOTICE](NOTICE). Mọi tệp có khai báo giấy phép theo chuẩn
@@ -426,7 +427,7 @@ docs/                   hướng dẫn tự tạo bản mở rộng; images/ (ba
 
 ### Kiểm thử
 
-Cài một lần: `pip install -r requirements.txt pytest ruff` (SDK Python của Desktiny và công cụ kiểm thử).
+`make` tự tạo `.venv` với SDK Python của Desktiny và công cụ kiểm thử (`requirements-dev.txt`).
 
 | Lệnh | Kiểm gì | Cần gì |
 |---|---|---|
@@ -452,7 +453,7 @@ Lệnh thứ hai đóng vai Desktiny: ký và gửi một lời gọi bước qu
 
 ## Đóng góp
 
-Quy trình: mở issue (có mẫu) → nhánh `feat/<số>-<tên>` → pull request có người khác duyệt → CI xanh mới gộp. Xem
+Quy trình: mở issue (có mẫu) → nhánh `feat/<số>-<tên>` → pull request, nhờ người khác xem → CI xanh mới gộp. Xem
 [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Lỗi và đề xuất
 gửi ở [Issues](https://github.com/Dking2007/Desktiny_expansion_pack/issues); lỗ hổng gửi riêng qua
 [Security Advisory](https://github.com/Dking2007/Desktiny_expansion_pack/security/advisories/new).
@@ -471,4 +472,4 @@ Phụ trách ghi theo lịch sử commit của repo này (`git log --no-merges`)
 
 ## Giấy phép
 
-Apache-2.0 ([LICENSE](LICENSE)). Phông chữ đi kèm theo SIL OFL 1.1; xem [THIRD_PARTY.md](THIRD_PARTY.md).
+Apache-2.0 ([LICENSE](LICENSE)). Phông chữ trong các `.zip` đóng gói theo SIL OFL 1.1; xem [THIRD_PARTY.md](THIRD_PARTY.md).

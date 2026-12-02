@@ -20,6 +20,10 @@ import dong_goi
 SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$")
 
 
+# Phông chữ không còn trong Git từ 1.1.3 (tải lúc đóng gói, cùng tệp như trước), nên việc bỏ chúng không đổi nội dung gói.
+FONTS = ":(exclude)sdk/phong-chu"
+
+
 def parse(version: str | None) -> tuple[int, int, int] | None:
     match = SEMVER.match(version or "")
     return tuple(int(x) for x in match.groups()) if match else None
@@ -35,7 +39,7 @@ def components() -> list[tuple[str, str, list[str]]]:
         out.append((f"gói {name}", f"{rel(d)}/desktiny-pack.json", [rel(d)]))
     for name in packaged + connected:
         d = dong_goi.plugin_dir(name)
-        watched = [rel(d)] + (["sdk"] if name in packaged else [])
+        watched = [rel(d)] + (["sdk", FONTS] if name in packaged else [])
         out.append((f"plugin {name}", f"{rel(d)}/desktiny-plugin.json", watched))
     return out
 

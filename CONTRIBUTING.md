@@ -57,7 +57,7 @@ Mảng phụ trách ghi theo lịch sử commit.
 - Tăng `version` trong manifest của gói hoặc plugin có nội dung thay đổi (tên tệp `.zip` lấy theo `version`).
 - Đổi giao diện: đính kèm ảnh trước và sau (dữ liệu mẫu giả).
 - CI xanh (`make lint`, `make test`, `make test-js`, `make dist`, cài thử vào Desktiny).
-- **Người khác duyệt**: ít nhất một người duyệt đồng ý; người viết không tự duyệt.
+- **Người khác xem**: nhờ ít nhất một thành viên khác xem. Việc gấp không có người xem thì ghi rõ trong PR trước khi tự merge.
 
 ## Đánh phiên bản và phát hành
 

@@ -41,13 +41,14 @@ Theme packs and plugins for HR, commune one-stop service, records office, equipm
 
 | Expansion Pack | Minimum Desktiny | Tested |
 |---|---|---|
+| [1.1.3](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.3) (2 Dec 2026) | 0.4.0, 0.8.0 or later recommended | As 1.1.2; fonts are fetched while packaging instead of being copied in the repository, `make dist` works on a clean Ubuntu; CI builds from the source archive in `ubuntu:24.04` |
 | [1.1.2](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.2) (30 Nov 2026) | 0.4.0, 0.8.0 recommended | Every `.zip` carries `LICENSE`, `NOTICE` and the fonts' OFL; the CI job `cai-vao-desktiny` installs into Desktiny `v0.4.0` to `v0.8.0` |
 | [1.1.1](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.1) (30 Nov 2026) | 0.4.0, 0.6.0 recommended | As 1.1.0; the release attaches source `.tar.gz` only, build with `make dist` |
 | [1.1.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.0) (29 Nov 2026) | 0.4.0, 0.6.0 recommended | 29 Nov 2026: the CI job `cai-vao-desktiny` installs into Desktiny `v0.4.0`, `v0.5.0`, `v0.5.1`, `v0.6.0` |
 | [1.0.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.0.0) (29 Nov 2026) | 0.4.0, 0.5.0 recommended | 29 Nov 2026: the CI job `cai-vao-desktiny` installs into Desktiny `v0.4.0` and `v0.5.0`. 28 Nov 2026: the GitHub CI job `cai-vao-desktiny` installs every pack and plugin into Desktiny tag `v0.4.0` and runs the flows ([run 46137625759](https://github.com/Dking2007/Desktiny_expansion_pack/actions/runs/46137625759)): 6 passed, 2 skipped (B1, B8: two Desktiny bugs fixed after 0.4.0); against Desktiny `main` (to be released as 0.5.0) all pass locally; the same day a One-stop dossier was approved by hand on a Desktiny built from `main` and closed as expected |
 
 > Download a release's source from [Releases](https://github.com/Dking2007/Desktiny_expansion_pack/releases) (`desktiny-expansion-pack-*.tar.gz`, check it with `SHA256SUMS`),
-> unpack it and build: `make dist` (Windows: `build.bat`); the `.zip` files to install land in `dist/`. See
+> unpack it and build (Python 3.11+, network on the first run, see [BUILD.md](BUILD.md)): `make dist` (Windows: `build.bat`); the `.zip` files to install land in `dist/`. See
 > [Packaging](#packaging). From `v1.1.1` a release attaches source in an open format only. Most documents linked below are in Vietnamese.
 
 ## Contents
@@ -221,8 +222,8 @@ owner cannot yet submit a case created by a flow (fixed after 0.4.0). Details (i
 
 ## Packaging
 
-Once first: `pip install -r requirements.txt` (Python 3.11+; installs the `desktiny-plugin` SDK from Desktiny's source to
-check manifests as Desktiny does). Without it, packaging stops with `ModuleNotFoundError: desktiny_plugin`.
+`make dist`, `build.sh` and `build.bat` create `.venv` with the `desktiny-plugin` SDK on the first run (to check manifests
+as Desktiny does) and fetch the fonts, pinned by SHA-256, into `sdk/phong-chu/`. Details: [BUILD.md](BUILD.md).
 
 Pick one:
 
@@ -270,7 +271,7 @@ dist/
 │                       + copies of plugin-so-van-ban, plugin-ky-so, plugin-tinh-han (shared)
 ├── van-hanh/           goi-van-hanh-1.0.0.zip, plugin-cam-bien-1.0.0.zip
 ├── quan-tri-du-lieu/   plugin-luu-tru-lich-su-1.0.0.zip
-└── may-chu-plugin/     may-chu-plugin-1.0.0.zip   server code of 9 connected plugins + Dockerfile + compose.yaml
+└── may-chu-plugin/     may-chu-plugin-1.1.3.zip   server code of 9 connected plugins + Dockerfile + compose.yaml
 ```
 
 A connected plugin's `.zip` holds only the manifest (pages are served by the plugin server); a packaged plugin holds
@@ -344,7 +345,7 @@ Report vulnerabilities: see [SECURITY.md](SECURITY.md).
 | Deployment | Docker Compose, image `python:3.13.5-slim-bookworm` | 3.13.5 | Licence of the base image | One shared image for all connected plugins | Separate service |
 | Python SDK | `desktiny-plugin` 0.3.1 | Desktiny | Apache-2.0 | Sign, verify, call the plugin API | Dependency, installed from `requirements.txt` |
 | Page SDK | `sdk/desktiny-plugin-sdk.js`, `mo-rong.js`, `bieu-do.js`, `chung.css` | same as this repo | Apache-2.0 | Plugin pages talk to Desktiny's frame and the plugin server | Bundled code |
-| Fonts | Be Vietnam Pro, Source Sans 3 (`sdk/phong-chu/`) | latin, vietnamese subsets | OFL-1.1 | Type for plugin pages | Bundled `.woff2` files |
+| Fonts | Be Vietnam Pro, Source Sans 3 (`sdk/phong-chu/`) | latin, vietnamese subsets | OFL-1.1 | Type for plugin pages | Fetched from npm while packaging, not in the repository |
 | Tools | pytest ≥ 8, ruff ≥ 0.6, Node 22 (`node --test`) | see `pyproject.toml` | MIT / MIT / MIT | Tests, lint | Not part of the product |
 
 Details and sources: [THIRD_PARTY.md](THIRD_PARTY.md), [NOTICE](NOTICE). Every file declares its licence following the
@@ -373,7 +374,7 @@ requirements.txt        Desktiny's Python SDK (desktiny-plugin), installed from 
 docs/                   build-your-own guide; images/ (banner, Desktiny logo, screenshots, animated diagrams), media/ (GIFs)
 ```
 
-Once: `pip install -r requirements.txt pytest ruff` (Desktiny's Python SDK and the test tools).
+`make` creates `.venv` with Desktiny's Python SDK and the test tools (`requirements-dev.txt`).
 
 | Command | Checks | Needs |
 |---|---|---|
