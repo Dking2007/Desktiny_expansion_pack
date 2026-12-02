@@ -91,7 +91,8 @@ export async function phanCong(element, { what, field, action } = {}) {
         action ? action(p) : null))))
   }
   search.addEventListener('input', draw)
-  element.replaceChildren(
+  // replaceChildren() would write a missing part out as the word "null".
+  element.replaceChildren(...[
     h('h2', {}, 'Người được phân công'),
     h('p', { class: 'gd-sub' }, `Chỉ những người này được ${what}. Khai ở Quản trị › Plugin › Cấu hình, ô “${field}”: `,
       'mã người dùng (chép ở danh bạ bên dưới), cách nhau bằng dấu phẩy. Để trống thì chưa ai làm được.'),
@@ -104,6 +105,7 @@ export async function phanCong(element, { what, field, action } = {}) {
       : null,
     data.note
       ? h('p', { class: 'gd-note tone-warn' }, data.note)
-      : h('details', { class: 'pc-directory' }, h('summary', {}, `Danh bạ (${data.people.length} người)`), search, list))
+      : h('details', { class: 'pc-directory' }, h('summary', {}, `Danh bạ (${data.people.length} người)`), search, list),
+  ].filter(Boolean))
   draw()
 }

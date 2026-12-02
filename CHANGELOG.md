@@ -13,8 +13,8 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 
 ## [1.1.3] - 2026-12-02
 
-**PATCH**: đổi cách dựng và tài liệu. Các gói giao diện và plugin đóng ra chỉ khác 1.1.2 ở tệp `NOTICE`. Tương thích:
-Desktiny tối thiểu 0.4.0, khuyên dùng 0.8.0 trở lên.
+**PATCH**: đổi cách dựng, tài liệu và hai lỗi hiển thị trong SDK trang. Plugin Tính hạn và Đọc giấy tờ 1.1.1 → 1.1.2 vì mang
+SDK; các `.zip` khác chỉ khác 1.1.2 ở tệp `NOTICE`. Tương thích: Desktiny tối thiểu 0.4.0, khuyên dùng 0.8.0 trở lên.
 
 ### Changed
 - Kho và gói nguồn không còn chứa phông chữ của dự án khác (10 tệp `.woff2`, OFL-1.1): `scripts/phong_chu.py` tải từ hai
@@ -25,6 +25,8 @@ Desktiny tối thiểu 0.4.0, khuyên dùng 0.8.0 trở lên.
 ### Fixed
 - Dựng theo README trên Ubuntu 24.04 sạch không chạy được: `pip install` bị chặn (`externally-managed-environment`),
   `build.sh` thiếu quyền chạy. Thêm [BUILD.md](BUILD.md) và job CI `may-sach` dựng từ gói nguồn trong `ubuntu:24.04`.
+- Quốc hiệu tràn khỏi tờ văn bản xem trước khi khung hẹp (Cấp số văn bản): khung hẹp thì xếp thành một cột.
+- Trang Phân công ký số, cấp số hiện chữ “null” khi mọi người được khai đều hợp lệ.
 
 ## [1.1.2] - 2026-11-30
 

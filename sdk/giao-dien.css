@@ -981,6 +981,18 @@ select:focus-visible {
   font-size: clamp(8.5px, 2.15cqi, 12px);
   white-space: nowrap;
 }
+/* Too narrow for two columns side by side: the national title takes the full width above the agency. */
+@container (max-width: 370px) {
+  .gd-doc-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gd-doc-nation {
+    order: -1;
+  }
+  .gd-doc-nation strong {
+    font-size: clamp(8.5px, 4cqi, 12px);
+  }
+}
 .gd-doc-nation strong + span {
   display: inline-block;
   padding-bottom: 2px;

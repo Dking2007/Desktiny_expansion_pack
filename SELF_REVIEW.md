@@ -43,7 +43,8 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
 
 - Đã kiểm 29/11: không có `vendor/`, `node_modules/` hay thư viện của bên khác ngoài hai mục chép ở trên.
 - **Đã kiểm 02/12 (1.1.3):** trong `ubuntu:24.04` sạch, từ gói nguồn: `make dist` ra 19 tệp, `make test` 100 đạt; các gói
-  giao diện và plugin chỉ khác bản đóng từ `v1.1.2` ở tệp `NOTICE`. CI chạy lại việc này ở job `may-sach`.
+  giao diện và plugin chỉ khác bản đóng từ `v1.1.2` ở tệp `NOTICE`, riêng plugin Tính hạn và Đọc giấy tờ (1.1.2) có thêm hai bản
+  sửa hiển thị trong SDK trang. CI chạy lại việc này ở job `may-sach`.
 - Vì sao trước `v1.1.3` giữ hai mục chép ([#8](https://github.com/Dking2007/Desktiny_expansion_pack/issues/8)): trang plugin chạy
   trong iframe `sandbox` của Desktiny (origin `null`), không tải được tệp từ Desktiny hay gói khác, nên mỗi gói, mỗi
   plugin phải tự mang SDK trang và phông trong `.zip` (`scripts/dong_goi.py` chép vào `ui/`). Đây là yêu cầu của định
