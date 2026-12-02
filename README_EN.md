@@ -41,7 +41,7 @@ Theme packs and plugins for HR, commune one-stop service, records office, equipm
 
 | Expansion Pack | Minimum Desktiny | Tested |
 |---|---|---|
-| [1.1.3](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.3) (2 Dec 2026) | 0.4.0, 0.8.0 or later recommended | As 1.1.2; fonts are fetched while packaging instead of being copied in the repository, `make dist` works on a clean Ubuntu; CI builds from the source archive in `ubuntu:24.04` |
+| [1.1.3](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.3) (3 Dec 2026) | 0.4.0, 0.8.1 recommended | As 1.1.2; fonts are fetched while packaging instead of being copied in the repository, `make dist` works on a clean Ubuntu; CI builds from the source archive in `ubuntu:24.04` |
 | [1.1.2](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.2) (30 Nov 2026) | 0.4.0, 0.8.0 recommended | Every `.zip` carries `LICENSE`, `NOTICE` and the fonts' OFL; the CI job `cai-vao-desktiny` installs into Desktiny `v0.4.0` to `v0.8.0` |
 | [1.1.1](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.1) (30 Nov 2026) | 0.4.0, 0.6.0 recommended | As 1.1.0; the release attaches source `.tar.gz` only, build with `make dist` |
 | [1.1.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.0) (29 Nov 2026) | 0.4.0, 0.6.0 recommended | 29 Nov 2026: the CI job `cai-vao-desktiny` installs into Desktiny `v0.4.0`, `v0.5.0`, `v0.5.1`, `v0.6.0` |

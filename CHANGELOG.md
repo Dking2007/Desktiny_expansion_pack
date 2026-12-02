@@ -11,10 +11,10 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 
 ## [Unreleased]
 
-## [1.1.3] - 2026-12-02
+## [1.1.3] - 2026-12-03
 
 **PATCH**: đổi cách dựng, tài liệu và hai lỗi hiển thị trong SDK trang. Plugin Tính hạn và Đọc giấy tờ 1.1.1 → 1.1.2 vì mang
-SDK; các `.zip` khác chỉ khác 1.1.2 ở tệp `NOTICE`. Tương thích: Desktiny tối thiểu 0.4.0, khuyên dùng 0.8.0 trở lên.
+SDK; các `.zip` khác chỉ khác 1.1.2 ở tệp `NOTICE`. Tương thích: Desktiny tối thiểu 0.4.0, khuyên dùng 0.8.1.
 
 ### Changed
 - Kho và gói nguồn không còn chứa phông chữ của dự án khác (10 tệp `.woff2`, OFL-1.1): `scripts/phong_chu.py` tải từ hai
