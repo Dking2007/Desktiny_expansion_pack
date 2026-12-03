@@ -114,13 +114,13 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
   `pytest -q tests --ignore=tests/desktiny` 89 đạt; `node --test tests/js/*.test.mjs` 8/8; `scripts/dong_goi.py` đóng 19
   tệp; `kiem_phien_ban.py --tag v1.0.0`: 15 gói và plugin đúng dạng; CI `main` xanh. Tải lại hai tệp của Release
   `v1.0.0`, `SHA256SUMS` khớp cả hai.
-- **Đã kiểm 03/12, lần 2 (`ba2802a`, mã của `v1.1.4`, clone mới, Mai1174; Ubuntu 22.04, Python 3.13.5 trong container, Node 22.23.5):**
+- **Đã kiểm 03/12, lần 2 (`ba2802a`, nội dung giống hệt tag `v1.1.4`, clone mới, Mai1174; Ubuntu 22.04, Python 3.13.5 trong container, Node 22.23.5):**
   `ruff check .` sạch; `pytest -q tests --ignore=tests/desktiny` **100 đạt**; `node --test tests/js/*.test.mjs` **8/8**;
   `scripts/dong_goi.py` đóng **19** tệp `.zip`; `kiem_phien_ban.py --tag v1.1.4 --since v1.1.3` đạt (15 gói và plugin); `reuse lint` trên
   `git archive` **228/228**, đạt REUSE 3.3; CI `cai-vao-desktiny` xanh với Desktiny `v0.4.0` tới `v0.8.1`.
 - **Đã kiểm 03/12 (tệp phát hành `v1.1.3` trên Desktiny `v0.8.1`, Mai1174):** gỡ gói Một cửa, cài gói Nhân sự rồi ngược lại, mỗi lần
-  chạy trọn một hồ sơ qua trình duyệt, 14/14 bước. Lượt này thấy chữ “null” trong khung *Hạn giải quyết*; sửa ở `v1.1.4`, nâng plugin
-  Tính hạn 1.1.3 trên cùng máy thì hết. **Chưa kiểm** trên máy chạy thật: trang của Nhắc hạn, Sổ văn bản, Sổ văn bản đến sau bản sửa.
+  chạy trọn một hồ sơ qua trình duyệt, 14/14 bước. Lượt này thấy chữ “null” trong khung *Hạn giải quyết*; sửa ở `v1.1.4`, chạy lại
+  từ tệp phát hành `v1.1.4` thì hết, đổi gói hai chiều vẫn 14/14 bước. **Chưa kiểm** trên máy chạy thật: trang của Nhắc hạn, Sổ văn bản, Sổ văn bản đến sau bản sửa.
 
 ## 4. Rủi ro còn lại và cách xử lý
 
@@ -149,7 +149,7 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
 | Thành viên | Mục phụ trách | Lần 1 (trước 01/12) | Lần 2 (03/12, sau `v1.0.0`) |
 |---|---|---|---|
 | Dking2007 | 1 Giấy phép · 3 Phát hành · CI | Dking2007, 29/11/2026 | ________ |
-| Mai1174 | 3 Đóng gói, cài vào Desktiny · gói giao diện, plugin kết nối · `requirements.txt` | Mai1174, 29/11/2026 | Mai1174, 03/12/2026 (mã của `v1.1.4`) |
+| Mai1174 | 3 Đóng gói, cài vào Desktiny · gói giao diện, plugin kết nối · `requirements.txt` | Mai1174, 29/11/2026 | Mai1174, 03/12/2026 (`v1.1.4`) |
 | Raphael-Fug | 2 Thành phần bên ngoài (#8) · plugin đóng gói · ảnh chụp trong README | Raphael-Fug, 29/11/2026 | ________ |
 
 Chúng tôi đã tự rà soát và khai báo trung thực theo thể lệ OLP PMNM 2026.
