@@ -2,5 +2,5 @@
 # SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
 # Đóng gói và kiểm thử kho này (make venv cài tệp này vào .venv).
 -r requirements.txt
-pytest==8.4.2
+pytest==9.0.3
 ruff==0.13.3
