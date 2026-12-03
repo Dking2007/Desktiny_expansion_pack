@@ -17,6 +17,15 @@ if not defined PY (
   goto :end
 )
 
+rem Chưa có SDK thì tạo .venv một lần, không cài vào Python hệ thống.
+if exist .venv\Scripts\python.exe set PY=.venv\Scripts\python.exe
+%PY% -c "import desktiny_plugin" >nul 2>nul && goto :ready
+echo Lần đầu: tạo .venv và cài SDK desktiny-plugin (cần mạng)...
+%PY% -m venv .venv
+set PY=.venv\Scripts\python.exe
+%PY% -m pip install -q -r requirements.txt
+:ready
+
 rem Không ghi tên nào thì hiện danh sách để chọn; Enter = đóng gói tất cả.
 if "%~1"=="" (%PY% scripts\dong_goi.py --chon) else (%PY% scripts\dong_goi.py %*)
 set CODE=%ERRORLEVEL%

@@ -45,9 +45,15 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "lib"))
+sys.path[:0] = [str(ROOT / "lib"), str(ROOT / "scripts")]
 
-from desktiny_plugin.cli import problems as plugin_problems  # noqa: E402
+import phong_chu  # noqa: E402
+
+try:
+    from desktiny_plugin.cli import problems as plugin_problems  # noqa: E402
+except ModuleNotFoundError as exc:
+    raise SystemExit("✗ Thiếu SDK desktiny-plugin. Chạy `make dist` (tự tạo .venv), hoặc cài vào môi trường ảo: "
+                     "`pip install -r requirements.txt` (BUILD.md).") from exc
 
 DIST = ROOT / "dist"
 SERVER_DIR = "may-chu-plugin"
@@ -162,7 +168,7 @@ def legal_files(fonts: bool = False) -> dict[str, bytes]:
     files = {"LICENSE": (ROOT / "LICENSE").read_bytes(), "NOTICE": (ROOT / "NOTICE").read_bytes()}
     if fonts:
         files["THIRD_PARTY_NOTICES.md"] = NOTICES.encode()
-        for text in sorted((ROOT / "sdk" / "phong-chu").glob("OFL-*.txt")):
+        for text in sorted(phong_chu.ensure().glob("OFL-*.txt")):
             files[f"ui/phong-chu/{text.name}"] = text.read_bytes()
     return files
 
@@ -175,7 +181,7 @@ def packaged_plugin_files(name: str) -> dict[str, bytes]:
     for shared in SHARED:
         files[f"ui/{shared}"] = (ROOT / "sdk" / shared).read_bytes()
     # Desktiny's faces for giao-dien.css (it loads them from phong-chu/ next to itself).
-    for font in sorted((ROOT / "sdk" / "phong-chu").glob("*.woff2")):
+    for font in sorted(phong_chu.ensure().glob("*.woff2")):
         files[f"ui/phong-chu/{font.name}"] = font.read_bytes()
     if (base / "README.md").is_file():
         files["README.md"] = (base / "README.md").read_bytes()
@@ -195,6 +201,7 @@ def server_files(connected: list[str] | None = None) -> dict[str, bytes]:
     """What the plugin servers need to run: the server kit, the page SDK, the connected plugins (same layout), Docker
     files, and requirements.txt (the Python SDK is installed from Desktiny's source, not shipped here)."""
     connected = plugins()[1] if connected is None else connected
+    phong_chu.ensure()  # into sdk/, copied below
     files: dict[str, bytes] = {}
     for part in ("lib", "sdk", "deploy"):
         files |= {f"{part}/{path}": data for path, data in folder(ROOT / part).items()}

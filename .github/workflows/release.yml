@@ -38,7 +38,7 @@ jobs:
         run: |
           VERSION="${TAG#v}"
           awk -v v="[${VERSION}]" 'index($0,"## "v)==1{f=1;next} f&&/^## /{exit} f' CHANGELOG.md > RELEASE_NOTES.md
-          printf '\n---\nTệp chính: mã nguồn `desktiny-expansion-pack-%s.tar.gz`, kèm `SHA256SUMS`. Đóng gói các tệp cài vào Desktiny từ mã nguồn: giải nén, `pip install -r requirements.txt` (Python 3.11+), `make dist` (Windows: `build.bat`), các gói nằm trong `dist/`. Mục "Source code (zip)" do GitHub tự thêm, không phải bản phân phối chính thức.\n' "${VERSION}" >> RELEASE_NOTES.md
+          printf '\n---\nTệp chính: mã nguồn `desktiny-expansion-pack-%s.tar.gz`, kèm `SHA256SUMS`. Đóng gói các tệp cài vào Desktiny từ mã nguồn: giải nén, `make dist` (Python 3.11+, lần đầu cần mạng; xem BUILD.md) (Windows: `build.bat`), các gói nằm trong `dist/`. Mục "Source code (zip)" do GitHub tự thêm, không phải bản phân phối chính thức.\n' "${VERSION}" >> RELEASE_NOTES.md
           test -s RELEASE_NOTES.md
       - name: Tạo GitHub Release
         env:

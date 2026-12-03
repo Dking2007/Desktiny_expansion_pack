@@ -15,7 +15,9 @@ import pytest
 from desktiny_plugin import PluginError, sign
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "lib"))
+sys.path[:0] = [str(ROOT / "lib"), str(ROOT / "scripts")]
+
+import phong_chu  # noqa: E402
 
 from mo_rong import Settings, Store  # noqa: E402
 
@@ -117,6 +119,11 @@ class FakeClient:
     def call_progress(self, call_id, message):
         self._record("call_progress", call_id, message)
         return {}
+
+
+@pytest.fixture(scope="session")
+def fonts():
+    return phong_chu.ensure()
 
 
 @pytest.fixture

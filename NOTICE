@@ -9,9 +9,10 @@ Copyright 2026 Desktiny Expansion Pack contributors.
 The original code in this repository is licensed under the Apache License,
 Version 2.0 (see LICENSE). This notice does not relicense third-party material.
 
-Bundled fonts in sdk/phong-chu/ (Be Vietnam Pro, Source Sans 3) are licensed
-under the SIL Open Font License 1.1; see THIRD_PARTY.md and the OFL-*.txt files
-next to them. sdk/desktiny-plugin-sdk.js is copied from Desktiny (Apache-2.0):
+The .zip files built from this repository bundle two fonts (Be Vietnam Pro, Source
+Sans 3) under the SIL Open Font License 1.1, with their licence texts next to them;
+the build fetches them from npm (scripts/phong_chu.py), this repository has no copy.
+See THIRD_PARTY.md. sdk/desktiny-plugin-sdk.js is copied from Desktiny (Apache-2.0):
 every plugin page loads it from its own package. The Python SDK (desktiny-plugin) is
 installed from Desktiny's source as a dependency (requirements.txt), not copied.
 

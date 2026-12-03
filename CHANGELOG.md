@@ -11,6 +11,23 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-12-03
+
+**PATCH**: đổi cách dựng, tài liệu và hai lỗi hiển thị trong SDK trang. Plugin Tính hạn và Đọc giấy tờ 1.1.1 → 1.1.2 vì mang
+SDK; các `.zip` khác chỉ khác 1.1.2 ở tệp `NOTICE`. Tương thích: Desktiny tối thiểu 0.4.0, khuyên dùng 0.8.1.
+
+### Changed
+- Kho và gói nguồn không còn chứa phông chữ của dự án khác (10 tệp `.woff2`, OFL-1.1): `scripts/phong_chu.py` tải từ hai
+  gói npm `@fontsource` ghim phiên bản và SHA-256 khi đóng gói (#8).
+- `make dist`, `make test`, `make lint`, `build.sh`, `build.bat` tự tạo `.venv` khi Python chưa có SDK; không cài gì vào
+  Python hệ thống.
+
+### Fixed
+- Dựng theo README trên Ubuntu 24.04 sạch không chạy được: `pip install` bị chặn (`externally-managed-environment`),
+  `build.sh` thiếu quyền chạy. Thêm [BUILD.md](BUILD.md) và job CI `may-sach` dựng từ gói nguồn trong `ubuntu:24.04`.
+- Quốc hiệu tràn khỏi tờ văn bản xem trước khi khung hẹp (Cấp số văn bản): khung hẹp thì xếp thành một cột.
+- Trang Phân công ký số, cấp số hiện chữ “null” khi mọi người được khai đều hợp lệ.
+
 ## [1.1.2] - 2026-11-30
 
 **PATCH**: đổi cách đóng gói, tài liệu và một bản vá nhỏ ở plugin Lương KPI (1.2.1). Các `.zip` khác giữ nguyên tên;
@@ -116,7 +133,8 @@ Tương thích bên dưới).
   kèm lý do, khi chạy với 0.4.0.
 - Desktiny 0.5.0: chạy đủ mọi ca. CI cài thật vào cả hai bản (`v0.4.0`, `v0.5.0`); SDK Python lấy từ tag `v0.5.0`.
 
-[Unreleased]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.2...HEAD
+[Unreleased]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.3...HEAD
+[1.1.3]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.0.0...v1.1.0

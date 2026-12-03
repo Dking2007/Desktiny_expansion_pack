@@ -6,5 +6,6 @@ dist/
 data/
 *.sqlite3
 deploy/.env
+sdk/phong-chu/
 .vscode/
 CLAUDE.md
