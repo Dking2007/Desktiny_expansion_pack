@@ -41,7 +41,7 @@ Gói giao diện và plugin cho nhân sự, một cửa cấp xã, văn thư, v�
 
 | Expansion Pack | Desktiny tối thiểu | Đã chạy thử |
 |---|---|---|
-| [1.1.4](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.4) (03/12/2026) | 0.4.0, khuyên dùng 0.8.2 | Như 1.1.3; sửa chữ “null” trên trang của bốn plugin |
+| [1.1.4](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.4) (03/12/2026) | 0.4.0, khuyên dùng 0.8.3 | Như 1.1.3; sửa chữ “null” trên trang của bốn plugin |
 | [1.1.3](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.3) (03/12/2026) | 0.4.0, khuyên dùng 0.8.1 | Như 1.1.2; phông chữ tải lúc đóng gói thay vì chép trong kho, `make dist` chạy được ngay trên Ubuntu sạch; CI dựng từ gói nguồn trong `ubuntu:24.04` |
 | [1.1.2](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.2) (30/11/2026) | 0.4.0, khuyên dùng 0.8.0 | Mỗi `.zip` kèm `LICENSE`, `NOTICE`, bản OFL của phông; job CI `cai-vao-desktiny` cài thật vào Desktiny `v0.4.0` tới `v0.8.0` |
 | [1.1.1](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.1) (30/11/2026) | 0.4.0, khuyên dùng 0.6.0 | Như 1.1.0; Release chỉ đính kèm mã nguồn `.tar.gz`, đóng gói bằng `make dist` |
@@ -441,7 +441,7 @@ docs/                   hướng dẫn tự tạo bản mở rộng; images/ (ba
 
 Không có `make` (Windows): `set PYTHONPATH=lib` rồi `python -m pytest -q tests --ignore=tests/desktiny`;
 `node --test tests/js/*.test.mjs`. CI chạy lint, test, test-js, đóng gói, và cài thử vào các bản Desktiny đã phát hành
-(`v0.4.0` tới `v0.8.2`, xem `cai-vao-desktiny` trong `.github/workflows/ci.yml`).
+(`v0.4.0` tới `v0.8.3`, xem `cai-vao-desktiny` trong `.github/workflows/ci.yml`).
 
 ### Chạy thử một plugin
 
