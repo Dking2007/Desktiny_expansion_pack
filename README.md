@@ -440,7 +440,7 @@ docs/                   hướng dẫn tự tạo bản mở rộng; images/ (ba
 
 Không có `make` (Windows): `set PYTHONPATH=lib` rồi `python -m pytest -q tests --ignore=tests/desktiny`;
 `node --test tests/js/*.test.mjs`. CI chạy lint, test, test-js, đóng gói, và cài thử vào các bản Desktiny đã phát hành
-(`v0.4.0` tới `v0.8.0`, xem `cai-vao-desktiny` trong `.github/workflows/ci.yml`).
+(`v0.4.0` tới `v0.8.1`, xem `cai-vao-desktiny` trong `.github/workflows/ci.yml`).
 
 ### Chạy thử một plugin
 
