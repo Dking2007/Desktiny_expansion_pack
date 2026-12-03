@@ -565,7 +565,7 @@
             h('h3', { class: 'group' }, title(g.key), h('small', {}, `${g.rows.length} hồ sơ`)),
             h('ol', { class: 'gd-timeline', 'aria-label': title(g.key) }, g.rows.map(entry)),
           ]),
-          state.data.truncated ? h('p', { class: 'gd-note tone-info' }, icon('alert', 15), `Chỉ hiện ${all.length} hồ sơ gần hạn nhất; số liệu ở trên tính trên toàn bộ.`) : null,
+          state.data.truncated ? h('p', { class: 'gd-note tone-info' }, icon('alert', 15), `Chỉ hiện ${all.length} hồ sơ gần hạn nhất; số liệu ở trên tính trên toàn bộ.`) : '',
         )
       }
 

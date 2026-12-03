@@ -11,6 +11,14 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 
 ## [Unreleased]
 
+## [1.1.4] - 2026-12-03
+
+**PATCH**: chỉ sửa lỗi hiển thị ở bốn plugin; gói giao diện và các plugin khác giữ nguyên. Tương thích như 1.1.3.
+
+### Fixed
+- Chữ “null” hiện trên trang plugin ở chỗ không có gì để hiện: khung *Hạn giải quyết* của mọi hồ sơ đã kết thúc và ô ngày được chọn (Tính hạn
+  1.1.3), widget trang chủ khi danh sách ngắn (Nhắc hạn 1.1.1, Sổ văn bản đến 1.1.1), trang quản trị (Nhắc hạn, Sổ văn bản 1.2.1).
+
 ## [1.1.3] - 2026-12-03
 
 **PATCH**: đổi cách dựng, tài liệu và hai lỗi hiển thị trong SDK trang. Plugin Tính hạn và Đọc giấy tờ 1.1.1 → 1.1.2 vì mang
@@ -134,7 +142,8 @@ Tương thích bên dưới).
   kèm lý do, khi chạy với 0.4.0.
 - Desktiny 0.5.0: chạy đủ mọi ca. CI cài thật vào cả hai bản (`v0.4.0`, `v0.5.0`); SDK Python lấy từ tag `v0.5.0`.
 
-[Unreleased]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.3...HEAD
+[Unreleased]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.4...HEAD
+[1.1.4]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.3...v1.1.4
 [1.1.3]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.0...v1.1.1
