@@ -7,7 +7,7 @@ SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
 
 | | |
 |---|---|
-| Bản được rà | Lần 1: `main` (`eb59b8b`, `e63c8e8`) và bản `v1.0.0`. Lần 2: **tag phát hành cuối cùng trước khi nộp** (hiện là `v1.1.3`) |
+| Bản được rà | Lần 1: `main` (`eb59b8b`, `e63c8e8`) và bản `v1.0.0`. Lần 2: **tag phát hành cuối cùng trước khi nộp** (hiện là `v1.1.4`) |
 | Lần rà | 29/11/2026 (lần 1), **03/12/2026** (lần 2, tag cuối) |
 | Người rà | Mỗi mục do thành viên phụ trách chạy lại và ký ở [mục 6](#6-phân-công-rà-lại-và-ký) |
 | Cách rà lại | Kịch bản chung của nhóm: [KICH_BAN.md](https://github.com/Dking2007/DXOS_Desktiny/blob/main/docs/tu-ra-soat/KICH_BAN.md) (mục 5) và [mẫu ghi kết quả](https://github.com/Dking2007/DXOS_Desktiny/blob/main/docs/tu-ra-soat/MAU.md) |

@@ -156,8 +156,9 @@
               h('div', { class: 'hs-label' }, 'Hạn trả kết quả'),
               h('p', { class: `hs-date${late ? ' is-late' : ''}` }, long(due)),
               status)),
+          // replaceChildren() would write null out as a word.
           closed
-            ? null
+            ? ''
             : h('div', { class: 'hs-use' },
                 h('div', { class: 'hs-use-head' },
                   h('b', {}, allowed === 0 ? 'Giải quyết trong ngày' : `Đã dùng ${used}/${allowed} ngày`),

@@ -2,7 +2,7 @@
   "schema": "desktiny-plugin/1",
   "id": "vn.mo-rong.so-van-ban",
   "name": "Sổ văn bản",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "license": "Apache-2.0",
   "authors": ["Desktiny Expansion Pack contributors"],
   "description": "Sổ văn bản đi theo từng loại (quyết định, công văn, thông báo, giấy xác nhận…), cấp số liên tục theo năm, không nhảy số, không cấp trùng; số bị huỷ vẫn giữ trong sổ. Cấp số từ bước quy trình hoặc nút trên hồ sơ, ghi số và ngày vào hồ sơ.",

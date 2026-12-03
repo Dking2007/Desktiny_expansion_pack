@@ -189,7 +189,7 @@
         const all = picked ? counts[picked] : total
         const rest = all - Math.min(SHOWN, list.length)
         root.replaceChildren(head, bands, rows,
-          rest > 0 ? h('p', { class: 'more' }, `và ${rest} văn bản khác trong Sổ văn bản đến`) : null)
+          rest > 0 ? h('p', { class: 'more' }, `và ${rest} văn bản khác trong Sổ văn bản đến`) : '')
       }
 
       $('#app').replaceChildren(skeleton(4, 16))

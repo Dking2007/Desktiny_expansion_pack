@@ -296,7 +296,7 @@
           h('table', { class: 'gd-register sv-register' },
             h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Số, ký hiệu'), h('th', { scope: 'col' }, 'Ngày, sổ'), h('th', { scope: 'col' }, 'Trích yếu'), h('th', { scope: 'col' }, h('span', { class: 'sr-only' }, 'Thao tác')))),
             h('tbody', {}, body)),
-          rows.length > shown ? h('div', { class: 'row', style: 'justify-content:center;padding-top:10px' }, h('button', { type: 'button', class: 'gd-ghost', onclick: () => { shown += 50; entries() } }, `Hiện thêm (còn ${rows.length - shown} số)`)) : null)
+          rows.length > shown ? h('div', { class: 'row', style: 'justify-content:center;padding-top:10px' }, h('button', { type: 'button', class: 'gd-ghost', onclick: () => { shown += 50; entries() } }, `Hiện thêm (còn ${rows.length - shown} số)`)) : '')
         $('#entries').querySelector('.qt-cancel-form input')?.focus()
       }
 

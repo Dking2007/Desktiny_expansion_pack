@@ -2,7 +2,7 @@
   "schema": "desktiny-plugin/1",
   "id": "vn.mo-rong.so-van-ban-den",
   "name": "Sổ văn bản đến",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "license": "Apache-2.0",
   "authors": ["Desktiny Expansion Pack contributors"],
   "description": "Sổ văn bản đến: vào sổ văn bản đến với số đến liên tục theo năm (không nhảy số, không trùng), ghi số đến và ngày đến vào văn bản; theo dõi văn bản đang xử lý, sắp đến hạn, quá hạn; khối trang chủ “Văn bản đến cần xử lý”; trợ lý AI liệt kê văn bản đến chưa xử lý.",

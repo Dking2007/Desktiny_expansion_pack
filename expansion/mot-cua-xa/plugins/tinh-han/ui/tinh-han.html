@@ -609,8 +609,8 @@
         const canEnd = key > way.from && kind !== 'holiday' && kind !== 'weekend' && between <= MAX
         $('#pick').replaceChildren(
           h('span', { class: 'gd-grow' }, h('strong', {}, long(key)), ' ', what, ' ', where),
-          key !== way.from ? h('button', { type: 'button', class: 'gd-ghost', onclick: () => { $('#from').value = key; state.picked = null; update() } }, 'Lấy làm ngày tiếp nhận') : null,
-          canEnd && key !== way.due ? h('button', { type: 'button', class: 'gd-ghost', onclick: () => { state.picked = null; setDays(between) } }, `Đặt làm hạn (${between} ngày)`) : null,
+          key !== way.from ? h('button', { type: 'button', class: 'gd-ghost', onclick: () => { $('#from').value = key; state.picked = null; update() } }, 'Lấy làm ngày tiếp nhận') : '',
+          canEnd && key !== way.due ? h('button', { type: 'button', class: 'gd-ghost', onclick: () => { state.picked = null; setDays(between) } }, `Đặt làm hạn (${between} ngày)`) : '',
         )
       }
 

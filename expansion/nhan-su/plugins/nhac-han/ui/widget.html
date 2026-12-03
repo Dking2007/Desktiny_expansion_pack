@@ -190,7 +190,7 @@
           }))
         const rest = list.length - SHOWN
         root.replaceChildren(head, bands, bar, timeline,
-          rest > 0 ? h('p', { class: 'more' }, `và ${rest}${capped && !band ? '+' : ''} hồ sơ khác`) : null)
+          rest > 0 ? h('p', { class: 'more' }, `và ${rest}${capped && !band ? '+' : ''} hồ sơ khác`) : '')
       }
 
       $('#app').replaceChildren(skeleton(4, 16))
