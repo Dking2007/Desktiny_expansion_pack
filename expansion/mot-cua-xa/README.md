@@ -90,7 +90,7 @@ Biểu mẫu có sẵn các trường mà plugin dùng. Đổi mã trường th�
 |---|---|---|---|
 | **Sổ văn bản** `so-van-ban` | kết nối | Sổ theo loại văn bản, số liên tục theo năm, không nhảy số, không trùng; số đã huỷ vẫn giữ trong sổ | Bước **Cấp số văn bản**; nút *Cấp số văn bản* trên hồ sơ (ghi số và ngày vào hồ sơ); tab *Số văn bản*; trang *Sổ văn bản* |
 | **Ký số văn bản** `ky-so` | kết nối | Ký tài liệu của hồ sơ bằng mã PIN cá nhân, gắn phiếu xác nhận (Word) có mã; trang công khai để kiểm mã | Bước chạy lâu **Ký số văn bản** (chờ người ký); trang *Văn bản chờ ký*; nút *Ký số* |
-| **Tiếp nhận trực tuyến** `tiep-nhan` | kết nối | Trang công khai để nộp yêu cầu và tra cứu tình trạng bằng mã tra cứu và mã bí mật (không cần tài khoản); nhận hồ sơ từ hệ thống ngoài bằng khoá | Sự kiện **có yêu cầu nộp trực tuyến** để luồng tạo hồ sơ; cập nhật tình trạng theo sự kiện của hồ sơ; khung trên hồ sơ |
+| **Tiếp nhận trực tuyến** `tiep-nhan` | kết nối | Trang công khai để nộp yêu cầu và tra cứu tình trạng bằng mã tra cứu và mã bí mật (không cần tài khoản); nhận hồ sơ từ hệ thống ngoài bằng khoá | Sự kiện **có yêu cầu nộp trực tuyến** để luồng tạo hồ sơ; **người nộp đã gửi bổ sung** để luồng báo cán bộ; cập nhật tình trạng theo sự kiện của hồ sơ; khung trên hồ sơ |
 | **Tính hạn theo ngày làm việc** `tinh-han` | đóng gói | Tính hạn bỏ cuối tuần và ngày lễ, có tính ngày làm bù | Trang *Tính hạn giải quyết*; khung *Hạn giải quyết* trên hồ sơ |
 | **Đọc giấy tờ, điền sẵn** `doc-giay-to` | đóng gói | Đọc lớp chữ của tài liệu đã nộp (văn bản, PDF có chữ) hoặc nội dung dán vào; nhận ra họ tên, ngày sinh, số định danh, quê quán, nơi thường trú, MST, điện thoại | Nút *Đọc giấy tờ* trên hồ sơ: cán bộ xem, sửa, xác nhận rồi mới ghi vào hồ sơ |
 
@@ -108,7 +108,7 @@ tờ lịch; dấu mực đỏ chỉ cho biết trạng thái (đã ký số, đ
 | *Văn bản chờ ký*, *Ký số* | Danh sách theo hạn ký, xem văn bản, nhập PIN, ký xong đóng dấu “Đã ký số” và hiện mã xác thực từng tệp |
 | Trang công khai *Xác thực chữ ký số* | Nhập hoặc quét mã, xem phiếu xác nhận kèm dấu hợp lệ / không hợp lệ; có thể chọn tệp của mình để so dấu vân SHA-256 ngay trên máy |
 | Trang công khai *Nộp hồ sơ* | Bốn bước có kiểm tra từng trường; nộp xong in phiếu tiếp nhận có mã tra cứu, mã bí mật, ngày hẹn trả và giấy tờ cần mang |
-| Trang công khai *Tra cứu* | Nhập mã, xem tình trạng theo dòng thời gian, dấu trạng thái hiện tại và việc cần làm tiếp |
+| Trang công khai *Tra cứu* | Nhập mã, xem tình trạng theo dòng thời gian, dấu trạng thái hiện tại và việc cần làm tiếp; hồ sơ bị trả lại thì ghi nội dung bổ sung ngay tại đây |
 | Khung *Nộp trực tuyến*, Quản trị *Tiếp nhận* | Người nộp, kênh, tiến độ và ngày hẹn; số liệu hôm nay và 7 ngày, biểu đồ 14 ngày và theo thủ tục, sổ tiếp nhận có lọc và sắp “cần xử lý trước” |
 | *Tính hạn giải quyết* | Ngày nhận, số ngày làm việc (có mức thường gặp), hạn trả trên tờ lịch; lịch tháng đánh dấu ngày được tính, cuối tuần, ngày lễ; bấm một ngày để giải thích |
 | Khung *Hạn giải quyết* | Hạn trên tờ lịch nhỏ, đếm ngược và thanh ngày đã dùng, đỏ khi quá hạn |
@@ -132,25 +132,44 @@ Cài theo [hướng dẫn chung](../../README.md#cài-vào-desktiny), với các
 4. **Cấu hình**:
    - **Ký số**: khoá ký của cơ quan (bắt buộc, một chuỗi ngẫu nhiên dài).
    - **Sổ văn bản**: ký hiệu cơ quan.
-   - **Tiếp nhận**: tên cơ quan, danh sách thủ tục, khoá cho hệ thống ngoài.
+   - **Tiếp nhận**: tên cơ quan, danh sách thủ tục, khoá cho hệ thống ngoài, số ngày giữ thông tin cá nhân sau khi hồ
+     sơ kết thúc (mặc định 90; 0 là không tự xoá).
 5. **Trang công khai** cần mở ra Internet qua reverse proxy:
    - của Tiếp nhận trực tuyến (cổng 9206): `/cong/nop.html` và `/cong/tra-cuu.html`;
    - trang kiểm mã ký số (cổng 9204): `/cong/xac-thuc.html`.
 
-   Phần còn lại của máy chủ plugin chỉ cần Desktiny gọi tới được.
+   Phần còn lại của máy chủ plugin chỉ cần Desktiny gọi tới được. Ví dụ Nginx cho cổng tiếp nhận, trên một tên miền
+   riêng có HTTPS; chạy máy chủ plugin với `TIEP_NHAN_TRUST_PROXY=1` và chặn cổng 9206 từ bên ngoài:
+
+   ```nginx
+   absolute_redirect off;
+   location = / { return 302 /cong/nop.html; }
+   location ~ ^/(cong/|ui/(chung\.css|giao-dien\.css|phong-chu/)) {
+     proxy_pass http://127.0.0.1:9206;
+     proxy_set_header X-Forwarded-For $remote_addr;
+     client_max_body_size 64k;
+   }
+   location / { return 404; }
+   ```
+
+   Bản chạy thử thì ghi rõ trong *tên cơ quan* là bản thử, đừng nhập CCCD thật.
 
 ## Luồng gợi ý
 
 | Mục đích | Bắt đầu | Các bước |
 |---|---|---|
 | Hồ sơ từ cổng trực tuyến | Sự kiện *Tiếp nhận trực tuyến: Có yêu cầu nộp trực tuyến* | **Tạo hồ sơ** theo biểu mẫu thủ tục, với `ma_tra_cuu` = `{trigger.ma_tra_cuu}`, `ho_ten` = `{trigger.ho_ten}`… |
+| Báo có bổ sung | Sự kiện *Tiếp nhận trực tuyến: Người nộp đã gửi bổ sung* | **Gửi thông báo** cho cán bộ tiếp nhận: `Hồ sơ {trigger.ma_ho_so} có bổ sung`; cán bộ đọc ở khung *Nộp trực tuyến*, sửa rồi trình lại |
 | Trả kết quả một cửa | Gắn vào quy trình thủ tục | Sau bước lãnh đạo: **Cấp số văn bản** (sổ `GXN`) → **Ký số văn bản** → thông báo `Số {cap_so.so_van_ban}` |
 
 ## An toàn riêng của bản này
 
 - Mã PIN ký số được lưu dạng PBKDF2 và bị khoá sau 5 lần nhập sai.
 - Trang nộp công khai có câu hỏi kiểm tra và giới hạn 5 lần/giờ cho mỗi địa chỉ. Trang tra cứu không hiện nội dung
-  hồ sơ.
+  hồ sơ; hai mã gửi trong thân yêu cầu, không nằm trên địa chỉ; giới hạn 20 lần/10 phút cho mỗi địa chỉ và 10 lần/giờ cho
+  mỗi mã.
+- Nội dung người nộp bổ sung nằm ở máy chủ plugin, chỉ người đọc được hồ sơ mới thấy; cổng không sửa hồ sơ.
+- Thông tin cá nhân ở cổng tự xoá sau khi hồ sơ kết thúc một số ngày (mặc định 90).
 - Sổ văn bản: người dùng chỉ thấy số của hồ sơ họ mở được và số họ tự cấp. Cả sổ chỉ xem được ở trang quản trị.
 
 ## Cần sửa trước khi dùng thật

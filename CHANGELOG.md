@@ -11,6 +11,22 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-04
+
+**MINOR**: cổng công dân của Tiếp nhận trực tuyến (1.1.0 → 1.2.0) có thêm chức năng và một cấu hình; các gói và plugin khác giữ nguyên. Cài đè được
+1.1.4, không cần quyền mới: thay máy chủ plugin rồi cập nhật manifest của plugin ở *Quản trị › Plugin*.
+
+### Added
+- Hồ sơ bị trả lại thì người nộp ghi nội dung bổ sung ngay ở trang *Tra cứu* bằng hai mã (tối đa 3 lần mỗi lượt trả lại, 2000 ký tự, không nhận tệp).
+  Cán bộ đọc ở khung *Nộp trực tuyến* của hồ sơ rồi tự sửa và trình lại; cổng không ghi gì vào hồ sơ.
+- Sự kiện *Người nộp đã gửi bổ sung* (`bo_sung_truc_tuyen`) để luồng tự động báo cán bộ; chỉ mang mã và tên thủ tục, không mang nội dung.
+- Tự xoá họ tên, CCCD, điện thoại, địa chỉ và nội dung ở cổng sau khi hồ sơ kết thúc: cấu hình `so_ngay_luu`, **mặc định 90 ngày, áp dụng cả cho yêu cầu
+  cũ**; đặt 0 để không tự xoá. Mã và tình trạng vẫn tra được; hồ sơ trong Desktiny không đổi.
+
+### Security
+- Tra cứu gửi hai mã trong thân yêu cầu (`POST /cong/api/tra-cuu`) thay vì trên địa chỉ, nên mã bí mật không còn nằm trong nhật ký của proxy.
+  `GET /cong/api/tra-cuu` không còn nữa.
+
 ## [1.1.4] - 2026-12-03
 
 **PATCH**: chỉ sửa lỗi hiển thị ở bốn plugin; gói giao diện và các plugin khác giữ nguyên. Tương thích như 1.1.3.
@@ -142,7 +158,8 @@ Tương thích bên dưới).
   kèm lý do, khi chạy với 0.4.0.
 - Desktiny 0.5.0: chạy đủ mọi ca. CI cài thật vào cả hai bản (`v0.4.0`, `v0.5.0`); SDK Python lấy từ tag `v0.5.0`.
 
-[Unreleased]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.4...HEAD
+[Unreleased]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.4...v1.2.0
 [1.1.4]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.3...v1.1.4
 [1.1.3]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.1...v1.1.2

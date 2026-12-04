@@ -41,6 +41,7 @@ Gói giao diện và plugin cho nhân sự, một cửa cấp xã, văn thư, v�
 
 | Expansion Pack | Desktiny tối thiểu | Đã chạy thử |
 |---|---|---|
+| [1.2.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.2.0) (04/12/2026) | 0.4.0, khuyên dùng 0.8.4 | Như 1.1.4; cổng công dân: mã bí mật không nằm trên địa chỉ, tự xoá thông tin cá nhân, gửi bổ sung khi hồ sơ bị trả lại |
 | [1.1.4](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.4) (03/12/2026) | 0.4.0, khuyên dùng 0.8.3 | Như 1.1.3; sửa chữ “null” trên trang của bốn plugin |
 | [1.1.3](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.3) (03/12/2026) | 0.4.0, khuyên dùng 0.8.1 | Như 1.1.2; phông chữ tải lúc đóng gói thay vì chép trong kho, `make dist` chạy được ngay trên Ubuntu sạch; CI dựng từ gói nguồn trong `ubuntu:24.04` |
 | [1.1.2](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.2) (30/11/2026) | 0.4.0, khuyên dùng 0.8.0 | Mỗi `.zip` kèm `LICENSE`, `NOTICE`, bản OFL của phông; job CI `cai-vao-desktiny` cài thật vào Desktiny `v0.4.0` tới `v0.8.0` |
@@ -288,7 +289,7 @@ dist/
 │                       + bản sao plugin-so-van-ban, plugin-ky-so, plugin-tinh-han (dùng chung)
 ├── van-hanh/           goi-van-hanh-1.0.0.zip, plugin-cam-bien-1.0.0.zip
 ├── quan-tri-du-lieu/   plugin-luu-tru-lich-su-1.0.0.zip
-└── may-chu-plugin/     may-chu-plugin-1.1.4.zip   mã máy chủ 9 plugin kết nối + Dockerfile + compose.yaml
+└── may-chu-plugin/     may-chu-plugin-1.2.0.zip   mã máy chủ 9 plugin kết nối + Dockerfile + compose.yaml
 ```
 
 Plugin kết nối chỉ có manifest trong `.zip` (trang do máy chủ plugin phục vụ); plugin đóng gói có cả manifest, trang và
@@ -400,8 +401,9 @@ Chi tiết và nguồn: [THIRD_PARTY.md](THIRD_PARTY.md), [NOTICE](NOTICE). Mọ
 
 - **Chấm công GPS** tin vị trí do trình duyệt báo lên, nên người dùng có kỹ thuật có thể làm giả. Trình duyệt chỉ cho
   lấy vị trí khi trang chạy trên HTTPS (trừ `localhost`).
-- **Cổng tiếp nhận trực tuyến** lưu số CCCD và số điện thoại không mã hóa, chưa có thời hạn lưu giữ. Cần bổ sung trước
-  khi dùng với dữ liệu thật.
+- **Cổng tiếp nhận trực tuyến** lưu số CCCD và số điện thoại không mã hóa; tự xoá sau khi hồ sơ kết thúc một số ngày
+  (mặc định 90). Yêu cầu chưa ai tiếp nhận thì chưa tự xoá; bản sao lưu phải xoá riêng. Cổng không nhận tệp và không
+  xác thực danh tính người nộp. Cần mã hóa ổ đĩa trước khi dùng với dữ liệu thật.
 - **Ký số** là chữ ký mô phỏng bằng HMAC, không phải chữ ký số có giá trị pháp lý.
 - Quy chế, thủ tục, thời hạn, ngày lễ và mức tiền trong các bản mẫu chỉ để minh hoạ.
 - **Với Desktiny 0.4.0** còn hai lỗi phía Desktiny, đã sửa từ Desktiny 0.5.0:

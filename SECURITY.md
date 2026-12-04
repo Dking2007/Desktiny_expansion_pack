@@ -12,8 +12,8 @@ thể làm lộ hoặc sửa dữ liệu thật. Vì vậy **đừng mở issue 
 
 | Phiên bản | Nhận bản vá bảo mật |
 |---|---|
-| 1.1.x (mới nhất: 1.1.4) | Có |
-| 1.0.x | Không; hãy nâng lên 1.1.4 |
+| 1.2.x (mới nhất: 1.2.0) | Có |
+| 1.1.x, 1.0.x | Không; hãy nâng lên 1.2.0 |
 | Nhánh, commit chưa phát hành | Không, hãy dùng bản phát hành mới nhất |
 
 ## Cách báo

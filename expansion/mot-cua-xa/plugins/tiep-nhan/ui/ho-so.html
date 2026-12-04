@@ -122,6 +122,18 @@
         white-space: pre-line;
         overflow-wrap: anywhere;
       }
+      .hs-more {
+        display: grid;
+        gap: 6px;
+        padding: 10px 12px;
+        border-left: 3px solid var(--gd-warn);
+        background: var(--gd-warn-soft);
+      }
+      .hs-more p {
+        margin: 0;
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+      }
       .gd-empty {
         padding: 10px 6px;
       }
@@ -181,12 +193,18 @@
             chip(r.status_label, TONE[r.status] || 'muted')),
           h('p', { class: 'hs-proc' }, r.procedure),
           h('dl', { class: 'hs-facts' },
-            h('dt', {}, 'Người nộp'), h('dd', {}, r.full_name),
-            h('dt', {}, 'Điện thoại'), h('dd', { class: 'num' }, phoneText(r.phone)),
+            h('dt', {}, 'Người nộp'), h('dd', {}, r.full_name || 'Đã xoá ở cổng theo hạn lưu'),
+            r.phone ? [h('dt', {}, 'Điện thoại'), h('dd', { class: 'num' }, phoneText(r.phone))] : null,
             r.address ? [h('dt', {}, 'Địa chỉ'), h('dd', {}, r.address)] : null,
             h('dt', {}, 'Nộp lúc'), h('dd', {}, `${at(r.created_at)}, qua ${r.source}`)),
           track(r),
           due(r),
+          r.supplements.length
+            ? h('section', { class: 'hs-more', 'aria-label': 'Nội dung người nộp bổ sung' },
+                h('strong', {}, 'Người nộp đã bổ sung'),
+                r.supplements.map((s) => h('p', {}, h('span', { class: 'gd-sub' }, at(s.at)), h('br'), s.content)),
+                r.status === 'needs_revision' ? h('p', { class: 'gd-sub' }, 'Xem xong, sửa hồ sơ rồi trình lại.') : null)
+            : null,
           r.content ? h('details', {}, h('summary', {}, 'Nội dung người nộp ghi'), h('p', {}, r.content)) : null,
           h('p', { class: 'gd-sub', style: 'margin:0' }, 'Người nộp không gửi kèm tệp; giấy tờ bản chính được đối chiếu tại quầy.')))
       }
