@@ -378,7 +378,7 @@
               h('tr', { class: info.late ? 'late' : '' },
                 h('td', {}, index + 1),
                 h('td', {}, h('div', { class: 'qt-code' }, r.code), h('div', { class: 'gd-sub' }, `${r.created_at.slice(11, 16)}, ${dm(r.created_at)}`)),
-                h('td', {}, h('div', { style: 'font-weight:600' }, r.full_name), h('div', { class: 'gd-sub num' }, r.phone)),
+                h('td', {}, h('div', { style: 'font-weight:600' }, r.full_name || 'Đã xoá theo hạn lưu'), h('div', { class: 'gd-sub num' }, r.phone)),
                 h('td', {}, h('div', {}, r.procedure), h('div', { class: 'gd-sub' }, `Qua ${r.source}`)),
                 h('td', {}, h('div', { class: 'qt-state' },
                   chip(r.status_label, TONE[r.status] || 'muted'),

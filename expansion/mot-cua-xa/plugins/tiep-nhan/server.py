@@ -8,7 +8,11 @@
   (the "Tạo hồ sơ" step, with the dossier's field `ma_tra_cuu` = {trigger.ma_tra_cuu}).
 * Desktiny then tells the plugin about that dossier (submitted, at a step, sent back, approved, rejected, closed);
   the plugin reads its tracking code and keeps the request's status.
-* /cong/tra-cuu.html: the code and the secret show the status and its dates, never the dossier's content.
+* /cong/tra-cuu.html: the code and the secret show the status and its dates, never the dossier's content. Both go in
+  the body of a POST: an address ends up in histories and proxy logs.
+* While a dossier is sent back, the same page takes a written supplement. It waits here for the staff, who read it
+  beside the dossier and hand the dossier in again themselves; `bo_sung_truc_tuyen` lets a flow tell them.
+* Personal details are erased some days after the request is settled (`so_ngay_luu`); the dossier in Desktiny stays.
 * Each default procedure has a short guide for the citizen (papers to bring, usual time); the usual time gives an
   expected return date counted in working days (weekends only: holidays are not known here, so it is indicative).
 
@@ -42,13 +46,18 @@ CREATE TABLE IF NOT EXISTS requests (
 );
 CREATE TABLE IF NOT EXISTS history (id INTEGER PRIMARY KEY, code TEXT NOT NULL, status TEXT NOT NULL, note TEXT, at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS pending (code TEXT PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS supplements (id INTEGER PRIMARY KEY, code TEXT NOT NULL, content TEXT NOT NULL, at TEXT NOT NULL,
+  sent INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS challenges (id TEXT PRIMARY KEY, answer INTEGER NOT NULL, created REAL NOT NULL);
 """
 DEFAULTS = {
     "ten_co_quan": "Bộ phận Một cửa",
     "danh_sach_thu_tuc": "Đăng ký khai sinh; Đăng ký kết hôn; Chứng thực bản sao từ bản chính; "
     "Xác nhận tình trạng hôn nhân; Đăng ký khai tử; Đề nghị hoà giải",
+    "so_ngay_luu": 90,
 }
+SETTLED = ("approved", "rejected", "cancelled")
+MAX_SUPPLEMENTS = 3  # each time the dossier is sent back
 STATUS = {
     "received": "Đã nhận, chờ cán bộ tiếp nhận",
     "processing": "Đang xử lý",
@@ -99,6 +108,7 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
     app = App("tiep-nhan", HERE, settings)
     db = store or Store(app.settings.data_dir / "tiep-nhan.sqlite3", SCHEMA)
     app.store = db
+    db.run("PRAGMA secure_delete = ON")  # erased details are overwritten in the file, not only unlinked
     window = Window(5, 3600)
     lookup = Window(20, 600)  # tracking lookups per client address
     guesses = Window(10, 3600)  # lookups per existing code: the 6-digit secret must not be guessable
@@ -120,9 +130,34 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
                                                      "noi_dung": r["content"][:1000]}, key=f"nop:{code}")  # fmt: skip
         db.run("DELETE FROM pending WHERE code = ?", code)
 
+    def announce(supplement: dict):
+        """Say that a supplement came, not what it says: the text stays here, for those who may read the dossier."""
+        r = db.one("SELECT procedure, case_code FROM requests WHERE code = ?", supplement["code"])
+        app.desktiny.send_event("bo_sung_truc_tuyen", {"ma_tra_cuu": supplement["code"], "thu_tuc": r["procedure"],
+                                                       "ma_ho_so": r["case_code"] or ""}, key=f"bo-sung:{supplement['id']}")  # fmt: skip
+        db.run("UPDATE supplements SET sent = 1 WHERE id = ?", supplement["id"])
+
     def flush():
         for row in db.all("SELECT code FROM pending"):
             deliver(row["code"])
+        for row in db.all("SELECT id, code FROM supplements WHERE sent = 0"):
+            announce(row)
+
+    def erase() -> int:
+        """Clear the personal details of requests settled more than `so_ngay_luu` days ago; returns how many."""
+        # Asked directly, not through `org_settings`: when Desktiny does not answer, nothing may be erased by a default.
+        days = app.desktiny.settings().get("so_ngay_luu")
+        days = int(DEFAULTS["so_ngay_luu"] if days in (None, "") else days)
+        if days <= 0:
+            return 0
+        before = (now() - timedelta(days=days)).isoformat(timespec="seconds")
+        due = db.all("SELECT code FROM requests WHERE status IN (?, ?, ?) AND updated_at < ? AND full_name <> '' "
+                     "AND code NOT IN (SELECT code FROM pending)", *SETTLED, before)  # fmt: skip
+        for row in due:
+            with db.transaction():
+                db.run("UPDATE requests SET full_name = '', id_number = '', phone = '', address = '', content = '' WHERE code = ?", row["code"])
+                db.run("DELETE FROM supplements WHERE code = ?", row["code"])
+        return len(due)
 
     def receive(body: dict, source: str) -> dict:
         procedure = str(body.get("thu_tuc", "")).strip()
@@ -181,14 +216,25 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
             raise HttpError(429, "Bạn đã nộp nhiều lần trong giờ qua; thử lại sau.", "too_many")
         return receive(body, "cổng trực tuyến")
 
-    @app.route("GET", "/cong/api/tra-cuu")
-    def track(request):
-        row = db.one("SELECT * FROM requests WHERE code = ?", request.query.get("ma", "").strip().upper())
+    def opened(request, body: dict) -> dict:
+        """The request whose code and secret the body holds."""
+        row = db.one("SELECT * FROM requests WHERE code = ?", str(body.get("ma", "")).strip().upper())
         # Only real codes get a counter, so random codes cannot grow the table of counters.
         if not lookup.allow(request.client_ip or "?") or (row and not guesses.allow(row["code"])):
             raise HttpError(429, "Bạn tra cứu quá nhiều lần; thử lại sau.", "too_many")
-        if not row or not hmac.compare_digest(row["secret"], request.query.get("ma_bi_mat", "").strip()):
+        if not row or not hmac.compare_digest(row["secret"].encode(), str(body.get("ma_bi_mat", "")).strip().encode()):
             raise HttpError(404, "Mã tra cứu hoặc mã bí mật không đúng.")
+        return row
+
+    def supplements_now(code: str) -> list[dict]:
+        """What came since the dossier was last sent back."""
+        return db.all("SELECT at FROM supplements WHERE code = ? AND at >= (SELECT MAX(at) FROM history WHERE code = ? "
+                      "AND status = 'needs_revision') ORDER BY id", code, code)  # fmt: skip
+
+    @app.route("POST", "/cong/api/tra-cuu")
+    def track(request):
+        row = opened(request, request.json())
+        sent = supplements_now(row["code"]) if row["status"] == "needs_revision" else []
         return {
             "ma_tra_cuu": row["code"], "thu_tuc": row["procedure"], "ngay_nop": row["created_at"][:10],
             "trang_thai": STATUS.get(row["status"], row["status"]), "ma_ho_so": row["case_code"], "buoc": row["step"],
@@ -196,9 +242,32 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
             # nothing about the person or the dossier's content.
             "trang_thai_ma": row["status"], "hen_tra": expected(row["procedure"], row["created_at"]),
             "co_quan": config()["ten_co_quan"],
+            "bo_sung": {"da_gui": [s["at"] for s in sent], "con_lai": MAX_SUPPLEMENTS - len(sent)} if row["status"] == "needs_revision" else None,
             "lich_su": [{"trang_thai": STATUS.get(h["status"], h["status"]), "luc": h["at"], "ghi_chu": h["note"], "ma": h["status"]}
                         for h in db.all("SELECT * FROM history WHERE code = ? ORDER BY id", row["code"])],
         }  # fmt: skip
+
+    @app.route("POST", "/cong/api/bo-sung")
+    def supplement(request):
+        body = request.json()
+        code = opened(request, body)["code"]
+        content = str(body.get("noi_dung", "")).strip()
+        if len(content) < 5:
+            raise HttpError(422, "Ghi rõ nội dung bổ sung.")
+        if len(content) > 2000:
+            raise HttpError(422, "Nội dung bổ sung dài quá 2000 ký tự.")
+        with db.transaction():  # the status and the count must still hold when the line is written
+            if db.one("SELECT status FROM requests WHERE code = ?", code)["status"] != "needs_revision":
+                raise HttpError(409, "Hồ sơ hiện không cần bổ sung.", "not_needed")
+            if len(supplements_now(code)) >= MAX_SUPPLEMENTS:
+                raise HttpError(429, "Bạn đã gửi đủ số lần bổ sung; hãy liên hệ Bộ phận Một cửa.", "too_many")
+            added = db.run("INSERT INTO supplements (code, content, at) VALUES (?, ?, ?)", code, content, stamp())
+        if app.settings.token:
+            try:
+                announce({"id": added, "code": code})
+            except (PluginError, OSError):
+                pass  # saved: `flush` says it again within a minute
+        return {"da_gui": [s["at"] for s in supplements_now(code)]}
 
     @app.route("POST", "/api/ngoai/ho-so")
     def from_system(request):
@@ -244,20 +313,23 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
         if not row:
             return {"request": None}
         history = db.all("SELECT status, at FROM history WHERE code = ? ORDER BY id", code)
-        return {"request": {**row, "status_label": STATUS.get(row["status"]), "expected": expected(row["procedure"], row["created_at"]),
+        supplements = db.all("SELECT content, at FROM supplements WHERE code = ? ORDER BY id DESC", code)
+        return {"request": {**row, "supplements": supplements, "status_label": STATUS.get(row["status"]), "expected": expected(row["procedure"], row["created_at"]),
                             "history": [{**h, "label": STATUS.get(h["status"], h["status"])} for h in history]}}  # fmt: skip
 
     @app.route("GET", "/api/quan-tri", admin=True)
     def overview(request):
         status = request.query.get("trang_thai")
-        sql = "SELECT code, procedure, full_name, phone, source, status, case_id, case_code, created_at, updated_at FROM requests"
+        sql = ("SELECT code, procedure, full_name, phone, source, status, case_id, case_code, created_at, updated_at, "
+               "(SELECT COUNT(*) FROM supplements s WHERE s.code = requests.code) AS supplements FROM requests")  # fmt: skip
         rows = db.all(sql + (" WHERE status = ?" if status else "") + " ORDER BY created_at DESC LIMIT 500", *([status] if status else []))
         items = [{**r, "status_label": STATUS.get(r["status"]), "expected": expected(r["procedure"], r["created_at"])} for r in rows]
         return {"items": items, "statuses": STATUS, "today": now().date().isoformat()}
 
-    app.flush = flush
+    app.flush, app.erase = flush, erase
     if app.settings.token:
         app.every(lambda: 60, flush)
+        app.every(lambda: 3600, erase)
     return app
 
 

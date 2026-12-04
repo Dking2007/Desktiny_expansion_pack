@@ -320,6 +320,18 @@ def test_the_intake_register_links_the_dossier_once_it_is_handed_in(world, tmp_p
     drain(world, rounds=40)
     row = intake.store.one("SELECT * FROM requests")
     assert row["case_id"] == detail["id"] and row["case_code"] and row["status"] == "processing"
+    # Sent back: the citizen adds a note on the portal. Desktiny takes the plugin's event; the dossier itself is not touched.
+    manager = as_(world, "manager")
+    task = next(t for t in manager.get(API + "/approval-tasks?limit=50").json()["items"] if t["case_id"] == detail["id"])
+    returned = manager.post(f"{API}/approval-tasks/{task['id']}/decisions", headers={"Idempotency-Key": "truc-tuyen-tra-lai"},
+                            json={"expected_revision": task["revision"], "decision": "return", "reason": "Thiếu tên mẹ"})  # fmt: skip
+    assert returned.status_code < 300, returned.text
+    drain(world, rounds=40)
+    assert intake.store.one("SELECT status FROM requests")["status"] == "needs_revision"
+    codes = {"ma": row["code"], "ma_bi_mat": row["secret"], "noi_dung": "Tên mẹ là Trần Thị Mai"}
+    assert intake.handle("POST", "/cong/api/bo-sung", {}, json.dumps(codes).encode()).status == 200
+    assert intake.store.one("SELECT sent FROM supplements")["sent"] == 1
+    assert "Trần Thị Mai" not in director.get(f"{API}/cases/{detail['id']}").text
     desktiny_plugins.use_transport(None)
 
 

@@ -199,6 +199,21 @@
         font-family: var(--gd-display);
         color: var(--gd-son);
       }
+      .cg-more {
+        display: grid;
+        justify-items: start;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .cg-more .cg-field {
+        width: 100%;
+      }
+      .cg-more p {
+        margin: 0;
+      }
+      .cg-more p:empty {
+        display: none;
+      }
       .cg-log {
         margin-top: 14px;
       }
@@ -327,7 +342,7 @@
       const NOTE = {
         received: ['', 'clock', 'Hồ sơ đang chờ cán bộ tiếp nhận. Cán bộ sẽ gọi cho bạn để hẹn đối chiếu giấy tờ.'],
         processing: ['', 'clock', 'Cán bộ đang giải quyết hồ sơ. Bạn chưa cần làm gì thêm.'],
-        needs_revision: ['tone-warn', 'alert', 'Hồ sơ cần bổ sung giấy tờ. Cán bộ sẽ gọi báo những gì còn thiếu; bạn cũng có thể đến Bộ phận Một cửa để được hướng dẫn.'],
+        needs_revision: ['tone-warn', 'alert', 'Hồ sơ cần bổ sung giấy tờ. Cán bộ sẽ gọi báo những gì còn thiếu. Giấy tờ vẫn mang đến Bộ phận Một cửa; thông tin cần nói rõ hoặc sửa thì ghi ở ô bên dưới.'],
         approved: ['tone-ok', 'check', 'Đã có kết quả. Mời bạn đến Bộ phận Một cửa nhận, mang theo căn cước và phiếu nhận hồ sơ.'],
         rejected: ['tone-bad', 'alert', 'Hồ sơ không được giải quyết. Mời bạn đến Bộ phận Một cửa để nghe giải thích lý do bằng văn bản.'],
         cancelled: ['tone-bad', 'alert', 'Hồ sơ đã huỷ. Nếu bạn vẫn cần làm thủ tục, hãy nộp hồ sơ mới.'],
@@ -365,7 +380,49 @@
         })
       }
 
-      function sheet(data) {
+      // The codes go in the body: an address stays in the browser's history and in logs.
+      const send = (path, body) => ask(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+
+      /** For a dossier sent back: what was already added, and a box to add more. */
+      function more(data, codes) {
+        if (!data.bo_sung) return null
+        const sent = h('p', { class: 'gd-sub', role: 'status' })
+        const tell = (times) => {
+          sent.textContent = times.length ? `Đã gửi bổ sung lúc ${times.map(stampText).join('; ')}. Cán bộ sẽ xem và trình lại hồ sơ.` : ''
+        }
+        tell(data.bo_sung.da_gui)
+        if (data.bo_sung.con_lai < 1) return h('div', { class: 'cg-more' }, sent)
+        const box = h('textarea', { maxlength: '2000', 'aria-describedby': 'e-more', required: true })
+        const error = h('span', { class: 'cg-error', id: 'e-more', role: 'alert' })
+        const button = h('button', { type: 'submit', class: 'cg-btn' }, 'Gửi bổ sung')
+        const fail = (message) => {
+          error.replaceChildren(...(message ? [icon('alert', 14), message] : []))
+          box.setAttribute('aria-invalid', message ? 'true' : 'false')
+        }
+        const part = h('form', { class: 'cg-more', novalidate: true },
+          h('label', { class: 'cg-field' }, 'Nội dung bổ sung', h('small', {}, 'Cán bộ đọc kèm hồ sơ của bạn. Không cần ghi lại số căn cước.'), box, error),
+          button, sent)
+        part.addEventListener('submit', async (event) => {
+          event.preventDefault()
+          if (box.value.trim().length < 5) {
+            fail('Ghi rõ nội dung bổ sung.')
+            return box.focus()
+          }
+          fail('')
+          button.disabled = true
+          try {
+            tell((await send('api/bo-sung', { ...codes, noi_dung: box.value })).da_gui)
+            box.value = ''
+          } catch (problem) {
+            fail(problem.message)
+          } finally {
+            button.disabled = false
+          }
+        })
+        return part
+      }
+
+      function sheet(data, codes) {
         const status = data.trang_thai_ma
         const [stampText_, stampTone] = STAMP[status] || [data.trang_thai, '']
         const last = data.lich_su?.at(-1)?.luc
@@ -385,6 +442,7 @@
             seal(stampText_, last ? dmy(last) : '', stampTone)),
           h('ol', { class: 'cg-track', 'aria-label': `Tiến trình hồ sơ: ${data.trang_thai}` }, stages(data)),
           h('p', { class: `gd-note ${noteTone}` }, icon(noteIcon, 15), noteText),
+          more(data, codes),
           open && data.hen_tra
             ? h('div', { class: 'cg-appoint' }, leaf(data.hen_tra, 'bad'),
                 h('div', {}, h('span', { class: 'gd-sub' }, late ? 'Đã qua ngày hẹn dự kiến' : 'Ngày hẹn trả kết quả dự kiến'),
@@ -412,8 +470,8 @@
         button.textContent = 'Đang tra…'
         $('#out').setAttribute('aria-busy', 'true')
         try {
-          const data = await ask('api/tra-cuu?' + new URLSearchParams(values))
-          $('#out').replaceChildren(sheet(data))
+          const data = await send('api/tra-cuu', values)
+          $('#out').replaceChildren(sheet(data, values))
           history.replaceState(null, '', `?ma=${encodeURIComponent(values.ma)}`)
           $('#s-title').focus({ preventScroll: true })
           $('#out').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
