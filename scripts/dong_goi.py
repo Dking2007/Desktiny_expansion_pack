@@ -37,12 +37,17 @@ import io
 import json
 import shutil
 import sys
-import tomllib
 import zipfile
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import urlsplit
+
+try:
+    import tomllib
+except ModuleNotFoundError:  # Python 3.10 and older, e.g. Ubuntu 22.04
+    sys.exit(f"Cần Python 3.11 trở lên, đang dùng {sys.version.split()[0]}. Cài bản mới, xoá thư mục .venv "
+             "rồi chạy: make dist PYTHON=python3.12 (xem BUILD.md).")
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "lib"), str(ROOT / "scripts")]
