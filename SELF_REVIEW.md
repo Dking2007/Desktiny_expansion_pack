@@ -7,8 +7,8 @@ SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
 
 | | |
 |---|---|
-| Bản được rà | Lần 1: `main` (`eb59b8b`, `e63c8e8`) và bản `v1.0.0`. Lần 2: **tag phát hành cuối cùng trước khi nộp** (hiện là `v1.1.4`) |
-| Lần rà | 29/11/2026 (lần 1), **03/12/2026** (lần 2, tag cuối) |
+| Bản được rà | Lần 1: `main` (`eb59b8b`, `e63c8e8`) và bản `v1.0.0`. Lần 2: **tag phát hành cuối cùng trước khi nộp** (hiện là `v1.2.0`) |
+| Lần rà | 29/11/2026 (lần 1), **03/12/2026** (lần 2, tag cuối), 04/12/2026 (lần 2 trên `v1.2.0`) |
 | Người rà | Mỗi mục do thành viên phụ trách chạy lại và ký ở [mục 6](#6-phân-công-rà-lại-và-ký) |
 | Cách rà lại | Kịch bản chung của nhóm: [KICH_BAN.md](https://github.com/Dking2007/DXOS_Desktiny/blob/main/docs/tu-ra-soat/KICH_BAN.md) (mục 5) và [mẫu ghi kết quả](https://github.com/Dking2007/DXOS_Desktiny/blob/main/docs/tu-ra-soat/MAU.md) |
 | Sản phẩm chính | [Desktiny](https://github.com/Dking2007/DXOS_Desktiny) (có `SELF_REVIEW.md` riêng); bản chạy trực tuyến <https://desktiny.cloud/> |
@@ -28,6 +28,8 @@ SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
   `reuse.yml` (`fsfe/reuse-action` chạy `reuse lint` trên mỗi lần push và PR; trước đó CI của kho này chưa có bước REUSE).
 - **Đã kiểm 29/11, lần 1 (Dking2007, bản clone mới `main` `e63c8e8`):** `reuse lint` trên `git archive`: **232/232** tệp,
   đạt REUSE 3.3.
+- **Đã kiểm 04/12, lần 2 (Dking2007, clone mới tag `v1.2.0` `16f22fa`):** `reuse lint` trên `git archive`: **228/228** tệp,
+  đạt REUSE 3.3; CI `reuse` trên tag xanh.
 - **Chưa kiểm**: ScanCode.
 
 ## 2. Thành phần bên ngoài
@@ -121,6 +123,11 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
 - **Đã kiểm 03/12 (tệp phát hành `v1.1.3` trên Desktiny `v0.8.1`, Mai1174):** gỡ gói Một cửa, cài gói Nhân sự rồi ngược lại, mỗi lần
   chạy trọn một hồ sơ qua trình duyệt, 14/14 bước. Lượt này thấy chữ “null” trong khung *Hạn giải quyết*; sửa ở `v1.1.4`, chạy lại
   từ tệp phát hành `v1.1.4` thì hết, đổi gói hai chiều vẫn 14/14 bước. **Chưa kiểm** trên máy chạy thật: trang của Nhắc hạn, Sổ văn bản, Sổ văn bản đến sau bản sửa.
+- **Đã kiểm 04/12, lần 2 (Dking2007, clone mới tag `v1.2.0` `16f22fa`; Windows 11, Python 3.13.16, Node 24.21.0):** `ruff check .`
+  sạch; `pytest -q tests --ignore=tests/desktiny` **105 đạt**; `node --test` hai tệp trong `tests/js` **8/8**; `scripts/dong_goi.py`
+  đóng **19** tệp; `kiem_phien_ban.py --tag v1.2.0`: 15 gói và plugin đúng dạng. Release `v1.2.0`: tải
+  `desktiny-expansion-pack-1.2.0.tar.gz`, `sha256sum -c SHA256SUMS` đạt. CI trên tag xanh: `test`, `reuse`, `may-sach`,
+  `release`, `cai-vao-desktiny` với Desktiny `v0.4.0` tới `v0.8.3` (9/9).
 
 ## 4. Rủi ro còn lại và cách xử lý
 
@@ -148,7 +155,7 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
 
 | Thành viên | Mục phụ trách | Lần 1 (trước 01/12) | Lần 2 (03/12, sau `v1.0.0`) |
 |---|---|---|---|
-| Dking2007 | 1 Giấy phép · 3 Phát hành · CI | Dking2007, 29/11/2026 | ________ |
+| Dking2007 | 1 Giấy phép · 3 Phát hành · CI | Dking2007, 29/11/2026 | Dking2007, 04/12/2026 (`v1.2.0`) |
 | Mai1174 | 3 Đóng gói, cài vào Desktiny · gói giao diện, plugin kết nối · `requirements.txt` | Mai1174, 29/11/2026 | Mai1174, 03/12/2026 (`v1.1.4`) |
 | Raphael-Fug | 2 Thành phần bên ngoài (#8) · plugin đóng gói · ảnh chụp trong README | Raphael-Fug, 29/11/2026 | ________ |
 
