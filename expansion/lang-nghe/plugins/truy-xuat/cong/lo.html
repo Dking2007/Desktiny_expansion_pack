@@ -120,7 +120,7 @@
           h('h1', { class: 'tx-name' }, p.name),
           h('p', { class: 'tx-maker' }, p.producer, h('br'), p.address),
           h('section', { class: 'tx-check', 'aria-label': 'Đối chiếu tem' },
-            h('div', {}, 'Dấu niêm', h('span', { class: 'tx-seal' }, lot.dau_niem), h('p', {}, 'So với tám ký tự in trên tem. Nếu khác, tem hoặc dữ liệu đã bị thay đổi.')),
+            h('div', {}, 'Dấu niêm', h('span', { class: 'tx-seal' }, lot.dau_niem), h('p', {}, 'So với mười hai ký tự in trên tem. Nếu khác, tem hoặc dữ liệu đã bị thay đổi.')),
             seal(recalled ? 'Đã thu hồi' : 'Đã công bố', dmy(recalled ? lot.thu_hoi_luc : lot.cong_bo_luc), recalled ? '' : 'ok')),
           lot.chuoi_nguyen ? null : h('p', { class: 'gd-note tone-bad', role: 'alert' }, icon('alert', 15), 'Nhật ký của lô này không còn khớp với chuỗi mã băm. Đừng dựa vào thông tin bên dưới; hãy báo cho đơn vị sản xuất.'),
           facts([['Mã lô', lot.ma_lo], ['Số lượng', p.quantity], ['Thương hiệu', p.brand], ['Số sê-ri', p.serial], ['Hạn sử dụng', p.expires && dmy(p.expires)], ['Tiêu chuẩn', p.standards], ['Mã GTIN', p.gtin]]),

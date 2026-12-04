@@ -28,6 +28,11 @@ của Cảm biến và Tiếp nhận trực tuyến ở *Quản trị › Plugin
 
 ### Changed
 - Tiếp nhận trực tuyến 1.2.1: dùng phần trang công khai chung (`sdk/cong.css`, `sdk/giay.js`, `mo_rong.cong`); chức năng không đổi.
+- Mọi máy chủ plugin: Desktiny chưa trả lời thì dùng tiếp cấu hình đọc được lần trước thay vì về mặc định.
+
+### Security
+- Giới hạn theo địa chỉ ở trang công khai tính cả dải IPv6 /64 là một nơi và tự quên địa chỉ cũ; trang *Nộp hồ sơ* giới hạn số lần mở.
+- JSON lồng quá sâu hoặc sai kiểu bị từ chối (400, 422) thay vì gây lỗi máy chủ.
 
 ## [1.2.0] - 2026-12-04
 

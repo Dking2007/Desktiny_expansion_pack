@@ -109,6 +109,7 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
     db.run("PRAGMA secure_delete = ON")  # erased details are overwritten in the file, not only unlinked
     challenge = Challenge()
     window = Window(5, 3600)
+    pages = Window(300, 300)  # each page holds an open sum, and the sums kept are limited
     lookup = Window(20, 600)  # tracking lookups per client address
     guesses = Window(10, 3600)  # lookups per existing code: the 6-digit secret must not be guessable
 
@@ -197,6 +198,8 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
 
     @app.route("GET", "/cong/api/thong-tin")
     def info(request):
+        if not pages.allow(request.client_ip or "?"):
+            raise HttpError(429, "Bạn mở trang quá nhiều lần; thử lại sau ít phút.", "too_many")
         guide = {p: {"thoi_han": GUIDE[p]["thoi_han"], "giay_to": GUIDE[p]["giay_to"]} for p in procedures() if p in GUIDE}
         return {"co_quan": config()["ten_co_quan"], "thu_tuc": procedures(), "huong_dan": guide,
                 "cau_hoi": challenge.new()}  # fmt: skip

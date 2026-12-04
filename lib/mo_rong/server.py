@@ -18,6 +18,7 @@ Standard library plus the `desktiny-plugin` SDK. Each plugin builds an `App`, ad
 
 from __future__ import annotations
 
+import ipaddress
 import json
 import logging
 import mimetypes
@@ -108,7 +109,7 @@ class Request:
     def json(self) -> dict:
         try:
             data = json.loads(self.body or b"{}")
-        except ValueError as exc:
+        except (ValueError, RecursionError) as exc:  # the second: thousands of nested brackets
             raise HttpError(400, "Nội dung không phải JSON.") from exc
         if not isinstance(data, dict):
             raise HttpError(400, "Nội dung phải là một đối tượng JSON.")
@@ -146,23 +147,40 @@ class Route:
 
 
 class Window:
-    """At most `limit` hits per key (an address, a device) in `seconds`."""
+    """At most `limit` hits per key (an address, a device) in `seconds`. One IPv6 home owns a whole /64: it counts as one."""
+
+    KEYS = 10_000  # past this many, the keys with nothing recent are dropped
 
     def __init__(self, limit: int, seconds: int):
-        self.limit, self.seconds, self.hits = limit, seconds, {}
+        self.limit, self.seconds, self.hits, self.lock = limit, seconds, {}, threading.Lock()
+
+    @staticmethod
+    def name(key: str) -> str:
+        try:
+            address = ipaddress.ip_address(key)
+        except ValueError:
+            return key
+        if address.version == 4:
+            return key
+        return str(address.ipv4_mapped or ipaddress.ip_network((int(address) >> 64 << 64, 64)))
 
     def allow(self, key: str) -> bool:
-        now, recent = time.monotonic(), self.hits.setdefault(key, deque())
-        while recent and recent[0] < now - self.seconds:
-            recent.popleft()
-        if len(recent) >= self.limit:
-            return False
-        recent.append(now)
-        return True
+        key, now = self.name(key), time.monotonic()
+        with self.lock:
+            if len(self.hits) >= self.KEYS and key not in self.hits:
+                self.hits = {k: v for k, v in self.hits.items() if v and v[-1] >= now - self.seconds}
+            recent = self.hits.setdefault(key, deque())
+            while recent and recent[0] < now - self.seconds:
+                recent.popleft()
+            if len(recent) >= self.limit:
+                return False
+            recent.append(now)
+            return True
 
     def full(self, key: str) -> bool:
         """Whether the key has used up its hits, without adding one."""
-        return len([hit for hit in self.hits.get(key, ()) if hit >= time.monotonic() - self.seconds]) >= self.limit
+        with self.lock:
+            return sum(hit >= time.monotonic() - self.seconds for hit in self.hits.get(self.name(key), ())) >= self.limit
 
 
 class Settings:
@@ -184,7 +202,8 @@ class App:
         self.settings = settings or Settings()
         self.routes: list[Route] = []
         self._viewers: dict[str, tuple[float, dict]] = {}
-        self._org_settings: tuple[float, dict] | None = None
+        self._org_settings: tuple[float, dict] | None = None  # (when to read again, values)
+        self.settings_known = False
         # Tests replace how the app reaches Desktiny: a function (token) -> object with Client's methods.
         self.client_factory: Callable[[str], Client] = lambda token: Client(
             self.settings.desktiny_url, token, secret=self.settings.secret
@@ -214,18 +233,22 @@ class App:
         return self.client_factory(request.session_token)
 
     def org_settings(self, defaults: dict | None = None) -> dict:
-        """The organisation's settings for the plugin (Quản trị › Plugin › Cấu hình), cached a minute."""
+        """The organisation's settings for the plugin (Quản trị › Plugin › Cấu hình), cached a minute. While Desktiny is
+        silent the last ones stay; `settings_known` is False until they have been read once."""
         now = time.monotonic()
-        if not self._org_settings or now - self._org_settings[0] > 60:
+        if not self._org_settings or now >= self._org_settings[0]:
             try:
-                values = self.desktiny.settings() if self.settings.token else {}
+                values, wait = self.desktiny.settings() if self.settings.token else {}, 60
+                self.settings_known = True
             except (PluginError, OSError):
-                values = self._org_settings[1] if self._org_settings else {}
-            self._org_settings = (now, values)
+                values, wait = self._org_settings[1] if self._org_settings else {}, 60 if self.settings_known else 5
+            self._org_settings = (now + wait, values)
         return {**(defaults or {}), **{k: v for k, v in self._org_settings[1].items() if v not in (None, "")}}
 
     def forget_settings(self):
-        self._org_settings = None
+        """Read them again next time; the old ones still serve if Desktiny does not answer then."""
+        if self._org_settings:
+            self._org_settings = (0.0, self._org_settings[1])
 
     def who(self, request: Request) -> dict:
         token = request.session_token
@@ -281,7 +304,7 @@ class App:
             return json_response({"error": exc.code, "message": exc.detail}, 502 if exc.status >= 500 else exc.status)
         except InputError as exc:
             return json_response({"error": "invalid", "message": str(exc)}, 422)
-        except (ValueError, KeyError, TypeError) as exc:
+        except (ValueError, KeyError, TypeError, AttributeError, OverflowError) as exc:
             # A field missing or of the wrong kind in what the page sent.
             logger.info("[%s] %s %s: dữ liệu không hợp lệ (%r)", self.name, method, parts.path, exc)
             return json_response({"error": "invalid", "message": "Dữ liệu gửi lên không hợp lệ."}, 422)

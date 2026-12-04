@@ -49,7 +49,7 @@ expansion/lang-nghe/
 | Chuyện có thể xảy ra | Cách xử lý |
 |---|---|
 | Sửa nhật ký sau khi đã ghi | Cơ sở dữ liệu từ chối sửa, xoá dòng nhật ký; ghi nhầm thì thêm dòng đính chính. Mỗi dòng mang mã băm của dòng trước |
-| Sửa thẳng tệp dữ liệu trên máy chủ | Trang tính lại **dấu niêm** từ dữ liệu đang lưu mỗi lần mở. Dữ liệu đổi thì tám ký tự khác với tem đã in, và trang báo nhật ký không còn khớp |
+| Sửa thẳng tệp dữ liệu trên máy chủ | Trang tính lại **dấu niêm** từ dữ liệu đang lưu mỗi lần mở. Dữ liệu đổi thì mười hai ký tự khác với tem đã in, và trang báo nhật ký không còn khớp |
 | Công bố lô chưa kiểm | Trang của lô chỉ mở qua bước **Công bố lô hàng** của quy trình. Lô đổi sau lúc người duyệt xem thì bước này từ chối |
 | Chép số đo của mẻ nung này cho mẻ khác | Trang người duyệt cảnh báo khi hai lô có đường số đo gần như trùng nhau mà không cùng một lần đo |
 | Lô có lỗi sau khi bán | **Thu hồi**: ai quét mã cũng thấy cảnh báo và lý do; không quay lại được |
@@ -122,6 +122,7 @@ location / { return 404; }
 
 - Dấu niêm phát hiện dữ liệu bị sửa **sau khi in tem**. Nó không chứng minh điều người thợ ghi là đúng, và không chống được
   việc sao chép nguyên một chiếc tem thật.
+- Plugin tin số đo mà Cảm biến trả về lúc gắn vào nhật ký; số đo bị sửa trước lúc đó thì không phát hiện được.
 - Một mã cho cả lô, chưa có mã riêng cho từng sản phẩm.
 - Chưa nối với Cổng thông tin truy xuất nguồn gốc quốc gia; tệp EPCIS là dữ liệu để nối sau này.
 - Số điện thoại người gửi phản ánh lưu không mã hoá và tự xoá sau 90 ngày (đổi được). Bản sao lưu phải xoá riêng.

@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import random
+import re
 import secrets
 import threading
 import time
@@ -31,6 +32,13 @@ class Challenge:
         with self.lock:
             found = self.open.pop(str(body.get("cau_hoi_id", "")), None)
         return bool(found) and found[1] > time.monotonic() - self.seconds and str(found[0]) == str(body.get("tra_loi", "")).strip()
+
+
+def phone(text) -> str:
+    """A Vietnamese telephone number as 0…, or "" when it is not one: one person, one way of writing it."""
+    digits = re.sub(r"[ .\-()]", "", str(text or "").strip())
+    digits = "0" + digits[3:] if digits.startswith("+84") else digits
+    return digits if re.fullmatch(r"0[0-9]{9,10}", digits) else ""
 
 
 def short_code(length: int) -> str:

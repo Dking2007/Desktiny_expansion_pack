@@ -36,7 +36,7 @@ from mo_rong import (  # noqa: E402
     assignment,
     require_listed,
 )
-from mo_rong.cong import Challenge, short_code  # noqa: E402
+from mo_rong.cong import Challenge, phone, short_code  # noqa: E402
 from mo_rong.vn import parse_date  # noqa: E402
 
 VN = timezone(timedelta(hours=7))
@@ -58,7 +58,6 @@ DEFAULTS = {
     "so_ngay_truoc": 14, "so_quay": 2, "so_ngay_luu": 30,
 }  # fmt: skip
 STATUS = {"booked": "Đã đặt", "waiting": "Đang chờ", "serving": "Đang làm", "done": "Đã xong", "missed": "Vắng mặt", "cancelled": "Đã huỷ"}
-PHONE = re.compile(r"^(0|\+84)\d{9,10}$")
 OPEN_PER_PHONE = 2
 
 
@@ -178,25 +177,33 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
         if not reads.allow(request.client_ip or "?"):
             raise HttpError(429, "Bạn mở quá nhiều lần; thử lại sau ít phút.", "too_many")
 
+    def ready():
+        """Without the settings the default hours would open days off: better no booking for a while."""
+        config()
+        if not app.settings_known:
+            raise HttpError(503, "Trang đặt lịch chưa sẵn sàng; thử lại sau ít phút.", "not_ready")
+
     @app.route("GET", "/cong/api/lich")
     def calendar(request):
         allow(request)
+        ready()
         return {"co_quan": config()["ten_co_quan"], "dich_vu": services(), "phut": number("phut_moi_khung", 5, 240),
                 "ngay": [{"ngay": d, "gio": times(d)} for d in open_days()], "cau_hoi": challenge.new()}  # fmt: skip
 
     @app.route("POST", "/cong/api/dat")
     def book(request):
+        ready()
         body = request.json()
         if not challenge.passed(body):
             raise HttpError(422, "Câu trả lời kiểm tra chưa đúng; trả lời câu mới rồi gửi lại.", "challenge_failed")
         values = {"service": str(body.get("dich_vu", "")).strip(), "day": str(body.get("ngay", "")), "slot": str(body.get("gio", "")),
-                  "full_name": " ".join(str(body.get("ho_ten", "")).split())[:120], "phone": re.sub(r"[ .]", "", str(body.get("so_dien_thoai", ""))),
+                  "full_name": " ".join(str(body.get("ho_ten", "")).split())[:120], "phone": phone(body.get("so_dien_thoai")),
                   "note": str(body.get("ghi_chu", "")).strip()[:500]}  # fmt: skip
         if values["service"] not in services():
             raise HttpError(422, "Chọn việc cần làm trong danh sách.")
         if len(values["full_name"]) < 2:
             raise HttpError(422, "Nhập họ và tên.")
-        if not PHONE.match(values["phone"]):
+        if not values["phone"]:
             raise HttpError(422, "Số điện thoại chưa đúng.")
         if not bookings.allow(request.client_ip or "?"):
             raise HttpError(429, "Bạn đã đặt nhiều lần trong giờ qua; thử lại sau.", "too_many")
@@ -225,9 +232,10 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
 
     def shown(row: dict) -> dict:
         """What the holder of the code sees: the visit and the turn, nothing about the person."""
-        ahead = None
-        if row["status"] == "waiting" and row["day"] == today():
-            ahead = [v["id"] for v in queue_of(of_today())].index(row["id"])
+        with db.transaction():  # the visit and the queue as they are at one moment
+            row = db.one("SELECT * FROM visits WHERE id = ?", row["id"])
+            waiting = [v["id"] for v in queue_of(of_today())]
+        ahead = waiting.index(row["id"]) if row["id"] in waiting else None
         return {"co_quan": config()["ten_co_quan"], "ma": row["code"], "dich_vu": row["service"], "ngay": row["day"], "gio": row["slot"],
                 "trang_thai": row["status"], "nhan": STATUS[row["status"]], "so": row["ticket"], "quay": row["counter"], "con_truoc": ahead,
                 "phut": number("phut_moi_khung", 5, 240), "da_cham": row["rating"]}  # fmt: skip

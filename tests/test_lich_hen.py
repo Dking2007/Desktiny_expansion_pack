@@ -49,6 +49,22 @@ def test_only_open_days_and_times_with_room_are_offered(app):
     assert slots_of("7:30-8:30; hỏng; 25:00-26:00; 9:00-9:20", 30) == ["07:30", "08:00"]
 
 
+def test_days_off_stay_closed_while_desktiny_is_silent(make_app, desktiny, clock):
+    def silent(token):
+        raise OSError("không tới được Desktiny")
+
+    desktiny.settings = {"ngay_nghi": "07/12/2026"}
+    started = make_app("lich-hen", now=lambda: clock[0])
+    answers, started.client_factory = started.client_factory, silent
+    assert call(started, "GET", "/cong/api/lich").status == 503  # the defaults would open the day off
+    started.client_factory = answers
+    started.forget_settings()
+    assert call(started, "GET", "/cong/api/lich").data["ngay"][0]["ngay"] == "2026-12-08"
+    started.client_factory = silent
+    started.forget_settings()
+    assert call(started, "GET", "/cong/api/lich").data["ngay"][0]["ngay"] == "2026-12-08"  # the last settings still serve
+
+
 def test_a_place_is_never_given_twice(app):
     assert book(app, ip="1").status == 200 and book(app, ip="2", so_dien_thoai="0912345679").status == 200
     full = book(app, ip="3", so_dien_thoai="0912345670")

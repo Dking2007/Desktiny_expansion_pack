@@ -11,7 +11,7 @@
   with everything the circular and the product ask for. The step `kiem_lo` checks the same before anybody is asked, and
   names the version it saw; given that version, `cong_bo_lo` refuses a lot that changed while people were deciding.
   What buyers see of the product is frozen when the lot is published.
-* Publishing gives the lot a seal, eight characters of a hash over that product and the diary so far. It is printed on
+* Publishing gives the lot a seal, twelve characters of a hash over that product and the diary so far. It is printed on
   the label; the public page works it out again from what is stored. Rewriting the database, triggers and hashes
   included, changes the seal on the page but not on labels already on the shelf.
 * Buyers open /cong/lo.html by QR code, may report a problem (event `phan_anh_san_pham`), and see a warning on a lot
@@ -49,7 +49,7 @@ from mo_rong import (  # noqa: E402
     qr,
     require_listed,
 )
-from mo_rong.cong import Challenge, short_code  # noqa: E402
+from mo_rong.cong import ALPHABET, Challenge, phone, short_code  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("truy_xuat_gs1", HERE / "gs1.py")
 gs1 = importlib.util.module_from_spec(_spec)
@@ -82,7 +82,7 @@ KINDS = {"nguyen_lieu": "Nguyên liệu", "san_xuat": "Sản xuất", "kiem_tra"
 STATES = {"draft": "Đang sản xuất", "published": "Đã công bố", "recalled": "Đã thu hồi"}
 TEXTS = {"name": 160, "brand": 80, "producer": 160, "address": 240, "place_code": 40, "standards": 300, "gtin": 14, "story": 2000}
 CODE = re.compile(r"^[A-Z0-9]{2,8}$")
-PHONE = re.compile(r"^(0|\+84)\d{9,10}$")
+SEAL = 12  # characters, about 59 bits: rewriting a lot until the seal comes out the same is out of reach
 IMAGES = {b"\xff\xd8\xff": "image/jpeg", b"\x89PNG": "image/png", b"RIFF": "image/webp"}
 MAX_IMAGE = 600_000
 CURVE = 60  # points of a device's curve kept in the diary
@@ -136,7 +136,7 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
     app = App("truy-xuat", HERE, settings)
     db = store or Store(app.settings.data_dir / "truy-xuat.sqlite3", SCHEMA)
     app.store = db
-    challenge, views, reports = Challenge(), Window(120, 600), Window(5, 3600)
+    challenge, views, pictures, reports = Challenge(), Window(120, 600), Window(240, 600), Window(5, 3600)
 
     def config() -> dict:
         return app.org_settings(DEFAULTS)
@@ -236,8 +236,12 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
         chain = ""
         for entry in entries[:seq]:
             chain = digest([chain, {key: entry[key] for key in FIELDS}])
-        text = digest([code, snapshot, seq, chain])[:8].upper()
-        return f"{text[:4]}-{text[4:]}"
+        picture = db.one("SELECT image FROM lots WHERE code = ?", code)["image"]  # the one served, not only its hash of then
+        left, text = int(digest([code, snapshot | {"image": hashlib.sha256(picture or b"").hexdigest()}, seq, chain]), 16), ""
+        for _ in range(SEAL):
+            left, at = divmod(left, len(ALPHABET))
+            text += ALPHABET[at]
+        return "-".join(text[i:i + 4] for i in range(0, SEAL, 4))
 
     def view(lot: dict) -> dict:
         """A lot for the people inside."""
@@ -302,6 +306,8 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
             with urllib.request.urlopen(call, timeout=10) as response:  # noqa: S310 (an administrator's URL)
                 return json.loads(response.read())["items"]
         except (urllib.error.URLError, OSError, ValueError, KeyError) as exc:
+            if getattr(exc, "code", 0) == 422:  # too long a stretch, an unknown measure: its words say what to change
+                raise HttpError(422, f"Plugin Cảm biến: {json.loads(exc.read()).get('message', 'khoảng đo chưa hợp lệ')}", "sensor_refused") from exc
             raise HttpError(502, "Không đọc được số đo từ plugin Cảm biến; kiểm tra địa chỉ và khoá.", "sensor_failed") from exc
 
     def measured(body: dict, lot: str) -> dict:
@@ -502,8 +508,8 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
             raise HttpError(404, "Không có lô hàng mang mã này.", "not_found")
         return lot
 
-    def allow(request):
-        if not views.allow(request.client_ip or "?"):
+    def allow(request, window=views):
+        if not window.allow(request.client_ip or "?"):
             raise HttpError(429, "Bạn mở quá nhiều lần; thử lại sau ít phút.", "too_many")
 
     @app.route("GET", "/cong")
@@ -542,6 +548,7 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
 
     @app.route("GET", "/cong/api/anh/{code}")
     def picture(request):
+        allow(request, pictures)
         lot = opened(request.params["code"])
         row = db.one("SELECT image, image_type FROM lots WHERE code = ?", lot["code"])
         return Response(200, row["image"], row["image_type"])
@@ -562,17 +569,17 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
         if not challenge.passed(body):
             raise HttpError(422, "Câu trả lời kiểm tra chưa đúng; tải lại trang để có câu mới.", "challenge_failed")
         lot = opened(body.get("ma_lo"))
-        content, phone = str(body.get("noi_dung", "")).strip(), re.sub(r"[ .]", "", str(body.get("so_dien_thoai", "")))
+        content, caller = str(body.get("noi_dung", "")).strip(), phone(body.get("so_dien_thoai"))
         if not 10 <= len(content) <= 1000:
             raise HttpError(422, "Mô tả vấn đề trong 10 đến 1000 ký tự.")
-        if phone and not PHONE.match(phone):
+        if not caller and str(body.get("so_dien_thoai") or "").strip():
             raise HttpError(422, "Số điện thoại chưa đúng; có thể để trống.")
         if not reports.allow(request.client_ip or "?"):
             raise HttpError(429, "Bạn đã gửi nhiều lần trong giờ qua; thử lại sau.", "too_many")
         with db.transaction():
-            number = db.run("INSERT INTO reports (lot, content, phone, at) VALUES (?, ?, ?, ?)", lot["code"], content, phone, stamp())
+            number = db.run("INSERT INTO reports (lot, content, phone, at) VALUES (?, ?, ?, ?)", lot["code"], content, caller, stamp())
             queue("phan_anh_san_pham", {"ma_lo": lot["code"], "san_pham": json.loads(lot["snapshot"])["name"], "noi_dung": content,
-                                        "so_dien_thoai": phone}, f"phan-anh:{number}:{stamp()}")  # fmt: skip
+                                        "so_dien_thoai": caller}, f"phan-anh:{number}:{stamp()}")  # fmt: skip
         flush()
         return {"ok": True}
 

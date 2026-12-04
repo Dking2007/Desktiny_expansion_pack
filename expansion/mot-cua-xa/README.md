@@ -196,7 +196,8 @@ Cài theo [hướng dẫn chung](../../README.md#cài-vào-desktiny), với các
 - **Ngày lễ** (`plugins/tinh-han/ui/ngay-lam-viec.js`) và thời hạn thủ tục chỉ là mặc định. Sửa theo thông báo nghỉ lễ
   hằng năm và bộ thủ tục đang áp dụng, rồi đóng gói lại.
 - **Lịch hẹn** không gửi tin nhắn nhắc lịch (người dân tự thêm vào lịch điện thoại) và chỉ chấm điểm được cho người có
-  hẹn; người lấy số tại quầy không có mã để chấm.
+  hẹn; người lấy số tại quầy không có mã để chấm. Câu tính và
+  giới hạn theo địa chỉ chỉ chặn máy gửi tự động đơn giản: mở ra Internet thì đặt thêm lớp chống bot ở reverse proxy.
 - **Đọc giấy tờ** chỉ đọc được lớp chữ. Với ảnh quét, cần dùng ứng dụng quét có nhận dạng chữ rồi dán nội dung vào.
   Mọi giá trị đều cần cán bộ kiểm tra trước khi ghi.
 - **Kiến thức** trong `packs/mot-cua-xa/knowledge/` là mẫu, cần đối chiếu với văn bản hiện hành.

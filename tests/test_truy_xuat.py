@@ -12,8 +12,8 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from conftest import call, load, signed
 
-from mo_rong import qr
-from mo_rong.cong import Challenge
+from mo_rong import Window, qr
+from mo_rong.cong import Challenge, phone
 
 VN = timezone(timedelta(hours=7))
 NOW = datetime(2026, 12, 5, 9, 0, tzinfo=VN)
@@ -289,3 +289,36 @@ def test_a_qr_code_has_its_fixed_patterns_and_limits():
         assert all(m[6][i] == (i % 2 == 0) for i in range(8, size - 8)) and m[size - 8][8] == 1
     with pytest.raises(ValueError, match="quá dài"):
         qr.matrix("x" * 214)
+
+
+def test_the_seal_covers_the_picture_buyers_are_served(app):
+    code = ready(app)
+    assert publish(app, code)["branch"] == "success"
+    seal = public(app, code).data["dau_niem"]
+    assert re.fullmatch(r"([2-9A-HJKMNP-Z]{4}-){2}[2-9A-HJKMNP-Z]{4}", seal)
+    app.store.run("UPDATE lots SET image = ? WHERE code = ?", b"\xff\xd8\xffanh khac", code)
+    assert public(app, code).data["dau_niem"] != seal
+
+
+def test_malformed_input_is_refused_without_a_server_error(app):
+    assert app.handle("POST", "/cong/api/bao", {}, b'{"a":' * 100_000).status == 400
+    code = lot(app, product(app))
+    assert write(app, code, "Nung", cam_bien="lo-nung-1").status == 422
+    assert write(app, code, "Nhập đất", at="0001-01-01T00:00+14:00").status == 422
+
+
+def test_limits_count_an_ipv6_home_as_one_and_forget_old_addresses(monkeypatch):
+    window = Window(2, 60)
+    assert [window.allow(f"2001:db8:1:2::{i}") for i in range(3)] == [True, True, False]
+    assert window.allow("2001:db8:1:3::1") and window.allow("203.0.113.7") and window.allow("lo-nung-1")
+    assert [window.allow(f"::ffff:203.0.113.{i}") for i in (8, 8, 8)] == [True, True, False] and not window.full("203.0.113.9")
+    monkeypatch.setattr(Window, "KEYS", 3)
+    clock = window.hits["203.0.113.7"][0]
+    monkeypatch.setattr("mo_rong.server.time.monotonic", lambda: clock + 120)
+    window.allow("198.51.100.1")
+    assert set(window.hits) == {"198.51.100.1"}
+
+
+def test_a_telephone_number_has_one_form():
+    assert {phone(x) for x in ("0912345678", "0912345678\n", "+84912345678", "0912 345.678")} == {"0912345678"}
+    assert {phone(x) for x in ("", None, "12345", "٠٩١٢٣٤٥٦٧٨", "0912345678x")} == {""}

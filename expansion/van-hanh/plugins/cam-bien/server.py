@@ -208,7 +208,7 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
     def admin(request):
         devices = db.all("SELECT d.id, d.name, d.location, d.created_at, (SELECT MAX(at) FROM readings WHERE device = d.id) AS last_at, "
                          "(SELECT COUNT(*) FROM incidents WHERE device = d.id AND closed_at IS NULL) AS open FROM devices d ORDER BY d.name")  # fmt: skip
-        return {"devices": devices, "thresholds": rules(config()["nguong"]), "settings": config(), "rate": RATE,
+        return {"devices": devices, "thresholds": rules(config()["nguong"]), "rate": RATE,
                 "incidents": db.all("SELECT * FROM incidents ORDER BY id DESC LIMIT 50"),
                 "pending": db.one("SELECT COUNT(*) AS n FROM outbox WHERE error IS NULL")["n"],
                 "failed": db.all("SELECT key, error, created_at FROM outbox WHERE error IS NOT NULL ORDER BY id DESC LIMIT 20")}  # fmt: skip
