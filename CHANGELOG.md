@@ -20,6 +20,7 @@ gói và plugin khác không đổi. Cập nhật hai plugin ở *Quản trị �
 - `sdk/chung.css`: nút dùng chữ `--dk-on-teal` (Desktiny 0.8.6 gửi kèm theme: trắng ở chế độ sáng, sẫm ở chế độ tối)
   thay chữ trắng cố định; ở chế độ tối nền nút là màu sáng nên chữ trắng chỉ còn khoảng 2,5:1. Desktiny cũ không gửi biến
   này thì vẫn là chữ trắng như trước.
+- Đóng gói bằng Python cũ hơn 3.11 (ví dụ Ubuntu 22.04) báo rõ cần bản nào thay vì lỗi `No module named 'tomllib'`.
 
 ## [1.3.0] - 2026-12-04
 

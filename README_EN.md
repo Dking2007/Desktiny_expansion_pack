@@ -394,7 +394,7 @@ docs/                   build-your-own guide; images/ (banner, Desktiny logo, sc
 | `reuse lint` | Every file declares its licence | the `reuse` tool |
 
 Without `make` (Windows): `set PYTHONPATH=lib`, then `python -m pytest -q tests --ignore=tests/desktiny` and
-`node --test tests/js/*.test.mjs`. CI runs lint, tests, JS tests, packaging, and a trial install into every released Desktiny (`v0.4.0` to `v0.8.4`).
+`node --test tests/js/*.test.mjs`. CI runs lint, tests, JS tests, packaging, and a trial install into every released Desktiny (`v0.4.0` to `v0.8.5`).
 
 Run a plugin by hand:
 
