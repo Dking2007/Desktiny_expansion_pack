@@ -11,6 +11,10 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 
 ## [Unreleased]
 
+### Fixed
+- Tệp trong các `.zip` đóng ra có quyền `0644` thay vì `0600`. Trước đây giải nén `may-chu-plugin-*.zip` trên Linux rồi dựng image thì mọi máy chủ
+  plugin dừng với `Permission denied`. Với bản 1.3.1 trở về trước: chạy `chmod -R a+rX lib sdk expansion` trước khi dựng, hoặc dùng `make up` từ mã nguồn.
+
 ## [1.3.1] - 2026-12-05
 
 **PATCH**: nút của plugin đọc rõ ở chế độ tối của Desktiny 0.8.6. *Đọc giấy tờ* 1.1.2 → 1.1.3, *Tính hạn* 1.1.3 → 1.1.4;
