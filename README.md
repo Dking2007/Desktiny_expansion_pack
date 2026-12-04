@@ -41,6 +41,7 @@ Gói giao diện và plugin cho nhân sự, một cửa cấp xã, văn thư, v�
 
 | Expansion Pack | Desktiny tối thiểu | Đã chạy thử |
 |---|---|---|
+| [1.2.1](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.2.1) (05/12/2026) | 0.4.0, khuyên dùng 0.8.5 | Như 1.2.0; nút của *Đọc giấy tờ* và *Tính hạn* đọc rõ ở chế độ tối |
 | [1.2.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.2.0) (04/12/2026) | 0.4.0, khuyên dùng 0.8.4 | Như 1.1.4; cổng công dân: mã bí mật không nằm trên địa chỉ, tự xoá thông tin cá nhân, gửi bổ sung khi hồ sơ bị trả lại |
 | [1.1.4](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.4) (03/12/2026) | 0.4.0, khuyên dùng 0.8.3 | Như 1.1.3; sửa chữ “null” trên trang của bốn plugin |
 | [1.1.3](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.3) (03/12/2026) | 0.4.0, khuyên dùng 0.8.1 | Như 1.1.2; phông chữ tải lúc đóng gói thay vì chép trong kho, `make dist` chạy được ngay trên Ubuntu sạch; CI dựng từ gói nguồn trong `ubuntu:24.04` |
@@ -289,7 +290,7 @@ dist/
 │                       + bản sao plugin-so-van-ban, plugin-ky-so, plugin-tinh-han (dùng chung)
 ├── van-hanh/           goi-van-hanh-1.0.0.zip, plugin-cam-bien-1.0.0.zip
 ├── quan-tri-du-lieu/   plugin-luu-tru-lich-su-1.0.0.zip
-└── may-chu-plugin/     may-chu-plugin-1.2.0.zip   mã máy chủ 9 plugin kết nối + Dockerfile + compose.yaml
+└── may-chu-plugin/     may-chu-plugin-1.2.1.zip   mã máy chủ 9 plugin kết nối + Dockerfile + compose.yaml
 ```
 
 Plugin kết nối chỉ có manifest trong `.zip` (trang do máy chủ plugin phục vụ); plugin đóng gói có cả manifest, trang và

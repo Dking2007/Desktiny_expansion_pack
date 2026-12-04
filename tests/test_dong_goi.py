@@ -38,10 +38,10 @@ def test_each_expansion_gets_its_pack_and_plugins_as_zips_with_an_install_guide(
     assert {
         "nhan-su/goi-nhan-su-1.2.1.zip", "nhan-su/plugin-cham-cong-1.1.0.zip", "nhan-su/plugin-luong-kpi-1.2.1.zip",
         "nhan-su/plugin-nhac-han-1.1.1.zip", "mot-cua-xa/goi-mot-cua-xa-1.2.1.zip", "mot-cua-xa/plugin-so-van-ban-1.2.1.zip",
-        "mot-cua-xa/plugin-ky-so-1.2.0.zip", "mot-cua-xa/plugin-tiep-nhan-1.2.0.zip", "mot-cua-xa/plugin-tinh-han-1.1.3.zip",
-        "mot-cua-xa/plugin-doc-giay-to-1.1.2.zip", "van-thu/goi-van-thu-1.1.1.zip", "van-thu/plugin-so-van-ban-den-1.1.1.zip",
+        "mot-cua-xa/plugin-ky-so-1.2.0.zip", "mot-cua-xa/plugin-tiep-nhan-1.2.0.zip", "mot-cua-xa/plugin-tinh-han-1.1.4.zip",
+        "mot-cua-xa/plugin-doc-giay-to-1.1.3.zip", "van-thu/goi-van-thu-1.1.1.zip", "van-thu/plugin-so-van-ban-den-1.1.1.zip",
         # Văn thư borrows these from Một cửa: the same zips are also in its own folder.
-        "van-thu/plugin-so-van-ban-1.2.1.zip", "van-thu/plugin-ky-so-1.2.0.zip", "van-thu/plugin-tinh-han-1.1.3.zip",
+        "van-thu/plugin-so-van-ban-1.2.1.zip", "van-thu/plugin-ky-so-1.2.0.zip", "van-thu/plugin-tinh-han-1.1.4.zip",
         "van-hanh/goi-van-hanh-1.0.0.zip", "van-hanh/plugin-cam-bien-1.0.0.zip",
         "quan-tri-du-lieu/plugin-luu-tru-lich-su-1.0.0.zip", SERVER_ZIP,
     } == paths  # fmt: skip
@@ -50,7 +50,7 @@ def test_each_expansion_gets_its_pack_and_plugins_as_zips_with_an_install_guide(
 
     pack = out / "mot-cua-xa/goi-mot-cua-xa-1.2.1.zip"
     assert {"desktiny-pack.json", "assets/logo.svg", "processes/khai-sinh.json"} <= names(pack)
-    tinh_han = names(out / "mot-cua-xa/plugin-tinh-han-1.1.3.zip")
+    tinh_han = names(out / "mot-cua-xa/plugin-tinh-han-1.1.4.zip")
     assert {"desktiny-plugin.json", "ui/tinh-han.html", "ui/desktiny-plugin-sdk.js", "ui/chung.css"} <= tinh_han
     assert {"ui/giao-dien.css", "ui/bieu-do.js", "ui/mo-rong.js", "ui/phong-chu/be-vietnam-pro-vietnamese-700-normal.woff2"} <= tinh_han
     # A connected plugin's zip is its manifest; its server is in the server bundle, in the same layout as here.
@@ -79,12 +79,12 @@ def test_host_points_connected_plugins_at_the_real_server(tmp_path):
     assert data["base_url"] == "https://plugins.co-quan.vn/ky-so"
     assert dong_goi.manifest("ky-so", "10.0.0.5")["base_url"] == "https://10.0.0.5/ky-so"  # dotted: proxied
     assert dong_goi.manifest("ky-so", "may-chu")["base_url"] == "http://may-chu:9204"
-    assert "base_url" not in read(tmp_path / "mot-cua-xa/plugin-tinh-han-1.1.3.zip", "desktiny-plugin.json")
+    assert "base_url" not in read(tmp_path / "mot-cua-xa/plugin-tinh-han-1.1.4.zip", "desktiny-plugin.json")
 
 
 def test_only_the_chosen_packs_and_plugins_are_built(tmp_path):
     built = {path for path, _, _ in dong_goi.build(out=tmp_path, only=["tinh-han", "plugin-cham-cong, ky-so"])}
-    assert built == {"mot-cua-xa/plugin-tinh-han-1.1.3.zip", "nhan-su/plugin-cham-cong-1.1.0.zip",
+    assert built == {"mot-cua-xa/plugin-tinh-han-1.1.4.zip", "nhan-su/plugin-cham-cong-1.1.0.zip",
                      "mot-cua-xa/plugin-ky-so-1.2.0.zip", SERVER_ZIP}  # fmt: skip
     # The server bundle holds only the chosen connected plugins, and the guide starts just those services.
     server = names(tmp_path / SERVER_ZIP)
@@ -99,7 +99,7 @@ def test_an_expansion_name_takes_all_of_it_and_goi_takes_only_the_pack(tmp_path)
     assert dong_goi.select(["goi-nhan-su"]).plugins == []
     # Packaged plugins only: no server bundle, no docker lines in the guide.
     built = {path for path, _, _ in dong_goi.build(out=tmp_path, only=["goi-mot-cua-xa", "doc-giay-to"])}
-    assert built == {"mot-cua-xa/goi-mot-cua-xa-1.2.1.zip", "mot-cua-xa/plugin-doc-giay-to-1.1.2.zip"}
+    assert built == {"mot-cua-xa/goi-mot-cua-xa-1.2.1.zip", "mot-cua-xa/plugin-doc-giay-to-1.1.3.zip"}
     assert "docker" not in (tmp_path / "HUONG-DAN-CAI.txt").read_text(encoding="utf-8")
 
 

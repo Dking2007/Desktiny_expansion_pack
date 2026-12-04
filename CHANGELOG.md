@@ -11,6 +11,16 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-05
+
+**PATCH**: nút của plugin đọc rõ ở chế độ tối của Desktiny 0.8.5. *Đọc giấy tờ* 1.1.2 → 1.1.3, *Tính hạn* 1.1.3 → 1.1.4;
+gói và plugin khác không đổi. Cập nhật hai plugin ở *Quản trị › Plugin*.
+
+### Fixed
+- `sdk/chung.css`: nút dùng chữ `--dk-on-teal` (Desktiny 0.8.5 gửi kèm theme: trắng ở chế độ sáng, sẫm ở chế độ tối)
+  thay chữ trắng cố định; ở chế độ tối nền nút là màu sáng nên chữ trắng chỉ còn khoảng 2,5:1. Desktiny cũ không gửi biến
+  này thì vẫn là chữ trắng như trước.
+
 ## [1.2.0] - 2026-12-04
 
 **MINOR**: cổng công dân của Tiếp nhận trực tuyến (1.1.0 → 1.2.0) có thêm chức năng và một cấu hình; các gói và plugin khác giữ nguyên. Cài đè được
