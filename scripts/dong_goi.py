@@ -224,7 +224,10 @@ def zipped(files: dict[str, bytes]) -> bytes:
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
         for path, data in files.items():
-            archive.writestr(zipfile.ZipInfo(path, STAMP), data, zipfile.ZIP_DEFLATED)
+            entry = zipfile.ZipInfo(path, STAMP)
+            entry.create_system = 3  # Unix, also when packed on Windows: the mode below is then honoured
+            entry.external_attr = 0o100644 << 16  # the default is 0600, which the plugin user in the image cannot read
+            archive.writestr(entry, data, zipfile.ZIP_DEFLATED)
     return buffer.getvalue()
 
 

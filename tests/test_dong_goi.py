@@ -3,6 +3,7 @@
 """The build: per expansion one .zip per pack and per plugin, a server bundle, an install guide; nothing if a
 manifest is wrong."""
 
+import io
 import json
 import sys
 import zipfile
@@ -218,3 +219,10 @@ def test_every_zip_carries_its_licences(tmp_path):
         notices = z.read("THIRD_PARTY_NOTICES.md").decode()
         assert "SIL OFL 1.1" in notices and "Apache-2.0" in notices
         assert b"Apache License" in z.read("LICENSE")
+
+
+def test_files_in_a_zip_are_readable_by_the_plugin_user_after_unzip():
+    """Python's default mode for a zip entry is 0600: unpacked on Linux, the image's non-root user could not read it."""
+    with zipfile.ZipFile(io.BytesIO(dong_goi.zipped({"lib/a.py": b"1"}))) as archive:
+        entry = archive.infolist()[0]
+    assert (entry.create_system, entry.external_attr >> 16) == (3, 0o100644)
