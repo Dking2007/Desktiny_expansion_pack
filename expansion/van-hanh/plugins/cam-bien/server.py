@@ -80,6 +80,9 @@ def digest(key: str) -> str:
     return hashlib.sha256(key.encode()).hexdigest()
 
 
+VN = timezone(timedelta(hours=7))
+
+
 def build(settings: Settings | None = None, store: Store | None = None, now=lambda: datetime.now(timezone.utc)) -> App:
     app = App("cam-bien", HERE, settings)
     db = store or Store(app.settings.data_dir / "cam-bien.sqlite3", SCHEMA)
@@ -159,7 +162,9 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
             incident = tx.execute("INSERT INTO incidents (device, metric, rule, value, opened_at) VALUES (?, ?, ?, ?, ?)",
                                   (device["id"], metric, rule, value, at)).lastrowid  # fmt: skip
             data = {"thiet_bi": device["id"], "ten_thiet_bi": device["name"], "vi_tri": device["location"], "chi_so": metric,
-                    "gia_tri": value, "nguong": rule, "thoi_diem": at, "nguoi_phu_trach": str(settings["nguoi_phu_trach"])}  # fmt: skip
+                    "gia_tri": value, "nguong": rule, "nguoi_phu_trach": str(settings["nguoi_phu_trach"]),
+                    # Written as is into the incident form, which people read: Vietnam's clock, not UTC.
+                    "thoi_diem": datetime.fromisoformat(at).astimezone(VN).isoformat()}  # fmt: skip
             tx.execute("INSERT INTO outbox (key, type, data, created_at) VALUES (?, ?, ?, ?)",
                        (f"su-co:{incident}", EVENT, json.dumps(data, ensure_ascii=False), utc(now())))  # fmt: skip
         # shortcut: sent in the device's request (a slow Desktiny delays that one reply), fine at one send per incident.

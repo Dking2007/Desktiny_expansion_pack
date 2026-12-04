@@ -78,7 +78,7 @@ def test_a_threshold_crossing_sends_one_event_until_the_value_is_back_to_normal(
     (event,) = events(desktiny)
     assert event[2][0] == "canh_bao_cam_bien" and event[3]["key"] == "su-co:1"
     assert event[2][1] == {"thiet_bi": "lo-say-1", "ten_thiet_bi": "Lò sấy số 1", "vi_tri": "Xưởng A", "chi_so": "nhiet_do",
-                           "gia_tri": 85.0, "nguong": "> 80", "thoi_diem": "2026-11-28T01:00:00+00:00",
+                           "gia_tri": 85.0, "nguong": "> 80", "thoi_diem": "2026-11-28T08:00:00+07:00",
                            "nguoi_phu_trach": "Trần Thị Bình"}  # fmt: skip
     assert post(app, key, gia_tri=60).data["su_co"] == "closed"
     assert post(app, key, gia_tri=3).data["su_co"] == "opened"  # the low threshold is an incident of its own

@@ -5,11 +5,16 @@
 from __future__ import annotations
 
 import re
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 
 
 class InputError(ValueError):
     """A value a person typed that cannot be read; its message is shown to them."""
+
+
+def today() -> date:
+    """Today in Vietnam. A container runs on UTC, where the day changes at 7:00 in the morning here."""
+    return datetime.now(timezone(timedelta(hours=7))).date()
 
 
 def csv_cells(row: list) -> list:
@@ -20,7 +25,7 @@ def csv_cells(row: list) -> list:
 def month_of(value: str | None = None) -> str:
     """"2026-11" from "2026-11", "11/2026" or today."""
     if not value:
-        return date.today().strftime("%Y-%m")
+        return today().strftime("%Y-%m")
     value = value.strip()
     if re.fullmatch(r"\d{4}-\d{2}", value):
         return value

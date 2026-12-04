@@ -260,7 +260,7 @@
       $('.qt-search').append(s('svg', { width: 15, height: 15, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.9, 'stroke-linecap': 'round', 'aria-hidden': 'true' },
         s('circle', { cx: 11, cy: 11, r: 7 }), s('path', { d: 'M20 20l-4-4' })))
       $('#reg-title').append(icon('file', 17), 'Sổ tiếp nhận trực tuyến')
-      $('#link').value = new URL('/cong/nop.html', document.baseURI).href
+      $('#link').value = new URL('../cong/nop.html', document.baseURI).href
       $('#link').addEventListener('focus', (event) => event.target.select())
 
       // ---- Dates: the server's day (Vietnam time) is the reference ----

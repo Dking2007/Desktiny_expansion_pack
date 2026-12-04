@@ -2,7 +2,7 @@
   "schema": "desktiny-plugin/1",
   "id": "vn.mo-rong.cham-cong",
   "name": "Chấm công GPS",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "license": "Apache-2.0",
   "authors": ["Desktiny Expansion Pack contributors"],
   "description": "Chấm công vào/ra ca bằng vị trí GPS tại trụ sở, ca làm và giờ cho phép đi muộn, tổng hợp công theo tháng, xuất CSV. Báo sự kiện khi một người đi muộn quá số lần cho phép trong tháng; trợ lý AI trả lời được “tháng này tôi đi muộn mấy lần”.",

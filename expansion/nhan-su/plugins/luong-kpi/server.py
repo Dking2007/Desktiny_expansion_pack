@@ -380,7 +380,7 @@ def build(settings: Settings | None = None, store: Store | None = None, fetch_at
         fields = {key["key"] for key in (case.get("form") or {}).get("fields", [])}
         values = {k: v for k, v in {"diem_kpi": total, "xep_loai": grade}.items() if k in fields}
         if values:
-            client.write_fields(case["id"], values, key=f"kpi:{case['id']}:{total}:{grade}")
+            client.write_fields(case["id"], values, key=f"kpi:{case['id']}:{total}")  # ASCII only (an HTTP header); the total decides the grade
         db.run("INSERT INTO kpi (case_id, scores, total, grade, scored_by, scored_at) VALUES (?, ?, ?, ?, ?, ?) "
                "ON CONFLICT (case_id) DO UPDATE SET scores = excluded.scores, total = excluded.total, grade = excluded.grade, "
                "scored_by = excluded.scored_by, scored_at = excluded.scored_at",

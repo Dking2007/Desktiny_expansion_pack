@@ -171,7 +171,7 @@ Cài theo [hướng dẫn chung](../../README.md#cài-vào-desktiny), với các
 
 | Mục đích | Bắt đầu | Các bước |
 |---|---|---|
-| Hồ sơ từ cổng trực tuyến | Sự kiện *Tiếp nhận trực tuyến: Có yêu cầu nộp trực tuyến* | **Tạo hồ sơ** theo biểu mẫu thủ tục, với `ma_tra_cuu` = `{trigger.ma_tra_cuu}`, `ho_ten` = `{trigger.ho_ten}`… |
+| Hồ sơ từ cổng trực tuyến | Sự kiện *Tiếp nhận trực tuyến: Có yêu cầu nộp trực tuyến* | **Tạo hồ sơ** theo một biểu mẫu tiếp nhận chỉ bắt buộc những gì cổng gửi (`ho_ten`, `so_cccd`, `so_dien_thoai`, `ma_tra_cuu`…), điền `{trigger.ho_ten}`, `{trigger.ma_tra_cuu}`…. Biểu mẫu thủ tục trong gói còn bắt buộc trường mà cổng không hỏi (ví dụ họ tên trẻ), nên dùng thẳng thì bước này dừng và không có hồ sơ |
 | Báo có bổ sung | Sự kiện *Tiếp nhận trực tuyến: Người nộp đã gửi bổ sung* | **Gửi thông báo** cho cán bộ tiếp nhận: `Hồ sơ {trigger.ma_ho_so} có bổ sung`; cán bộ đọc ở khung *Nộp trực tuyến*, sửa rồi trình lại |
 | Giao việc chuẩn bị trước buổi hẹn | Sự kiện *Lịch hẹn: Có lịch hẹn mới* | **Gửi thông báo** cho cán bộ phụ trách: `{trigger.dich_vu}, {trigger.gio} ngày {trigger.ngay}` |
 | Xem lại buổi tiếp dân bị chấm thấp | Sự kiện *Lịch hẹn: Người dân chấm 1 hoặc 2 điểm* | **Gửi thông báo** cho lãnh đạo: `{trigger.dich_vu}: {trigger.diem} điểm. {trigger.y_kien}` |

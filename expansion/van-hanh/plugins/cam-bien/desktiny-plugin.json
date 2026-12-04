@@ -2,7 +2,7 @@
   "schema": "desktiny-plugin/1",
   "id": "vn.mo-rong.cam-bien",
   "name": "Cảm biến thiết bị",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "license": "Apache-2.0",
   "authors": ["Desktiny Expansion Pack contributors"],
   "description": "Nhận số đo từ thiết bị (nhiệt độ, độ ẩm, áp suất…) qua HTTP, mỗi thiết bị một khoá riêng. Số đo vượt ngưỡng cấu hình thành sự kiện “cảm biến vượt ngưỡng” (mỗi sự cố một lần, đến khi trở lại bình thường) để luồng tự động tạo hồ sơ sự cố và giao người xử lý. Khối trang chủ hiện số đo mới nhất kèm biểu đồ nhỏ.",
