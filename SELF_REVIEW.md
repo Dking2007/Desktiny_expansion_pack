@@ -7,8 +7,8 @@ SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
 
 | | |
 |---|---|
-| Bản được rà | Lần 1: `main` (`eb59b8b`, `e63c8e8`) và bản `v1.0.0`. Lần 2: **tag phát hành cuối cùng trước khi nộp** (hiện là `v1.2.0`) |
-| Lần rà | 29/11/2026 (lần 1), **03/12/2026** (lần 2, tag cuối), 04/12/2026 (lần 2 trên `v1.2.0`) |
+| Bản được rà | Lần 1: `main` (`eb59b8b`, `e63c8e8`) và bản `v1.0.0`. Lần 2: **tag phát hành cuối cùng trước khi nộp** (`v1.3.1`) |
+| Lần rà | 29/11/2026 (lần 1), **03/12/2026** (lần 2, tag cuối), 04/12/2026 (lần 2 trên `v1.2.0`), 05/12/2026 (lần 2 trên `v1.3.1`) |
 | Người rà | Mỗi mục do thành viên phụ trách chạy lại và ký ở [mục 6](#6-phân-công-rà-lại-và-ký) |
 | Cách rà lại | Kịch bản chung của nhóm: [KICH_BAN.md](https://github.com/Dking2007/DXOS_Desktiny/blob/main/docs/tu-ra-soat/KICH_BAN.md) (mục 5) và [mẫu ghi kết quả](https://github.com/Dking2007/DXOS_Desktiny/blob/main/docs/tu-ra-soat/MAU.md) |
 | Sản phẩm chính | [Desktiny](https://github.com/Dking2007/DXOS_Desktiny) (có `SELF_REVIEW.md` riêng); bản chạy trực tuyến <https://desktiny.cloud/> |
@@ -128,6 +128,13 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
   đóng **19** tệp; `kiem_phien_ban.py --tag v1.2.0`: 15 gói và plugin đúng dạng. Release `v1.2.0`: tải
   `desktiny-expansion-pack-1.2.0.tar.gz`, `sha256sum -c SHA256SUMS` đạt. CI trên tag xanh: `test`, `reuse`, `may-sach`,
   `release`, `cai-vao-desktiny` với Desktiny `v0.4.0` tới `v0.8.3` (9/9).
+- **Đã kiểm 05/12, lần 2 (tag `v1.3.1` `e0abc2d`, từ `git archive` và tệp phát hành, Mai1174; Ubuntu 22.04, Python 3.13 trong container, Node 22):** tải
+  `desktiny-expansion-pack-1.3.1.tar.gz`, `sha256sum -c SHA256SUMS` đạt, nội dung trùng tag; `ruff check .` sạch; `pytest -q tests --ignore=tests/desktiny`
+  **135 đạt**; `node --test` **8/8**; `scripts/dong_goi.py` đóng **24** tệp; `kiem_phien_ban.py --tag v1.3.1 --since v1.3.0`: 18 gói và plugin đúng dạng;
+  `reuse lint` **271/271**; CI trên tag xanh, `cai-vao-desktiny` với Desktiny `v0.4.0` tới `v0.8.5` (11/11). Cài vào Core `v0.8.6` từ tệp phát hành: đổi gói
+  Một cửa và Nhân sự hai chiều, mỗi chiều một hồ sơ qua trình duyệt 14/14 bước
+  ([biên bản](https://github.com/Dking2007/DXOS_Desktiny/blob/main/docs/nghiem-thu.md)). Ba plugin kết nối Cảm biến, Truy xuất, Lịch hẹn chạy thật trên stack 0.8.5
+  trước khi phát hành 1.3.0. **Chưa kiểm** lượt này trên máy chạy thật: các plugin kết nối còn lại.
 
 ## 4. Rủi ro còn lại và cách xử lý
 
@@ -156,7 +163,7 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
 | Thành viên | Mục phụ trách | Lần 1 (trước 01/12) | Lần 2 (03/12, sau `v1.0.0`) |
 |---|---|---|---|
 | Dking2007 | 1 Giấy phép · 3 Phát hành · CI | Dking2007, 29/11/2026 | Dking2007, 04/12/2026 (`v1.2.0`) |
-| Mai1174 | 3 Đóng gói, cài vào Desktiny · gói giao diện, plugin kết nối · `requirements.txt` | Mai1174, 29/11/2026 | Mai1174, 03/12/2026 (`v1.1.4`) |
+| Mai1174 | 3 Đóng gói, cài vào Desktiny · gói giao diện, plugin kết nối · `requirements.txt` | Mai1174, 29/11/2026 | Mai1174, 05/12/2026 (`v1.3.1`) |
 | Raphael-Fug | 2 Thành phần bên ngoài (#8) · plugin đóng gói · ảnh chụp trong README | Raphael-Fug, 29/11/2026 | ________ |
 
 Chúng tôi đã tự rà soát và khai báo trung thực theo thể lệ OLP PMNM 2026.
