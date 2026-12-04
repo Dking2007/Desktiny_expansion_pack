@@ -1,0 +1,106 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors */
+/* What the three pages of Truy xuất nguồn gốc share, on top of giao-dien.css. */
+input,
+select,
+textarea,
+button {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.tx-code {
+  font-family: var(--gd-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.tx-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 6px;
+}
+.tx-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 3px 14px;
+  margin: 8px 0 12px;
+}
+.tx-facts dt {
+  color: var(--gd-muted);
+}
+.tx-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.tx-missing {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+.tx-entry p {
+  margin: 1px 0 0;
+}
+.tx-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.tx-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 12px;
+  align-items: start;
+}
+.gd-note svg {
+  flex: none;
+}
+.tx-form input,
+.tx-form select,
+.tx-form textarea {
+  width: 100%;
+}
+.tx-form .wide {
+  grid-column: 1 / -1;
+}
+.tx-form label:not(.tx-check) {
+  display: grid;
+  gap: 4px;
+}
+.tx-form label small {
+  color: var(--gd-muted);
+  font-weight: 400;
+}
+fieldset {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--gd-border);
+  border-radius: 10px;
+}
+legend {
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.tx-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tx-check input {
+  width: auto;
+}
+[hidden] {
+  display: none !important;
+}
+/* Green on its own tint is under 4.5:1 in some packs' colours: the text keeps the ink, the tone stays in the outline. */
+.gd-chip {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--tone, var(--gd-border));
+  color: var(--gd-ink);
+}
+.gd-note.tone-ok {
+  color: var(--gd-ink);
+}

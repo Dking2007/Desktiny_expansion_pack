@@ -7,7 +7,7 @@ x-plugin: &plugin
   build:
     context: ..
     dockerfile: deploy/Dockerfile
-  image: desktiny-expansion-plugins:1.2.0
+  image: desktiny-expansion-plugins:1.3.0
   restart: unless-stopped
   read_only: true
   tmpfs: [/tmp]
@@ -110,6 +110,29 @@ services:
     ports: ["9209:9209"]
     # The monthly archive files (archive/YYYY-MM.jsonl) live here: back this volume up like any record.
     volumes: [luu-tru-lich-su:/data]
+  truy-xuat:
+    <<: *plugin
+    environment:
+      PLUGIN: truy-xuat
+      PORT: "9210"
+      DESKTINY_URL: ${DESKTINY_URL:?}
+      DESKTINY_TOKEN: ${TRUY_XUAT_TOKEN:-}
+      DESKTINY_SECRET: ${TRUY_XUAT_SECRET:-}
+      TRUST_PROXY: ${TRUY_XUAT_TRUST_PROXY:-}
+    ports: ["9210:9210"]
+    # The production diaries and printed seals live here: back this volume up like any record.
+    volumes: [truy-xuat:/data]
+  lich-hen:
+    <<: *plugin
+    environment:
+      PLUGIN: lich-hen
+      PORT: "9211"
+      DESKTINY_URL: ${DESKTINY_URL:?}
+      DESKTINY_TOKEN: ${LICH_HEN_TOKEN:-}
+      DESKTINY_SECRET: ${LICH_HEN_SECRET:-}
+      TRUST_PROXY: ${LICH_HEN_TRUST_PROXY:-}
+    ports: ["9211:9211"]
+    volumes: [lich-hen:/data]
 
 volumes:
   cham-cong:
@@ -121,3 +144,5 @@ volumes:
   so-van-ban-den:
   cam-bien:
   luu-tru-lich-su:
+  truy-xuat:
+  lich-hen:

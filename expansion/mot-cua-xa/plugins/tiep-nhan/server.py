@@ -22,11 +22,9 @@ The plugin's server must be reachable from outside for the two public pages; Des
 from __future__ import annotations
 
 import hmac
-import random
 import re
 import secrets
 import sys
-import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -35,6 +33,7 @@ sys.path.insert(0, str(HERE.parents[3] / "lib"))
 
 from desktiny_plugin import PluginError  # noqa: E402
 from mo_rong import App, HttpError, Response, Settings, Store, Window  # noqa: E402
+from mo_rong.cong import Challenge  # noqa: E402
 
 VN = timezone(timedelta(hours=7))
 SCHEMA = """
@@ -48,7 +47,6 @@ CREATE TABLE IF NOT EXISTS history (id INTEGER PRIMARY KEY, code TEXT NOT NULL, 
 CREATE TABLE IF NOT EXISTS pending (code TEXT PRIMARY KEY);
 CREATE TABLE IF NOT EXISTS supplements (id INTEGER PRIMARY KEY, code TEXT NOT NULL, content TEXT NOT NULL, at TEXT NOT NULL,
   sent INTEGER NOT NULL DEFAULT 0);
-CREATE TABLE IF NOT EXISTS challenges (id TEXT PRIMARY KEY, answer INTEGER NOT NULL, created REAL NOT NULL);
 """
 DEFAULTS = {
     "ten_co_quan": "Bộ phận Một cửa",
@@ -109,7 +107,9 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
     db = store or Store(app.settings.data_dir / "tiep-nhan.sqlite3", SCHEMA)
     app.store = db
     db.run("PRAGMA secure_delete = ON")  # erased details are overwritten in the file, not only unlinked
+    challenge = Challenge()
     window = Window(5, 3600)
+    pages = Window(300, 300)  # each page holds an open sum, and the sums kept are limited
     lookup = Window(20, 600)  # tracking lookups per client address
     guesses = Window(10, 3600)  # lookups per existing code: the 6-digit secret must not be guessable
 
@@ -198,19 +198,16 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
 
     @app.route("GET", "/cong/api/thong-tin")
     def info(request):
-        challenge_id, a, b = secrets.token_hex(8), random.randint(1, 9), random.randint(1, 9)
-        db.run("DELETE FROM challenges WHERE created < ?", time.time() - 1800)
-        db.run("INSERT INTO challenges (id, answer, created) VALUES (?, ?, ?)", challenge_id, a + b, time.time())
+        if not pages.allow(request.client_ip or "?"):
+            raise HttpError(429, "Bạn mở trang quá nhiều lần; thử lại sau ít phút.", "too_many")
         guide = {p: {"thoi_han": GUIDE[p]["thoi_han"], "giay_to": GUIDE[p]["giay_to"]} for p in procedures() if p in GUIDE}
         return {"co_quan": config()["ten_co_quan"], "thu_tuc": procedures(), "huong_dan": guide,
-                "cau_hoi": {"id": challenge_id, "noi_dung": f"{a} cộng {b} bằng mấy?"}}  # fmt: skip
+                "cau_hoi": challenge.new()}  # fmt: skip
 
     @app.route("POST", "/cong/api/nop")
     def submit(request):
         body = request.json()
-        challenge = db.one("SELECT * FROM challenges WHERE id = ?", str(body.get("cau_hoi_id", "")))
-        db.run("DELETE FROM challenges WHERE id = ?", str(body.get("cau_hoi_id", "")))
-        if not challenge or str(challenge["answer"]) != str(body.get("tra_loi", "")).strip():
+        if not challenge.passed(body):
             raise HttpError(422, "Câu trả lời kiểm tra chưa đúng; tải lại trang để có câu mới.", "challenge_failed")
         if not window.allow(request.client_ip or "?"):
             raise HttpError(429, "Bạn đã nộp nhiều lần trong giờ qua; thử lại sau.", "too_many")

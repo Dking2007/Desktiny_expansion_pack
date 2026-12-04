@@ -1,0 +1,229 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors -->
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Truy xuất nguồn gốc</title>
+    <link rel="stylesheet" href="chung.css" />
+    <link rel="stylesheet" href="giao-dien.css" />
+    <link rel="stylesheet" href="lo.css" />
+    <style>
+      .qt-stage {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto auto auto;
+        gap: 8px 12px;
+        align-items: center;
+        padding: 6px 0;
+        border-top: 1px solid var(--gd-border);
+      }
+      .qt-stage .tx-check {
+        font-weight: 400;
+      }
+      .qt-photo {
+        width: 120px;
+        border-radius: 8px;
+      }
+      @media (max-width: 700px) {
+        .qt-stage {
+          grid-template-columns: 1fr 1fr;
+        }
+        .qt-stage > :first-child {
+          grid-column: 1 / -1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="gd-hero">
+      <div>
+        <h1>Truy xuất nguồn gốc</h1>
+        <p>Khai sản phẩm và công đoạn, xem phản ánh của người mua, thu hồi lô có vấn đề.</p>
+      </div>
+    </header>
+    <p id="note"></p>
+    <div id="stats" class="gd-stats" aria-busy="true"></div>
+    <section class="gd-panel">
+      <div class="gd-panel-head"><h2>Phản ánh của người mua</h2></div>
+      <div class="gd-scroll" id="reports" tabindex="0" role="region" aria-label="Phản ánh của người mua"></div>
+    </section>
+    <section class="gd-panel">
+      <div class="gd-panel-head"><h2>Lô đã công bố</h2></div>
+      <div class="gd-scroll" id="lots" tabindex="0" role="region" aria-label="Lô đã công bố"></div>
+      <form class="gd-panel-body tx-form" id="recall" hidden>
+        <p class="wide gd-note tone-bad">Thu hồi không quay lại được. Ai quét mã của lô sẽ thấy cảnh báo và lý do dưới đây.</p>
+        <label>Mã lô <input name="ma_lo" readonly /></label>
+        <label class="wide">Lý do thu hồi <textarea name="ly_do" rows="2" maxlength="500" required></textarea></label>
+        <button type="submit">Thu hồi lô</button>
+        <button type="button" class="secondary" id="cancel">Không thu hồi</button>
+      </form>
+    </section>
+    <section class="gd-panel">
+      <div class="gd-panel-head"><h2>Sản phẩm</h2><button type="button" class="gd-ghost" id="add" disabled>Thêm sản phẩm</button></div>
+      <div class="gd-scroll" id="products" tabindex="0" role="region" aria-label="Sản phẩm"></div>
+      <form class="gd-panel-body tx-form" id="product" hidden>
+        <label>Mã sản phẩm <input name="code" maxlength="8" required placeholder="GOM" /><small>2 đến 8 chữ hoặc số; nằm trong mã lô nên không đổi được.</small></label>
+        <label>Tên sản phẩm <input name="name" maxlength="160" required /></label>
+        <label>Thương hiệu (nếu có) <input name="brand" maxlength="80" /></label>
+        <label>Đơn vị sản xuất <input name="producer" maxlength="160" /></label>
+        <label class="wide">Địa chỉ sản xuất <input name="address" maxlength="240" /></label>
+        <label>Mã địa điểm <input name="place_code" maxlength="40" placeholder="Mã GLN, hoặc mã đơn vị tự đặt" /></label>
+        <label>Mã GTIN (nếu đã được cấp) <input name="gtin" inputmode="numeric" maxlength="14" /></label>
+        <label class="wide">Tiêu chuẩn áp dụng <input name="standards" maxlength="300" placeholder="TCCS 01:2026/…" /></label>
+        <label class="wide">Giới thiệu sản phẩm <textarea name="story" rows="3" maxlength="2000"></textarea></label>
+        <label class="wide">Hình ảnh <input name="image" type="file" accept="image/*" /><small>Ảnh được thu nhỏ trước khi gửi.</small></label>
+        <div class="wide" id="photo"></div>
+        <fieldset class="wide">
+          <legend>Công đoạn của một lô</legend>
+          <div class="tx-actions" id="presets" style="margin: 0 0 10px"></div>
+          <div id="stages"></div>
+          <button type="button" class="gd-ghost" id="more" style="margin-top: 8px">Thêm công đoạn</button>
+        </fieldset>
+        <button type="submit">Lưu sản phẩm</button>
+        <button type="button" class="secondary" id="close">Đóng</button>
+      </form>
+    </section>
+    <section class="gd-panel"><div class="gd-panel-body" style="padding-top: 16px" id="people"></div></section>
+
+    <script type="module">
+      import { $, desktiny, h, phanCong, server } from './mo-rong.js'
+      import { chip, empty, icon, skeleton, stat } from './bieu-do.js'
+      import { at } from './lo.js'
+
+      const N = 'nguyen_lieu', S = 'san_xuat', K = 'kiem_tra', D = 'dong_goi', G = 'giao_hang'
+      // [name, kind, required, needs sensor readings]: a start for common crafts, to be changed to what the workshop does.
+      const PRESETS = {
+        'Gốm sứ': [['Nhập đất và men', N, 1], ['Tạo hình', S, 1], ['Vẽ và tráng men', S, 1], ['Nung', S, 1, 1], ['Kiểm tra sau nung', K, 1], ['Đóng gói', D, 1], ['Giao hàng', G]],
+        'Dệt lụa': [['Nhập tơ', N, 1], ['Dệt', S, 1], ['Nhuộm', S, 1], ['Kiểm tra màu và khổ vải', K, 1], ['Đóng gói', D, 1], ['Giao hàng', G]],
+        'Chè': [['Hái chè', N, 1], ['Diệt men, vò và sao', S, 1, 1], ['Kiểm tra độ ẩm và cảm quan', K, 1], ['Đóng gói', D, 1], ['Giao hàng', G]],
+        'Mây tre đan': [['Nhập nguyên liệu', N, 1], ['Xử lý mối mọt', S, 1], ['Đan', S, 1], ['Kiểm tra', K, 1], ['Đóng gói', D, 1], ['Giao hàng', G]],
+      }
+      const form = $('#product')
+      let data = null
+      let editing = null
+      let picture = null
+
+      const table = (heads, rows) => h('table', { class: 'gd-table' }, h('thead', {}, h('tr', {}, heads.map((t) => h('th', { scope: 'col' }, t)))), h('tbody', {}, rows))
+
+      function addStage([name = '', kind = S, required = false, sensor = false] = []) {
+        const row = h('div', { class: 'qt-stage' },
+          h('input', { 'aria-label': 'Tên công đoạn', maxlength: 80, value: name, required: true }),
+          h('select', { 'aria-label': 'Loại công đoạn' }, Object.entries(data.kinds).map(([k, label]) => h('option', { value: k, selected: k === kind }, label))),
+          h('label', { class: 'tx-check' }, h('input', { type: 'checkbox', checked: Boolean(required) }), 'Bắt buộc'),
+          h('label', { class: 'tx-check' }, h('input', { type: 'checkbox', checked: Boolean(sensor) }), 'Cần số đo'),
+          h('button', { type: 'button', class: 'secondary', 'aria-label': `Bỏ công đoạn ${name}`, onclick: () => row.remove() }, 'Bỏ'))
+        $('#stages').append(row)
+      }
+      const setStages = (list) => {
+        $('#stages').replaceChildren()
+        list.forEach(addStage)
+      }
+
+      function edit(product) {
+        editing = product
+        picture = null
+        form.reset()
+        form.hidden = false
+        form.elements.code.readOnly = Boolean(product)
+        for (const key of ['code', 'name', 'brand', 'producer', 'address', 'place_code', 'gtin', 'standards', 'story']) form.elements[key].value = product?.[key] || ''
+        $('#photo').replaceChildren(product ? (product.has_image ? 'Đã có ảnh; chọn tệp khác để thay.' : 'Chưa có ảnh.') : '')
+        setStages(product ? product.stages.map((s) => [s.name, s.kind, s.required, s.sensor]) : PRESETS['Gốm sứ'])
+        form.scrollIntoView({ block: 'start' })
+        form.elements[product ? 'name' : 'code'].focus()
+      }
+
+      function draw() {
+        const scans = data.scans.reduce((n, d) => n + d.n, 0)
+        const on = data.lots.filter((l) => l.state === 'published').length
+        $('#stats').replaceChildren(
+          stat({ label: 'Lô đang công bố', value: on, icon: 'file' }),
+          stat({ label: 'Lượt xem 30 ngày', value: scans, icon: 'trend' }),
+          stat({ label: 'Phản ánh đang giữ', value: data.reports.length, tone: data.reports.length ? 'warn' : 'ok', icon: 'alert' }),
+          stat({ label: 'Sự kiện chờ gửi', value: data.waiting, hint: data.waiting ? 'Desktiny chưa nhận; tự gửi lại mỗi phút' : 'Đã gửi hết', tone: data.waiting ? 'warn' : 'ok', icon: 'bell' }))
+        $('#stats').setAttribute('aria-busy', 'false')
+        $('#note').replaceChildren(data.address ? '' : h('span', { class: 'gd-note tone-warn' }, icon('alert', 15),
+          'Chưa khai địa chỉ công khai: chưa tạo được mã QR. Khai ở Quản trị › Plugin › Cấu hình, ô “Địa chỉ công khai của trang truy xuất”.'))
+        $('#reports').replaceChildren(data.reports.length
+          ? table(['Lúc', 'Mã lô', 'Nội dung', 'Số điện thoại'], data.reports.map((r) => h('tr', {}, h('td', {}, at(r.at)), h('td', { class: 'tx-code' }, r.lot), h('td', {}, r.content), h('td', {}, r.phone || 'Không để lại'))))
+          : empty('Chưa có phản ánh', 'Người mua gửi phản ánh ở trang mở ra từ mã QR.', 'check'))
+        $('#lots').replaceChildren(data.lots.length
+          ? table(['Mã lô', 'Công bố lúc', 'Tình trạng', ''], data.lots.map((l) => h('tr', {}, h('td', { class: 'tx-code' }, l.code), h('td', {}, at(l.published_at)),
+              h('td', {}, l.state === 'recalled' ? chip('Đã thu hồi', 'bad') : chip('Đang công bố', 'ok'), l.reason ? h('div', { class: 'gd-sub' }, l.reason) : null),
+              h('td', {}, l.state === 'published' ? h('button', { type: 'button', class: 'secondary', onclick: () => {
+                $('#recall').hidden = false
+                $('#recall').elements.ma_lo.value = l.code
+                $('#recall').elements.ly_do.focus()
+              } }, 'Thu hồi') : null))))
+          : empty('Chưa công bố lô nào', 'Lô hiện ở đây khi quy trình “Công bố lô hàng” duyệt xong.', 'file'))
+        $('#products').replaceChildren(data.products.length
+          ? table(['Mã', 'Tên', 'Đơn vị sản xuất', 'Công đoạn', ''], data.products.map((p) => h('tr', {}, h('td', { class: 'tx-code' }, p.code), h('td', {}, p.name), h('td', {}, p.producer || 'Chưa khai'),
+              h('td', { class: 'num' }, p.stages.length), h('td', {}, h('button', { type: 'button', class: 'secondary', onclick: () => edit(p) }, 'Sửa')))))
+          : empty('Chưa có sản phẩm', 'Thêm sản phẩm đầu tiên để tạo được lô.', 'file'))
+      }
+
+      async function load() {
+        try {
+          data = await server('/api/quan-tri')
+          $('#add').disabled = false
+          draw()
+        } catch (error) {
+          $('#note').replaceChildren(h('span', { class: 'gd-note tone-bad', role: 'alert' }, icon('alert', 15), error.message))
+        }
+      }
+
+      /** A photo straight from a phone is several megabytes: 1200 px on the long side is plenty for the page. */
+      async function shrink(file) {
+        const bitmap = await createImageBitmap(file)
+        const scale = Math.min(1, 1200 / Math.max(bitmap.width, bitmap.height))
+        const canvas = h('canvas', { width: Math.round(bitmap.width * scale), height: Math.round(bitmap.height * scale) })
+        canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+        return canvas.toDataURL('image/jpeg', 0.82)
+      }
+
+      async function send(event, run, done) {
+        event.preventDefault()
+        const button = event.target.querySelector('[type=submit]')
+        button.disabled = true
+        try {
+          await run()
+          event.target.hidden = true
+          desktiny.toast(done)
+          await load()
+        } catch (error) {
+          desktiny.toast(error.message, 'error')
+        } finally {
+          button.disabled = false
+        }
+      }
+
+      form.elements.image.addEventListener('change', async () => {
+        try {
+          picture = await shrink(form.elements.image.files[0])
+          $('#photo').replaceChildren(h('img', { class: 'qt-photo', src: picture, alt: 'Ảnh sẽ lưu' }))
+        } catch {
+          picture = null
+          $('#photo').replaceChildren('Không đọc được ảnh này; chọn tệp JPEG hoặc PNG.')
+        }
+      })
+      form.addEventListener('submit', (event) => send(event, () => {
+        const { image, ...fields } = Object.fromEntries(new FormData(form))
+        const stages = [...$('#stages').children].map((row) => {
+          const [name, kind, required, sensor] = row.querySelectorAll('input, select')
+          return { name: name.value, kind: kind.value, required: required.checked, sensor: sensor.checked }
+        })
+        return server('/api/quan-tri/san-pham', { method: 'POST', body: { ...fields, id: editing?.id, stages, image: picture?.split(',')[1] } })
+      }, 'Đã lưu sản phẩm'))
+      $('#recall').addEventListener('submit', (event) => send(event, () => server('/api/quan-tri/thu-hoi', { method: 'POST', body: Object.fromEntries(new FormData($('#recall'))) }), 'Đã thu hồi lô'))
+      $('#cancel').addEventListener('click', () => ($('#recall').hidden = true))
+      $('#close').addEventListener('click', () => (form.hidden = true))
+      $('#add').addEventListener('click', () => edit(null))
+      $('#more').addEventListener('click', () => addStage())
+      $('#presets').append(h('span', { class: 'gd-sub' }, 'Điền sẵn theo nghề:'), ...Object.keys(PRESETS).map((name) => h('button', { type: 'button', class: 'gd-ghost', onclick: () => setStages(PRESETS[name]) }, name)))
+
+      $('#stats').replaceChildren(skeleton(2, 18))
+      load()
+      phanCong($('#people'), { what: 'tạo lô và ghi nhật ký', field: 'Người được tạo lô và ghi nhật ký' })
+    </script>
+  </body>
+</html>

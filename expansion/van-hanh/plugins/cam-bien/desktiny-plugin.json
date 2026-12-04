@@ -2,7 +2,7 @@
   "schema": "desktiny-plugin/1",
   "id": "vn.mo-rong.cam-bien",
   "name": "Cảm biến thiết bị",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "Apache-2.0",
   "authors": ["Desktiny Expansion Pack contributors"],
   "description": "Nhận số đo từ thiết bị (nhiệt độ, độ ẩm, áp suất…) qua HTTP, mỗi thiết bị một khoá riêng. Số đo vượt ngưỡng cấu hình thành sự kiện “cảm biến vượt ngưỡng” (mỗi sự cố một lần, đến khi trở lại bình thường) để luồng tự động tạo hồ sơ sự cố và giao người xử lý. Khối trang chủ hiện số đo mới nhất kèm biểu đồ nhỏ.",
@@ -32,7 +32,8 @@
     "properties": {
       "nguong": { "type": "string", "title": "Ngưỡng cảnh báo theo chỉ số (ví dụ: nhiet_do>80; nhiet_do<5; do_am>90)", "default": "nhiet_do>80; do_am>90" },
       "nguoi_phu_trach": { "type": "string", "title": "Người xử lý sự cố (tài khoản hoặc họ tên, ghi vào hồ sơ sự cố)" },
-      "luu_ngay": { "type": "number", "title": "Giữ số đo bao nhiêu ngày", "default": 30 }
+      "luu_ngay": { "type": "number", "title": "Giữ số đo bao nhiêu ngày", "default": 30 },
+      "khoa_chia_se": { "type": "string", "title": "Khoá chia sẻ số đo cho plugin Truy xuất nguồn gốc", "secret": true }
     },
     "required": []
   },

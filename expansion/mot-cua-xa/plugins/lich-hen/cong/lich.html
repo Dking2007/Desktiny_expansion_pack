@@ -1,0 +1,116 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors -->
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lịch hẹn của tôi</title>
+    <script>
+      document.documentElement.dataset.theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    </script>
+    <link rel="stylesheet" href="../ui/chung.css" />
+    <link rel="stylesheet" href="../ui/giao-dien.css" />
+    <link rel="stylesheet" href="cong.css" />
+    <link rel="stylesheet" href="lich-hen.css" />
+  </head>
+  <body>
+    <header class="cg-top">
+      <div class="cg-top-in">
+        <a class="cg-brand" href="dat-lich.html"><strong id="agency">Bộ phận Một cửa</strong><span>Lịch hẹn trực tuyến</span></a>
+        <nav class="cg-nav" aria-label="Trang"><a href="dat-lich.html">Đặt lịch</a><a href="lich.html" aria-current="page">Lịch của tôi</a></nav>
+      </div>
+    </header>
+    <main>
+      <div class="cg-intro">
+        <h1>Lịch hẹn của tôi</h1>
+        <p>Nhập hai mã trên phiếu hẹn để xem còn mấy lượt, huỷ hẹn hoặc chấm điểm.</p>
+      </div>
+      <form id="form" class="lh-form" novalidate>
+        <label class="cg-field">Mã lịch hẹn <input name="ma" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="20" placeholder="Ví dụ LH-2612-A7KD3" required /></label>
+        <label class="cg-field">Mã bí mật <input name="ma_bi_mat" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="6 chữ số" required /></label>
+        <span class="cg-error" id="error" role="alert"></span>
+        <button type="submit" class="cg-btn">Xem lịch hẹn</button>
+      </form>
+      <div id="out" aria-live="polite"></div>
+    </main>
+
+    <script type="module">
+      import { $, ask, followScheme, h, icon, longDay } from './giay.js'
+
+      followScheme()
+      const form = $('#form')
+      let codes = null
+      let timer = 0
+      let shown = ''
+      form.elements.ma.value = new URLSearchParams(location.search).get('ma') || ''
+
+      const fail = (message) => $('#error').replaceChildren(...(message ? [icon('alert', 14), message] : []))
+      // The codes go in the body: an address stays in the browser's history and in logs.
+      const send = (path, more) => ask(`api/${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...codes, ...more }) })
+
+      async function act(path, more) {
+        try {
+          draw(await send(path, more))
+          fail('')
+        } catch (error) {
+          if (path === 'xem' && shown) timer = setTimeout(() => act('xem'), 20000) // a network blip must not end the updates
+          fail(error.message)
+          if (path !== 'xem' || !shown) $('#error').scrollIntoView({ block: 'center' })
+        }
+      }
+
+      const TELL = {
+        booked: () => 'Đến đúng giờ, báo mã lịch hẹn tại quầy để lấy số thứ tự.',
+        waiting: (v) => (v.con_truoc ? `Còn ${v.con_truoc} người trước bạn. Trang tự cập nhật.` : 'Bạn là người tiếp theo. Trang tự cập nhật.'),
+        serving: (v) => `Mời bạn đến quầy ${v.quay}.`,
+        done: (v) => (v.da_cham ? `Cảm ơn bạn đã chấm ${v.da_cham} điểm.` : 'Bạn đã làm xong. Chấm điểm giúp cơ quan phục vụ tốt hơn.'),
+        missed: () => 'Bạn đã lỡ lượt gọi. Nếu còn trong ngày hẹn, báo lại tại quầy để lấy số mới.',
+        cancelled: () => 'Lịch hẹn đã huỷ. Bạn đặt lại được bất cứ lúc nào.',
+      }
+
+      function rating() {
+        const part = h('form', { class: 'lh-form', novalidate: true },
+          h('fieldset', { class: 'lh-pick', style: 'margin:8px 0 0' }, h('legend', {}, 'Bạn hài lòng đến đâu? 1 là rất không hài lòng, 5 là rất hài lòng.'),
+            h('div', { class: 'lh-stars' }, [1, 2, 3, 4, 5].map((n) => h('label', {}, h('input', { type: 'radio', name: 'diem', value: n }), n)))),
+          h('label', { class: 'cg-field' }, 'Ý kiến thêm (không bắt buộc)', h('textarea', { name: 'y_kien', maxlength: 1000, rows: 3 })),
+          h('button', { type: 'submit', class: 'cg-btn' }, 'Gửi đánh giá'))
+        part.addEventListener('submit', (event) => {
+          event.preventDefault()
+          const score = Number(part.elements.diem.value)
+          if (score) act('danh-gia', { diem: score, y_kien: part.elements.y_kien.value })
+          else fail('Chọn từ 1 đến 5 điểm.')
+        })
+        return part
+      }
+
+      function draw(v) {
+        clearTimeout(timer)
+        if (['booked', 'waiting', 'serving'].includes(v.trang_thai)) timer = setTimeout(() => act('xem'), 20000)
+        if (JSON.stringify(v) === shown) return // redrawing would take the focus and read the page out again
+        shown = JSON.stringify(v)
+        $('#agency').textContent = v.co_quan
+        form.hidden = true
+        const late = v.trang_thai === 'booked' ? h('button', { type: 'button', class: 'cg-btn ghost', onclick: (event) => {
+          // Asked in place: the second press cancels.
+          if (event.currentTarget.dataset.sure) return act('huy')
+          event.currentTarget.dataset.sure = '1'
+          event.currentTarget.textContent = 'Bấm lần nữa để huỷ hẹn'
+        } }, 'Huỷ lịch hẹn') : null
+        $('#out').replaceChildren(h('article', { class: 'lh-slip' },
+          h('h2', {}, v.nhan),
+          h('p', { class: 'lh-when' }, v.so ? `Số ${v.so}` : v.gio || ''),
+          h('p', {}, h('strong', {}, TELL[v.trang_thai](v))),
+          h('dl', {}, h('dt', {}, 'Ngày hẹn'), h('dd', {}, `${v.gio ? `${v.gio}, ` : ''}${longDay(v.ngay)}`), h('dt', {}, 'Việc'), h('dd', {}, v.dich_vu), h('dt', {}, 'Nơi đến'), h('dd', {}, v.co_quan), h('dt', {}, 'Mã lịch hẹn'), h('dd', {}, v.ma)),
+          v.trang_thai === 'done' && !v.da_cham ? rating() : null, late), $('#error'))
+      }
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault()
+        codes = { ma: form.elements.ma.value.trim().toUpperCase(), ma_bi_mat: form.elements.ma_bi_mat.value.trim() }
+        if (codes.ma && codes.ma_bi_mat) act('xem')
+        else fail('Nhập cả hai mã trên phiếu hẹn.')
+      })
+    </script>
+  </body>
+</html>

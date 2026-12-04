@@ -7,7 +7,7 @@
   python scripts/kiem_phien_ban.py --tag v1.2.0 --since v1.1.0  + gói, plugin nào đổi nội dung thì đã tăng version
 
 Tên tệp .zip lấy theo `version` trong manifest, nên đổi nội dung mà giữ số sẽ tạo hai tệp cùng tên khác nội dung.
-Nội dung một plugin đóng gói gồm cả SDK dùng chung trong sdk/.
+Nội dung một plugin đóng gói gồm cả các tệp dùng chung trong sdk/ mà .zip của nó mang theo (dong_goi.SHARED).
 """
 
 import argparse
@@ -18,10 +18,6 @@ import sys
 import dong_goi
 
 SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$")
-
-
-# Phông chữ không còn trong Git từ 1.1.3 (tải lúc đóng gói, cùng tệp như trước), nên việc bỏ chúng không đổi nội dung gói.
-FONTS = ":(exclude)sdk/phong-chu"
 
 
 def parse(version: str | None) -> tuple[int, int, int] | None:
@@ -39,7 +35,7 @@ def components() -> list[tuple[str, str, list[str]]]:
         out.append((f"gói {name}", f"{rel(d)}/desktiny-pack.json", [rel(d)]))
     for name in packaged + connected:
         d = dong_goi.plugin_dir(name)
-        watched = [rel(d)] + (["sdk", FONTS] if name in packaged else [])
+        watched = [rel(d)] + ([f"sdk/{shared}" for shared in dong_goi.SHARED] if name in packaged else [])
         out.append((f"plugin {name}", f"{rel(d)}/desktiny-plugin.json", watched))
     return out
 

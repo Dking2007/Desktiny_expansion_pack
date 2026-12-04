@@ -2,6 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
 """Shared kit for the connected plugins of the expansion pack."""
 
+from . import qr
 from .server import (
     App,
     HttpError,
@@ -15,4 +16,5 @@ from .server import (
 )
 from .store import Store
 
-__all__ = ["App", "HttpError", "Request", "Response", "Settings", "Store", "Window", "assignment", "json_response", "require_listed"]
+__all__ = ["App", "HttpError", "Request", "Response", "Settings", "Store", "Window", "assignment", "json_response", "qr",
+           "require_listed"]  # fmt: skip

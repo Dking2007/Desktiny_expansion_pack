@@ -1,0 +1,48 @@
+{
+  "key": "mo-rong-phan-anh-san-pham",
+  "title": "Người mua phản ánh → hồ sơ xử lý",
+  "description": "Khi người mua gửi phản ánh ở trang truy xuất: tạo hồ sơ theo biểu mẫu “Phiếu phản ánh sản phẩm” (chọn biểu mẫu ở bước Tạo hồ sơ), điền sẵn lô, sản phẩm và nội dung.",
+  "graph": {
+    "nodes": [
+      {
+        "id": "trigger",
+        "type": "trigger",
+        "label": "",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "event": "plugin.vn.mo-rong.truy-xuat.phan_anh_san_pham"
+        }
+      },
+      {
+        "id": "tao_ho_so",
+        "type": "create_case",
+        "label": "Tạo hồ sơ phản ánh",
+        "position": {
+          "x": 320,
+          "y": 0
+        },
+        "data": {
+          "form_id": null,
+          "title": "Phản ánh lô {trigger.ma_lo}: {trigger.san_pham}",
+          "answers": {
+            "ma_lo": "{trigger.ma_lo}",
+            "san_pham": "{trigger.san_pham}",
+            "noi_dung": "{trigger.noi_dung}",
+            "so_dien_thoai": "{trigger.so_dien_thoai}"
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "trigger->tao_ho_so",
+        "source": "trigger",
+        "target": "tao_ho_so",
+        "branch": null
+      }
+    ]
+  }
+}

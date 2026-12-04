@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="t d">
   <title id="t">Desktiny Expansion Pack: đưa Desktiny vào nghiệp vụ mới bằng một tệp .zip</title>
-  <desc id="d">Logo Desktiny và tên repo bên trái; bên phải năm bản mở rộng mẫu (Nhân sự, Một cửa, Văn thư, Vận hành, Quản trị dữ liệu) cắm xuống khối Desktiny qua gói giao diện và plugin.</desc>
+  <desc id="d">Logo Desktiny và tên repo bên trái; bên phải các bản mở rộng mẫu (trong ảnh: Nhân sự, Một cửa, Văn thư, Vận hành, Quản trị dữ liệu) cắm xuống khối Desktiny qua gói giao diện và plugin.</desc>
   <style>
     .noi { animation: noi 3.2s ease-in-out infinite; transform-box: fill-box; }
     @keyframes noi { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }

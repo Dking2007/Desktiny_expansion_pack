@@ -200,7 +200,7 @@ def build(settings: Settings | None = None, store: Store | None = None) -> App:
 
 
 if __name__ == "__main__":
-    build().run(9210)
+    build().run(9212)
 ```
 
 Trang gọi máy chủ của chính plugin bằng `sdk/mo-rong.js`: `import { server } from './mo-rong.js'`, rồi
@@ -210,8 +210,8 @@ Trang gọi máy chủ của chính plugin bằng `sdk/mo-rong.js`: `import { se
 - một dịch vụ trong `deploy/compose.yaml` (chép dịch vụ có sẵn, đổi `PLUGIN`, `PORT`, tên biến, volume);
 - cặp biến `<TÊN>_TOKEN`, `<TÊN>_SECRET` trong `deploy/.env.example`.
 
-Cổng trong `base_url`, `server.py` và `compose.yaml` phải trùng nhau. Bản mẫu đang dùng 9201–9209, nên plugin mới bắt
-đầu từ 9210.
+Cổng trong `base_url`, `server.py` và `compose.yaml` phải trùng nhau. Bản mẫu đang dùng 9201–9211, nên plugin mới bắt
+đầu từ 9212.
 
 Manifest của plugin kết nối có thể khai thêm:
 - `events` (nhận sự kiện của Desktiny), `emits` (phát sự kiện riêng);

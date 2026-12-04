@@ -1,0 +1,80 @@
+{
+  "schema": "desktiny-plugin/1",
+  "id": "vn.mo-rong.truy-xuat",
+  "name": "Truy xuất nguồn gốc lô hàng",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "authors": ["Desktiny Expansion Pack contributors"],
+  "description": "Nhật ký sản xuất của từng lô: mỗi công đoạn một dòng nối chuỗi băm, kèm số đo từ plugin Cảm biến. Lô chỉ được công bố khi quy trình duyệt xong và đủ thông tin tối thiểu theo Thông tư 02/2024/TT-BKHCN. Người mua quét mã QR trên tem để xem hành trình, đối chiếu dấu niêm và báo sản phẩm có vấn đề; lô bị thu hồi hiện cảnh báo. Xuất EPCIS 2.0 và đường dẫn GS1 khi sản phẩm có mã GTIN thật.",
+  "base_url": "http://localhost:9210",
+  "requires": { "desktiny": ">=2" },
+  "permissions": ["cases.read", "people.list"],
+  "events_endpoint": "/events",
+  "health_endpoint": "/health",
+  "emits": [
+    {
+      "type": "phan_anh_san_pham",
+      "title": "Người mua báo sản phẩm có vấn đề",
+      "fields": { "ma_lo": "string", "san_pham": "string", "noi_dung": "string", "so_dien_thoai": "string" }
+    },
+    {
+      "type": "thu_hoi_lo",
+      "title": "Lô hàng bị thu hồi",
+      "fields": { "ma_lo": "string", "san_pham": "string", "ly_do": "string", "nguoi_thu_hoi": "string" }
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "kiem_lo",
+      "title": "Kiểm lô trước khi duyệt",
+      "description": "Kiểm lô đủ thông tin tối thiểu, đủ công đoạn và chuỗi nhật ký còn nguyên. Đặt ngay đầu quy trình để không ai phải duyệt một lô còn thiếu.",
+      "endpoint": "/nodes/kiem-lo",
+      "config_schema": {
+        "type": "object",
+        "properties": { "ma_lo": { "type": "string", "title": "Mã lô (ví dụ {form.ma_lo})" } },
+        "required": ["ma_lo"]
+      },
+      "outputs": { "con_thieu": "Những gì còn thiếu", "ban_kiem": "Bản đã kiểm", "san_pham": "Tên sản phẩm" }
+    },
+    {
+      "kind": "cong_bo_lo",
+      "title": "Công bố lô hàng",
+      "description": "Kiểm lô đủ thông tin và chuỗi nhật ký còn nguyên, rồi mở trang truy xuất cho người mua. Thiếu gì thì đi nhánh lỗi và ghi rõ.",
+      "endpoint": "/nodes/cong-bo-lo",
+      "config_schema": {
+        "type": "object",
+        "properties": {
+          "ma_lo": { "type": "string", "title": "Mã lô (ví dụ {form.ma_lo})" },
+          "ban_kiem": { "type": "string", "title": "Bản đã kiểm, từ bước Kiểm lô (ví dụ {kiem.ban_kiem})" }
+        },
+        "required": ["ma_lo"]
+      },
+      "outputs": { "ma_lo": "Mã lô", "dia_chi": "Địa chỉ trang truy xuất", "dau_niem": "Dấu niêm in trên tem" }
+    }
+  ],
+  "assistant_tools": [
+    {
+      "name": "tra_cuu_lo",
+      "description": "Tình trạng một lô hàng: sản phẩm, đã công bố chưa, đã ghi những công đoạn nào, còn thiếu gì để công bố",
+      "endpoint": "/tools/tra-cuu-lo",
+      "parameters": { "type": "object", "properties": { "ma_lo": { "type": "string", "title": "Mã lô" } } }
+    }
+  ],
+  "settings_schema": {
+    "type": "object",
+    "properties": {
+      "ten_don_vi": { "type": "string", "title": "Tên hiện trên trang truy xuất", "default": "Hợp tác xã làng nghề" },
+      "dia_chi_cong": { "type": "string", "title": "Địa chỉ công khai của trang truy xuất, in vào mã QR (https://…)" },
+      "nguoi_ghi_nhat_ky": { "type": "string", "title": "Người được tạo lô và ghi nhật ký", "description": "Mã người dùng, cách nhau bằng dấu phẩy. Để trống thì chưa ai ghi được." },
+      "url_cam_bien": { "type": "string", "title": "Địa chỉ máy chủ plugin Cảm biến", "description": "Để trống thì không gắn được số đo vào nhật ký." },
+      "khoa_cam_bien": { "type": "string", "title": "Khoá chia sẻ số đo (như ở plugin Cảm biến)", "secret": true },
+      "so_ngay_luu": { "type": "number", "title": "Số ngày giữ phản ánh của người mua (0: không tự xoá)", "default": 90 }
+    },
+    "required": []
+  },
+  "ui": [
+    { "slot": "page", "title": "Lô hàng", "url": "/ui/lo-hang.html", "height": 900 },
+    { "slot": "case.side", "title": "Lô hàng", "url": "/ui/ho-so.html", "height": 420 },
+    { "slot": "admin.page", "title": "Truy xuất nguồn gốc", "url": "/ui/quan-tri.html", "height": 1000 }
+  ]
+}
