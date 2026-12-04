@@ -1,0 +1,115 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors -->
+<html lang="vi" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bảng gọi số</title>
+    <link rel="stylesheet" href="../ui/chung.css" />
+    <link rel="stylesheet" href="../ui/giao-dien.css" />
+    <link rel="stylesheet" href="cong.css" />
+    <style>
+      body {
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        background: #fff;
+        font-size: clamp(16px, 2vw, 30px);
+      }
+      header,
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.4em 1.2em;
+        padding: 0.7em 1.2em;
+        background: var(--gd-accent);
+        color: #fff;
+      }
+      header strong {
+        font-family: var(--gd-display);
+        font-size: 1.3em;
+      }
+      footer {
+        background: var(--gd-accent-soft);
+        color: var(--gd-ink);
+      }
+      table {
+        align-self: start;
+        font-size: 1em;
+      }
+      th,
+      td {
+        padding: 0.25em 1.2em;
+        border-color: var(--gd-border);
+      }
+      th {
+        color: var(--gd-muted);
+        font-size: 0.9em;
+      }
+      td {
+        font-family: var(--gd-display);
+        font-size: clamp(44px, 9vw, 150px);
+        font-weight: 700;
+        line-height: 1.15;
+      }
+      tr.new td {
+        background: #ffe9a8;
+      }
+      button {
+        background: #fff;
+        color: var(--gd-accent-ink);
+        font-size: 0.75em;
+      }
+      .empty {
+        padding: 2em 1.2em;
+      }
+    </style>
+  </head>
+  <body>
+    <header><strong id="agency">Bảng gọi số</strong><button type="button" id="sound">Bật giọng đọc</button></header>
+    <div id="calls" aria-live="polite"></div>
+    <footer><span id="next"></span><span id="waiting"></span></footer>
+    <script type="module">
+      import { $, ask, h } from './giay.js'
+
+      let seen = null
+      let speak = false
+      const key = (call) => `${call.so}@${call.luc}`
+
+      $('#sound').addEventListener('click', () => {
+        speak = !speak
+        $('#sound').textContent = speak ? 'Tắt giọng đọc' : 'Bật giọng đọc'
+        if (speak) say('Đã bật giọng đọc')
+      })
+      function say(text) {
+        if (!speak || !window.speechSynthesis) return
+        const words = new SpeechSynthesisUtterance(text)
+        words.lang = 'vi-VN'
+        words.rate = 0.9
+        speechSynthesis.speak(words)
+      }
+
+      async function load() {
+        try {
+          const data = await ask('api/bang')
+          const fresh = new Set(data.goi.filter((c) => seen && !seen.has(key(c))).map(key))
+          $('#agency').textContent = data.co_quan
+          $('#calls').replaceChildren(data.goi.length
+            ? h('table', {}, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Mời số'), h('th', { scope: 'col' }, 'Đến quầy'))),
+                h('tbody', {}, data.goi.map((c) => h('tr', { class: fresh.has(key(c)) ? 'new' : null }, h('td', {}, c.so), h('td', {}, c.quay)))))
+            : h('p', { class: 'empty' }, 'Chưa gọi số nào. Mời bạn lấy số thứ tự tại quầy.'))
+          $('#next').textContent = data.tiep.length ? `Tiếp theo: ${data.tiep.join(', ')}` : ''
+          $('#waiting').textContent = `${data.dang_cho} người đang chờ`
+          for (const call of data.goi) if (fresh.has(key(call))) say(`Mời số ${call.so} đến quầy ${call.quay}`)
+          seen = new Set(data.goi.map(key))
+        } catch (error) {
+          $('#waiting').textContent = error.message
+        }
+        setTimeout(load, 5000)
+      }
+      load()
+    </script>
+  </body>
+</html>

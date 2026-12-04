@@ -1,0 +1,275 @@
+{
+  "name": "Công bố lô hàng",
+  "description": "Máy kiểm lô đủ thông tin, người phụ trách chất lượng và lãnh đạo duyệt, rồi trang truy xuất của lô mở cho người mua. Cần plugin Truy xuất nguồn gốc đang bật.",
+  "form": {
+    "name": "Đề nghị công bố lô hàng",
+    "description": "Mã lô lấy ở trang Lô hàng.",
+    "fields": [
+      {
+        "key": "ma_lo",
+        "label": "Mã lô",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "ket_qua_kiem",
+        "label": "Kết quả kiểm tra chất lượng",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "key": "ghi_chu",
+        "label": "Ghi chú",
+        "type": "textarea",
+        "required": false
+      }
+    ]
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "trigger",
+        "type": "trigger",
+        "label": "",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "event": "case.submitted",
+          "form_id": null,
+          "required_documents": []
+        }
+      },
+      {
+        "id": "kiem",
+        "type": "plugin_action",
+        "label": "Máy kiểm lô",
+        "position": {
+          "x": 320,
+          "y": 0
+        },
+        "data": {
+          "plugin_id": "vn.mo-rong.truy-xuat",
+          "node": "kiem_lo",
+          "title": "Kiểm lô trước khi duyệt",
+          "config": {
+            "ma_lo": "{form.ma_lo}"
+          },
+          "outputs": {
+            "con_thieu": "Những gì còn thiếu",
+            "ban_kiem": "Bản đã kiểm",
+            "san_pham": "Tên sản phẩm"
+          }
+        }
+      },
+      {
+        "id": "bao_thieu",
+        "type": "notify",
+        "label": "Báo lô còn thiếu",
+        "position": {
+          "x": 680,
+          "y": 220
+        },
+        "data": {
+          "recipients": [
+            "owner"
+          ],
+          "title": "Lô {form.ma_lo} chưa công bố được: {kiem.con_thieu}"
+        }
+      },
+      {
+        "id": "dung",
+        "type": "finish",
+        "label": "Dừng lại",
+        "position": {
+          "x": 1040,
+          "y": 220
+        },
+        "data": {
+          "result": "rejected",
+          "message": "Lô chưa đủ điều kiện. Bổ sung nhật ký hoặc thông tin sản phẩm rồi lập đề nghị mới."
+        }
+      },
+      {
+        "id": "chat_luong",
+        "type": "approval",
+        "label": "Phụ trách chất lượng kiểm tra",
+        "position": {
+          "x": 680,
+          "y": 0
+        },
+        "data": {
+          "resolver": "department_manager",
+          "user_id": null,
+          "allow_return": true,
+          "allow_reject": true,
+          "due_in_days": 2,
+          "instructions": "Xem nhật ký của lô ở khối “Lô hàng” bên cạnh hồ sơ, đối chiếu với sản phẩm thật và kết quả kiểm tra."
+        }
+      },
+      {
+        "id": "lanh_dao",
+        "type": "approval",
+        "label": "Lãnh đạo duyệt công bố",
+        "position": {
+          "x": 1040,
+          "y": 0
+        },
+        "data": {
+          "resolver": "role",
+          "user_id": null,
+          "allow_return": true,
+          "allow_reject": true,
+          "due_in_days": 2,
+          "instructions": "Duyệt xong là người mua xem được ngay.",
+          "role": "director",
+          "role_scope": "organization"
+        }
+      },
+      {
+        "id": "cong_bo",
+        "type": "plugin_action",
+        "label": "Công bố lô",
+        "position": {
+          "x": 1400,
+          "y": 0
+        },
+        "data": {
+          "plugin_id": "vn.mo-rong.truy-xuat",
+          "node": "cong_bo_lo",
+          "title": "Công bố lô hàng",
+          "config": {
+            "ma_lo": "{form.ma_lo}",
+            "ban_kiem": "{kiem.ban_kiem}"
+          },
+          "outputs": {
+            "ma_lo": "Mã lô",
+            "dia_chi": "Địa chỉ trang truy xuất",
+            "dau_niem": "Dấu niêm in trên tem"
+          }
+        }
+      },
+      {
+        "id": "bao_xong",
+        "type": "notify",
+        "label": "Báo đã công bố",
+        "position": {
+          "x": 1760,
+          "y": 0
+        },
+        "data": {
+          "recipients": [
+            "owner"
+          ],
+          "title": "Lô {form.ma_lo} đã công bố, dấu niêm {cong_bo.dau_niem}. Mở trang Lô hàng để in tem."
+        }
+      },
+      {
+        "id": "xong",
+        "type": "finish",
+        "label": "Hoàn tất",
+        "position": {
+          "x": 2100,
+          "y": 0
+        },
+        "data": {
+          "result": "approved",
+          "message": ""
+        }
+      },
+      {
+        "id": "bao_loi",
+        "type": "notify",
+        "label": "Báo chưa công bố",
+        "position": {
+          "x": 1760,
+          "y": 220
+        },
+        "data": {
+          "recipients": [
+            "owner"
+          ],
+          "title": "Lô {form.ma_lo} đã duyệt nhưng chưa công bố được: lô đã thay đổi từ lúc kiểm, hoặc máy chủ plugin không trả lời"
+        }
+      },
+      {
+        "id": "khong_cong_bo",
+        "type": "finish",
+        "label": "Dừng lại",
+        "position": {
+          "x": 2100,
+          "y": 220
+        },
+        "data": {
+          "result": "rejected",
+          "message": "Lô đã thay đổi từ lúc kiểm, hoặc máy chủ plugin không trả lời. Xem lại lô rồi lập đề nghị mới."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "trigger->kiem",
+        "source": "trigger",
+        "target": "kiem",
+        "branch": null
+      },
+      {
+        "id": "kiem:success->chat_luong",
+        "source": "kiem",
+        "target": "chat_luong",
+        "branch": "success"
+      },
+      {
+        "id": "kiem:error->bao_thieu",
+        "source": "kiem",
+        "target": "bao_thieu",
+        "branch": "error"
+      },
+      {
+        "id": "bao_thieu->dung",
+        "source": "bao_thieu",
+        "target": "dung",
+        "branch": null
+      },
+      {
+        "id": "chat_luong:approve->lanh_dao",
+        "source": "chat_luong",
+        "target": "lanh_dao",
+        "branch": "approve"
+      },
+      {
+        "id": "lanh_dao:approve->cong_bo",
+        "source": "lanh_dao",
+        "target": "cong_bo",
+        "branch": "approve"
+      },
+      {
+        "id": "cong_bo:success->bao_xong",
+        "source": "cong_bo",
+        "target": "bao_xong",
+        "branch": "success"
+      },
+      {
+        "id": "bao_xong->xong",
+        "source": "bao_xong",
+        "target": "xong",
+        "branch": null
+      },
+      {
+        "id": "cong_bo:error->bao_loi",
+        "source": "cong_bo",
+        "target": "bao_loi",
+        "branch": "error"
+      },
+      {
+        "id": "bao_loi->khong_cong_bo",
+        "source": "bao_loi",
+        "target": "khong_cong_bo",
+        "branch": null
+      }
+    ]
+  },
+  "allowed_roles": [],
+  "required_file_count": 0
+}

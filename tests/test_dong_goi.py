@@ -34,15 +34,18 @@ def test_each_expansion_gets_its_pack_and_plugins_as_zips_with_an_install_guide(
     built = dong_goi.build(out=out)
     paths = {path for path, _, _ in built}
     assert not (out / "cu.txt").exists()  # the folder is emptied first
-    assert dong_goi.expansions() == ["mot-cua-xa", "nhan-su", "quan-tri-du-lieu", "van-hanh", "van-thu"]
+    assert dong_goi.expansions() == ["lang-nghe", "mot-cua-xa", "nhan-su", "quan-tri-du-lieu", "van-hanh", "van-thu"]
     assert {
         "nhan-su/goi-nhan-su-1.2.1.zip", "nhan-su/plugin-cham-cong-1.1.0.zip", "nhan-su/plugin-luong-kpi-1.2.1.zip",
         "nhan-su/plugin-nhac-han-1.1.1.zip", "mot-cua-xa/goi-mot-cua-xa-1.2.1.zip", "mot-cua-xa/plugin-so-van-ban-1.2.1.zip",
-        "mot-cua-xa/plugin-ky-so-1.2.0.zip", "mot-cua-xa/plugin-tiep-nhan-1.2.0.zip", "mot-cua-xa/plugin-tinh-han-1.1.3.zip",
+        "mot-cua-xa/plugin-ky-so-1.2.0.zip", "mot-cua-xa/plugin-tiep-nhan-1.2.1.zip", "mot-cua-xa/plugin-tinh-han-1.1.3.zip",
         "mot-cua-xa/plugin-doc-giay-to-1.1.2.zip", "van-thu/goi-van-thu-1.1.1.zip", "van-thu/plugin-so-van-ban-den-1.1.1.zip",
         # Văn thư borrows these from Một cửa: the same zips are also in its own folder.
         "van-thu/plugin-so-van-ban-1.2.1.zip", "van-thu/plugin-ky-so-1.2.0.zip", "van-thu/plugin-tinh-han-1.1.3.zip",
-        "van-hanh/goi-van-hanh-1.0.0.zip", "van-hanh/plugin-cam-bien-1.0.0.zip",
+        "van-hanh/goi-van-hanh-1.0.0.zip", "van-hanh/plugin-cam-bien-1.1.0.zip", "mot-cua-xa/plugin-lich-hen-1.0.0.zip",
+        "lang-nghe/goi-lang-nghe-1.0.0.zip", "lang-nghe/plugin-truy-xuat-1.0.0.zip",
+        # Làng nghề borrows these two.
+        "lang-nghe/plugin-cam-bien-1.1.0.zip", "lang-nghe/plugin-nhac-han-1.1.1.zip",
         "quan-tri-du-lieu/plugin-luu-tru-lich-su-1.0.0.zip", SERVER_ZIP,
     } == paths  # fmt: skip
     guide = (out / "HUONG-DAN-CAI.txt").read_text(encoding="utf-8")
@@ -58,7 +61,8 @@ def test_each_expansion_gets_its_pack_and_plugins_as_zips_with_an_install_guide(
     server = names(out / SERVER_ZIP)
     assert {"lib/mo_rong/server.py", "deploy/compose.yaml", "deploy/Dockerfile",
             "expansion/mot-cua-xa/plugins/so-van-ban/server.py", "expansion/nhan-su/plugins/cham-cong/server.py",
-            "expansion/van-hanh/plugins/cam-bien/server.py"} <= server  # fmt: skip
+            "expansion/van-hanh/plugins/cam-bien/server.py", "sdk/cong.css", "sdk/giay.js",
+            "expansion/lang-nghe/plugins/truy-xuat/gs1.py", "expansion/lang-nghe/plugins/truy-xuat/cong/lo.html"} <= server  # fmt: skip
     assert {"desktiny-pack.json", "processes/xu-ly-su-co-thiet-bi.json", "templates/su-co-cam-bien.json"} <= names(
         out / "van-hanh/goi-van-hanh-1.0.0.zip")  # fmt: skip
     assert not any("tinh-han" in path or "packs/" in path for path in server)
@@ -119,7 +123,7 @@ def test_a_borrowing_expansion_builds_complete_without_opening_the_lenders_folde
 
 def test_menu_numbers_follow_the_catalog_and_unknown_names_are_refused(tmp_path):
     items = dong_goi.catalog()
-    assert [i.name for i in items[:2]] == ["mot-cua-xa", "doc-giay-to"]  # expansion by expansion, pack first
+    assert [i.name for i in items[:2]] == ["lang-nghe", "truy-xuat"]  # expansion by expansion, pack first
     number = next(n for n, item in enumerate(items, 1) if item.name == "so-van-ban")
     assert dong_goi.select([f"{number} so-van-ban"]).plugins == ["so-van-ban"]  # once, even if chosen twice
     with pytest.raises(SystemExit, match="Không có: khong-co"):

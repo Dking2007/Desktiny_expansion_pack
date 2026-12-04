@@ -6,7 +6,7 @@ SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
 Tiếng Việt | [English](README_EN.md)
 
 <p align="center">
-<img src="docs/images/banner.svg" width="100%" alt="Desktiny Expansion Pack: năm bản mở rộng mẫu (Nhân sự, Một cửa, Văn thư, Vận hành, Quản trị dữ liệu) cắm vào Desktiny qua gói giao diện và plugin">
+<img src="docs/images/banner.svg" width="100%" alt="Desktiny Expansion Pack: các bản mở rộng mẫu cắm vào Desktiny qua gói giao diện và plugin">
 </p>
 
 <p align="center"><img src="docs/images/desktiny-logo.svg" width="96" alt="Logo Desktiny"></p>
@@ -15,7 +15,7 @@ Tiếng Việt | [English](README_EN.md)
 
 <p align="center">
 <b>Đưa Desktiny vào một nghiệp vụ mới bằng một tệp .zip, không sửa mã.</b><br>
-Gói giao diện và plugin cho nhân sự, một cửa cấp xã, văn thư, vận hành thiết bị và quản trị dữ liệu.
+Gói giao diện và plugin cho nhân sự, một cửa cấp xã, văn thư, làng nghề, vận hành thiết bị và quản trị dữ liệu.
 </p>
 
 <p align="center">
@@ -41,7 +41,8 @@ Gói giao diện và plugin cho nhân sự, một cửa cấp xã, văn thư, v�
 
 | Expansion Pack | Desktiny tối thiểu | Đã chạy thử |
 |---|---|---|
-| [1.2.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.2.0) (04/12/2026) | 0.4.0, khuyên dùng 0.8.4 | Như 1.1.4; cổng công dân: mã bí mật không nằm trên địa chỉ, tự xoá thông tin cá nhân, gửi bổ sung khi hồ sơ bị trả lại |
+| [1.3.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.3.0) (04/12/2026) | 0.4.0, khuyên dùng 0.8.5 | Như 1.2.0; bản mẫu thứ sáu **Làng nghề và sản phẩm OCOP** (truy xuất nguồn gốc lô hàng); Lịch hẹn và quầy tiếp dân cho Một cửa |
+| [1.2.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.2.0) (04/12/2026) | 0.4.0, khuyên dùng 0.8.5 | Như 1.1.4; cổng công dân: mã bí mật không nằm trên địa chỉ, tự xoá thông tin cá nhân, gửi bổ sung khi hồ sơ bị trả lại |
 | [1.1.4](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.4) (03/12/2026) | 0.4.0, khuyên dùng 0.8.3 | Như 1.1.3; sửa chữ “null” trên trang của bốn plugin |
 | [1.1.3](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.3) (03/12/2026) | 0.4.0, khuyên dùng 0.8.1 | Như 1.1.2; phông chữ tải lúc đóng gói thay vì chép trong kho, `make dist` chạy được ngay trên Ubuntu sạch; CI dựng từ gói nguồn trong `ubuntu:24.04` |
 | [1.1.2](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.2) (30/11/2026) | 0.4.0, khuyên dùng 0.8.0 | Mỗi `.zip` kèm `LICENSE`, `NOTICE`, bản OFL của phông; job CI `cai-vao-desktiny` cài thật vào Desktiny `v0.4.0` tới `v0.8.0` |
@@ -70,7 +71,7 @@ Desktiny bằng tệp `.zip`.
 
 Repo này có:
 
-- **Năm bản mẫu** dùng thử được ngay, để xem một bản mở rộng hoàn chỉnh trông thế nào.
+- **Sáu bản mẫu** dùng thử được ngay, để xem một bản mở rộng hoàn chỉnh trông thế nào.
 - **Công cụ đóng gói**: bấm đúp `build.bat` là có các tệp `.zip` để cài.
 - **Bộ khung** để tự viết plugin: máy chủ plugin dựng sẵn (`lib/mo_rong`), SDK cho trang, cấu hình Docker và test.
 - **Hướng dẫn tự tạo** bản mở rộng cho nghiệp vụ của bạn ([`docs/tu-tao-ban-mo-rong.md`](docs/tu-tao-ban-mo-rong.md)).
@@ -196,8 +197,9 @@ Dữ liệu trong mọi ảnh và GIF là dữ liệu mẫu giả.
 | Bản mẫu | Dành cho | Gói giao diện | Plugin |
 |---|---|---|---|
 | <img src="expansion/nhan-su/packs/nhan-su/assets/logo.svg" width="56" alt="Logo Nhân sự"><br>[**Nhân sự doanh nghiệp**](expansion/nhan-su/README.md) `nhan-su` | Bộ phận nhân sự của doanh nghiệp, cơ quan nhỏ | 7 quy trình đơn từ, 3 luồng tự động, quy chế cho trợ lý AI | Chấm công GPS, Tiền lương và KPI, Nhắc hạn hồ sơ |
-| <img src="expansion/mot-cua-xa/packs/mot-cua-xa/assets/logo.svg" width="56" alt="Logo Một cửa"><br>[**Một cửa cấp xã**](expansion/mot-cua-xa/README.md) `mot-cua-xa` | Bộ phận một cửa của UBND cấp xã | 6 thủ tục hộ tịch, chứng thực, hoà giải; 3 luồng tự động | Sổ văn bản, Ký số, Tiếp nhận trực tuyến, Tính hạn, Đọc giấy tờ |
+| <img src="expansion/mot-cua-xa/packs/mot-cua-xa/assets/logo.svg" width="56" alt="Logo Một cửa"><br>[**Một cửa cấp xã**](expansion/mot-cua-xa/README.md) `mot-cua-xa` | Bộ phận một cửa của UBND cấp xã | 6 thủ tục hộ tịch, chứng thực, hoà giải; 3 luồng tự động | Sổ văn bản, Ký số, Tiếp nhận trực tuyến, Lịch hẹn và quầy tiếp dân, Tính hạn, Đọc giấy tờ |
 | <img src="expansion/van-thu/packs/van-thu/assets/logo.svg" width="56" alt="Logo Văn thư"><br>[**Văn thư – điều hành**](expansion/van-thu/README.md) `van-thu` | Văn thư, văn phòng của cơ quan | Xử lý văn bản đến, ban hành văn bản đi, nộp lưu hồ sơ; 3 luồng tự động; hướng dẫn văn thư cho trợ lý AI | Sổ văn bản đến; dùng chung Sổ văn bản, Ký số, Tính hạn của bản Một cửa |
+| <img src="expansion/lang-nghe/packs/lang-nghe/assets/logo.svg" width="56" alt="Logo Làng nghề"><br>[**Làng nghề và sản phẩm OCOP**](expansion/lang-nghe/README.md) `lang-nghe` | Hợp tác xã, cơ sở sản xuất ở làng nghề | Công bố lô hàng, hồ sơ và giấy chứng nhận OCOP, xử lý phản ánh; mẫu luồng “người mua phản ánh → hồ sơ”; hướng dẫn OCOP cho trợ lý AI | Truy xuất nguồn gốc (nhật ký không sửa được, số đo lò nung, tem QR, trang người mua, thu hồi lô); dùng chung Cảm biến, Nhắc hạn |
 | <img src="expansion/van-hanh/logo.svg" width="56" alt="Logo Vận hành"><br>[**Vận hành – giám sát thiết bị**](expansion/van-hanh/README.md) `van-hanh` | Bộ phận vận hành, kỹ thuật có thiết bị cần theo dõi | Quy trình xử lý sự cố thiết bị; mẫu luồng “cảm biến vượt ngưỡng → hồ sơ sự cố”; không đổi giao diện | Cảm biến thiết bị (nhận số đo qua HTTP, cảnh báo vượt ngưỡng) |
 | <img src="expansion/quan-tri-du-lieu/logo.svg" width="56" alt="Logo Quản trị dữ liệu"><br>[**Quản trị dữ liệu**](expansion/quan-tri-du-lieu/README.md) `quan-tri-du-lieu` (minh hoạ) | Người quản trị Desktiny | Không có | Lưu trữ lịch sử hồ sơ: chép hồ sơ đã duyệt, kết thúc (đã che CCCD, số điện thoại, email) ra tệp tháng có chuỗi băm; kiểm toàn vẹn, truy nguồn về hồ sơ gốc |
 
@@ -277,19 +279,21 @@ diện trỏ tới (logo, quy trình, mẫu, kiến thức) có thật và đún
 ### Kết quả trong `dist/`
 
 `dist/` được làm trống rồi ghi lại mỗi lần đóng gói (chỉ còn những gì vừa chọn). Mỗi bản mở rộng một thư mục, cài thư
-mục nào thì lấy đủ tệp ở đó. Đóng gói tất cả (19 tệp):
+mục nào thì lấy đủ tệp ở đó. Đóng gói tất cả (24 tệp):
 
 ```
 dist/
 ├── HUONG-DAN-CAI.txt                       tệp nào tải lên đâu, theo thứ tự
 ├── nhan-su/            goi-nhan-su-1.2.1.zip, plugin-cham-cong, plugin-luong-kpi, plugin-nhac-han
 ├── mot-cua-xa/         goi-mot-cua-xa-1.2.1.zip, plugin-tinh-han, plugin-doc-giay-to,
-│                       plugin-so-van-ban, plugin-ky-so, plugin-tiep-nhan
+│                       plugin-so-van-ban, plugin-ky-so, plugin-tiep-nhan, plugin-lich-hen
 ├── van-thu/            goi-van-thu-1.1.1.zip, plugin-so-van-ban-den
 │                       + bản sao plugin-so-van-ban, plugin-ky-so, plugin-tinh-han (dùng chung)
-├── van-hanh/           goi-van-hanh-1.0.0.zip, plugin-cam-bien-1.0.0.zip
+├── lang-nghe/          goi-lang-nghe-1.0.0.zip, plugin-truy-xuat
+│                       + bản sao plugin-cam-bien, plugin-nhac-han (dùng chung)
+├── van-hanh/           goi-van-hanh-1.0.0.zip, plugin-cam-bien-1.1.0.zip
 ├── quan-tri-du-lieu/   plugin-luu-tru-lich-su-1.0.0.zip
-└── may-chu-plugin/     may-chu-plugin-1.2.0.zip   mã máy chủ 9 plugin kết nối + Dockerfile + compose.yaml
+└── may-chu-plugin/     may-chu-plugin-1.3.0.zip   mã máy chủ 11 plugin kết nối + Dockerfile + compose.yaml
 ```
 
 Plugin kết nối chỉ có manifest trong `.zip` (trang do máy chủ plugin phục vụ); plugin đóng gói có cả manifest, trang và
@@ -443,7 +447,7 @@ docs/                   hướng dẫn tự tạo bản mở rộng; images/ (ba
 
 Không có `make` (Windows): `set PYTHONPATH=lib` rồi `python -m pytest -q tests --ignore=tests/desktiny`;
 `node --test tests/js/*.test.mjs`. CI chạy lint, test, test-js, đóng gói, và cài thử vào các bản Desktiny đã phát hành
-(`v0.4.0` tới `v0.8.3`, xem `cai-vao-desktiny` trong `.github/workflows/ci.yml`).
+(`v0.4.0` tới `v0.8.4`, xem `cai-vao-desktiny` trong `.github/workflows/ci.yml`).
 
 ### Chạy thử một plugin
 

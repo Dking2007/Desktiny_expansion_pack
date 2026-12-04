@@ -41,6 +41,7 @@ SDK = Path(__file__).resolve().parents[2] / "sdk" / "desktiny-plugin-sdk.js"
 MAX_BODY = 2_000_000
 # The frame SDK, the shared page helper and styles, served to every plugin's pages from sdk/.
 SHARED = {"desktiny-plugin-sdk.js", "mo-rong.js", "chung.css", "giao-dien.css", "bieu-do.js"}
+PUBLIC = {"cong.css", "giay.js"}  # the look and helpers of the plugins' public pages, served next to them under /cong/
 FONTS = SDK.parent / "phong-chu"
 MAX_VIEWERS = 2000
 logger = logging.getLogger("mo_rong")
@@ -158,6 +159,10 @@ class Window:
             return False
         recent.append(now)
         return True
+
+    def full(self, key: str) -> bool:
+        """Whether the key has used up its hits, without adding one."""
+        return len([hit for hit in self.hits.get(key, ()) if hit >= time.monotonic() - self.seconds]) >= self.limit
 
 
 class Settings:
@@ -298,6 +303,9 @@ class App:
             return Response(200, shared.read_bytes(), kind + "; charset=utf-8")
         if not path.startswith(("/ui/", "/cong/")) or ".." in path:
             return None
+        if path.startswith("/cong/") and path[6:] in PUBLIC:
+            kind = "text/css" if path.endswith(".css") else "text/javascript"
+            return Response(200, (SDK.parent / path[6:]).read_bytes(), kind + "; charset=utf-8")
         target = (self.root / path.lstrip("/")).resolve()
         if target.suffix not in STATIC_TYPES or not target.is_file() or self.root.resolve() not in target.parents:
             return None

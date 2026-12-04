@@ -1,0 +1,84 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors -->
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lịch hẹn và quầy tiếp dân</title>
+    <link rel="stylesheet" href="chung.css" />
+    <link rel="stylesheet" href="giao-dien.css" />
+    <style>
+      #link {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+        margin-bottom: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="gd-hero">
+      <div>
+        <h1>Lịch hẹn và quầy tiếp dân</h1>
+        <p>Số liệu 30 ngày gần đây. Họ tên, số điện thoại và ý kiến tự xoá theo số ngày đã khai.</p>
+      </div>
+    </header>
+    <p id="note"></p>
+    <div id="stats" class="gd-stats" aria-busy="true"></div>
+    <div class="gd-cols">
+      <section class="gd-panel">
+        <div class="gd-panel-head"><h2>Lượt đã xong theo việc</h2></div>
+        <div class="gd-panel-body" id="services"></div>
+      </section>
+      <section class="gd-panel">
+        <div class="gd-panel-head"><h2>Lịch hẹn sắp tới</h2></div>
+        <div class="gd-panel-body" id="ahead"></div>
+      </section>
+    </div>
+    <section class="gd-panel">
+      <div class="gd-panel-head"><h2>Ý kiến người dân</h2></div>
+      <div class="gd-scroll" id="comments" tabindex="0" role="region" aria-label="Ý kiến người dân"></div>
+    </section>
+    <section class="gd-panel">
+      <div class="gd-panel-head"><h2>Trang công khai</h2></div>
+      <div class="gd-panel-body">
+        <label>Địa chỉ đặt lịch cho người dân <input id="link" readonly /></label>
+        <p class="gd-sub">Đưa thư mục <code>/cong/</code> ra Internet qua reverse proxy. Màn hình phòng chờ mở <code>/cong/bang.html</code>. Giờ tiếp dân, số chỗ và ngày nghỉ khai ở Quản trị › Plugin › Cấu hình.</p>
+      </div>
+    </section>
+    <section class="gd-panel"><div class="gd-panel-body" style="padding-top: 16px" id="people"></div></section>
+
+    <script type="module">
+      import { $, h, phanCong, server } from './mo-rong.js'
+      import { bars, empty, icon, skeleton, stat } from './bieu-do.js'
+
+      const dmy = (value) => value.split('-').reverse().join('/')
+      $('#link').value = new URL('../cong/dat-lich.html', document.baseURI).href
+      $('#link').addEventListener('focus', (event) => event.target.select())
+      $('#stats').replaceChildren(skeleton(2, 18))
+      try {
+        const d = await server('/api/quan-tri')
+        $('#stats').replaceChildren(
+          stat({ label: 'Lượt đã xong', value: d.done, icon: 'check' }),
+          stat({ label: 'Thời gian chờ', value: d.wait ? `${d.wait.median} phút` : '—', hint: d.wait ? `Nửa số người chờ ít hơn; lâu nhất ${d.wait.longest} phút` : 'Chưa có số liệu', icon: 'clock' }),
+          stat({ label: 'Có hẹn mà vắng', value: d.no_show === null ? '—' : `${d.no_show}%`, tone: d.no_show >= 20 ? 'warn' : 'ok', icon: 'calendar' }),
+          stat({ label: 'Điểm hài lòng', value: d.rating ? `${d.rating.average.toLocaleString('vi-VN')}/5` : '—', hint: d.rating ? `${d.rating.count} người có hẹn đã chấm` : 'Chưa ai chấm', tone: d.rating && d.rating.average < 3.5 ? 'warn' : 'ok', icon: 'trend' }))
+        $('#stats').setAttribute('aria-busy', 'false')
+        $('#services').replaceChildren(d.services.length ? bars(d.services.map(([label, value]) => ({ label, value }))) : h('p', { class: 'gd-sub' }, 'Chưa có lượt nào.'))
+        $('#ahead').replaceChildren(d.ahead.length ? bars(d.ahead.map((a) => ({ label: dmy(a.day), value: a.n }))) : h('p', { class: 'gd-sub' }, 'Chưa có lịch hẹn.'))
+        $('#comments').replaceChildren(d.comments.length
+          ? h('table', { class: 'gd-table' }, h('thead', {}, h('tr', {}, ['Ngày', 'Việc', 'Điểm', 'Ý kiến'].map((t) => h('th', { scope: 'col' }, t)))),
+              h('tbody', {}, d.comments.map((c) => h('tr', {}, h('td', {}, dmy(c.day)), h('td', {}, c.service), h('td', { class: 'num' }, c.rating), h('td', {}, c.comment)))))
+          : empty('Chưa có ý kiến', 'Người có hẹn gửi ý kiến ở trang Lịch của tôi sau khi làm xong.', 'check'))
+        const notes = [d.open ? null : 'Giờ tiếp dân hoặc ngày làm việc chưa đúng: người dân chưa đặt lịch được. Sửa ở Quản trị › Plugin › Cấu hình.',
+          d.waiting ? `${d.waiting} sự kiện chờ Desktiny nhận; tự gửi lại mỗi phút.` : null].filter(Boolean)
+        $('#note').replaceChildren(...notes.map((text) => h('span', { class: 'gd-note tone-warn' }, icon('alert', 15), text)))
+      } catch (error) {
+        $('#stats').replaceChildren()
+        $('#note').replaceChildren(h('span', { class: 'gd-note tone-bad', role: 'alert' }, icon('alert', 15), error.message))
+      }
+      phanCong($('#people'), { what: 'gọi lượt ở quầy', field: 'Người trực quầy' })
+    </script>
+  </body>
+</html>

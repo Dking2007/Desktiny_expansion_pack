@@ -1,0 +1,119 @@
+{
+  "name": "Ghi nhận giấy chứng nhận OCOP",
+  "description": "Lưu hạng sao, số và thời hạn giấy chứng nhận. Plugin Nhắc hạn hồ sơ đọc ngày hết hạn và nhắc người lập trước khi phải đánh giá lại.",
+  "form": {
+    "name": "Giấy chứng nhận OCOP",
+    "description": "Giấy chứng nhận có giá trị 36 tháng kể từ ngày cấp.",
+    "fields": [
+      {
+        "key": "ten_san_pham",
+        "label": "Tên sản phẩm",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "hang_sao",
+        "label": "Hạng được công nhận",
+        "type": "select",
+        "required": true,
+        "options": [
+          "5 sao",
+          "4 sao",
+          "3 sao",
+          "2 sao",
+          "1 sao"
+        ]
+      },
+      {
+        "key": "so_giay",
+        "label": "Số giấy chứng nhận",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "co_quan_cap",
+        "label": "Cơ quan cấp",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "ngay_cap",
+        "label": "Ngày cấp",
+        "type": "date",
+        "required": true
+      },
+      {
+        "key": "ngay_het_han",
+        "label": "Ngày hết hạn",
+        "type": "date",
+        "required": true
+      }
+    ]
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "trigger",
+        "type": "trigger",
+        "label": "",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "event": "case.submitted",
+          "form_id": null,
+          "required_documents": [
+            "Giấy chứng nhận kết quả phân hạng"
+          ]
+        }
+      },
+      {
+        "id": "doi_chieu",
+        "type": "approval",
+        "label": "Đối chiếu với giấy chứng nhận",
+        "position": {
+          "x": 320,
+          "y": 0
+        },
+        "data": {
+          "resolver": "department_manager",
+          "user_id": null,
+          "allow_return": true,
+          "allow_reject": true,
+          "due_in_days": 2,
+          "instructions": "Kiểm ngày cấp và ngày hết hạn khớp với giấy."
+        }
+      },
+      {
+        "id": "xong",
+        "type": "finish",
+        "label": "Hoàn tất",
+        "position": {
+          "x": 680,
+          "y": 0
+        },
+        "data": {
+          "result": "approved",
+          "message": ""
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "trigger->doi_chieu",
+        "source": "trigger",
+        "target": "doi_chieu",
+        "branch": null
+      },
+      {
+        "id": "doi_chieu:approve->xong",
+        "source": "doi_chieu",
+        "target": "xong",
+        "branch": "approve"
+      }
+    ]
+  },
+  "allowed_roles": [],
+  "required_file_count": 1
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors -->
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lô hàng của hồ sơ</title>
+    <link rel="stylesheet" href="chung.css" />
+    <link rel="stylesheet" href="giao-dien.css" />
+    <link rel="stylesheet" href="lo.css" />
+  </head>
+  <body>
+    <div id="out" aria-busy="true"></div>
+    <script type="module">
+      import { $, desktiny, h, server } from './mo-rong.js'
+      import { empty, icon, skeleton } from './bieu-do.js'
+      import { lotView } from './lo.js'
+
+      $('#out').replaceChildren(skeleton(4, 13))
+      try {
+        const context = await desktiny.context
+        const { code, lot } = await server(`/api/ho-so/${encodeURIComponent(context.record.case_id)}`)
+        $('#out').replaceChildren(lot ? lotView(lot)
+          : code ? empty(`Không có lô ${code}`, 'Kiểm tra lại mã lô ghi trong hồ sơ.', 'alert')
+            : empty('Hồ sơ không gắn lô hàng', 'Trường “ma_lo” của biểu mẫu cho biết lô nào.', 'file'))
+      } catch (error) {
+        $('#out').replaceChildren(h('p', { class: 'gd-note tone-bad', role: 'alert' }, icon('alert', 15), error.message))
+      } finally {
+        $('#out').setAttribute('aria-busy', 'false')
+      }
+    </script>
+  </body>
+</html>

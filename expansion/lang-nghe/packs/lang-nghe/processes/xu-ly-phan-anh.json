@@ -1,0 +1,231 @@
+{
+  "name": "Xử lý phản ánh sản phẩm",
+  "description": "Phản ánh từ trang truy xuất hoặc nhận trực tiếp: người phụ trách xác minh và đề xuất, lãnh đạo quyết định. Nếu thu hồi, quản trị bấm Thu hồi ở trang Truy xuất nguồn gốc.",
+  "form": {
+    "name": "Phiếu phản ánh sản phẩm",
+    "description": "Người mua phản ánh qua mã QR, điện thoại hoặc tại nơi bán.",
+    "fields": [
+      {
+        "key": "ma_lo",
+        "label": "Mã lô",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "san_pham",
+        "label": "Sản phẩm",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "noi_dung",
+        "label": "Nội dung phản ánh",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "key": "so_dien_thoai",
+        "label": "Số điện thoại người phản ánh",
+        "type": "text",
+        "required": false
+      }
+    ]
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "trigger",
+        "type": "trigger",
+        "label": "",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "event": "case.submitted",
+          "form_id": null,
+          "required_documents": []
+        }
+      },
+      {
+        "id": "xac_minh",
+        "type": "input",
+        "label": "Xác minh và đề xuất",
+        "position": {
+          "x": 320,
+          "y": 0
+        },
+        "data": {
+          "resolver": "department_manager",
+          "user_id": null,
+          "user_ids": [],
+          "allow_files": true,
+          "due_in_days": 2,
+          "instructions": "Xem nhật ký của lô ở khối “Lô hàng”, kiểm tra hàng còn lại trong kho, liên hệ người phản ánh nếu có số điện thoại.",
+          "fields": [
+            {
+              "key": "nguyen_nhan",
+              "label": "Nguyên nhân",
+              "type": "textarea",
+              "required": true,
+              "options": []
+            },
+            {
+              "key": "de_xuat",
+              "label": "Đề xuất",
+              "type": "select",
+              "required": true,
+              "options": [
+                "Đổi hoặc hoàn tiền",
+                "Thu hồi cả lô",
+                "Giải thích cho người mua",
+                "Không có căn cứ"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "quyet_dinh",
+        "type": "approval",
+        "label": "Lãnh đạo quyết định",
+        "position": {
+          "x": 680,
+          "y": 0
+        },
+        "data": {
+          "resolver": "role",
+          "user_id": null,
+          "allow_return": true,
+          "allow_reject": true,
+          "due_in_days": 1,
+          "instructions": "",
+          "role": "director",
+          "role_scope": "organization"
+        }
+      },
+      {
+        "id": "thu_hoi",
+        "type": "if",
+        "label": "Thu hồi cả lô?",
+        "position": {
+          "x": 1040,
+          "y": 0
+        },
+        "data": {
+          "mode": "all",
+          "conditions": [
+            {
+              "field": "form.de_xuat",
+              "operator": "eq",
+              "value": "Thu hồi cả lô"
+            }
+          ]
+        }
+      },
+      {
+        "id": "bao_thu_hoi",
+        "type": "notify",
+        "label": "Báo thực hiện thu hồi",
+        "position": {
+          "x": 1400,
+          "y": 0
+        },
+        "data": {
+          "recipients": [
+            "owner",
+            "department_manager"
+          ],
+          "title": "Đã quyết định thu hồi lô {form.ma_lo}: bấm Thu hồi ở Quản trị › Truy xuất nguồn gốc để cảnh báo người mua"
+        }
+      },
+      {
+        "id": "xong_thu_hoi",
+        "type": "finish",
+        "label": "Hoàn tất",
+        "position": {
+          "x": 1760,
+          "y": 0
+        },
+        "data": {
+          "result": "approved",
+          "message": ""
+        }
+      },
+      {
+        "id": "bao_xong",
+        "type": "notify",
+        "label": "Báo kết quả",
+        "position": {
+          "x": 1400,
+          "y": 220
+        },
+        "data": {
+          "recipients": [
+            "owner"
+          ],
+          "title": "Đã xử lý phản ánh về lô {form.ma_lo}"
+        }
+      },
+      {
+        "id": "xong",
+        "type": "finish",
+        "label": "Hoàn tất",
+        "position": {
+          "x": 1760,
+          "y": 220
+        },
+        "data": {
+          "result": "approved",
+          "message": ""
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "trigger->xac_minh",
+        "source": "trigger",
+        "target": "xac_minh",
+        "branch": null
+      },
+      {
+        "id": "xac_minh:submitted->quyet_dinh",
+        "source": "xac_minh",
+        "target": "quyet_dinh",
+        "branch": "submitted"
+      },
+      {
+        "id": "quyet_dinh:approve->thu_hoi",
+        "source": "quyet_dinh",
+        "target": "thu_hoi",
+        "branch": "approve"
+      },
+      {
+        "id": "thu_hoi:true->bao_thu_hoi",
+        "source": "thu_hoi",
+        "target": "bao_thu_hoi",
+        "branch": "true"
+      },
+      {
+        "id": "bao_thu_hoi->xong_thu_hoi",
+        "source": "bao_thu_hoi",
+        "target": "xong_thu_hoi",
+        "branch": null
+      },
+      {
+        "id": "thu_hoi:false->bao_xong",
+        "source": "thu_hoi",
+        "target": "bao_xong",
+        "branch": "false"
+      },
+      {
+        "id": "bao_xong->xong",
+        "source": "bao_xong",
+        "target": "xong",
+        "branch": null
+      }
+    ]
+  },
+  "allowed_roles": [],
+  "required_file_count": 0
+}

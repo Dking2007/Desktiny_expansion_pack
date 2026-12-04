@@ -1,0 +1,162 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors -->
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Truy xuất nguồn gốc</title>
+    <script>
+      document.documentElement.dataset.theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    </script>
+    <link rel="stylesheet" href="../ui/chung.css" />
+    <link rel="stylesheet" href="../ui/giao-dien.css" />
+    <link rel="stylesheet" href="cong.css" />
+    <link rel="stylesheet" href="men-lam.css" />
+  </head>
+  <body>
+    <header class="cg-top">
+      <div class="cg-top-in">
+        <a class="cg-brand" href="lo.html"><strong id="unit">Truy xuất nguồn gốc</strong><span id="under"></span></a>
+      </div>
+    </header>
+    <main id="main">
+      <form id="find" hidden>
+        <div class="cg-intro">
+          <h1>Xem nguồn gốc sản phẩm</h1>
+          <p>Quét mã QR trên tem, hoặc nhập mã lô in dưới mã QR.</p>
+        </div>
+        <div class="tx-report">
+          <label class="cg-field">Mã lô
+            <input name="ma" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="20" placeholder="Ví dụ GOM-2612-A7KD" required />
+            <span class="cg-error" id="find-error" role="alert"></span>
+          </label>
+          <button type="submit" class="cg-btn">Xem lô hàng</button>
+        </div>
+      </form>
+      <div id="out" aria-live="polite"></div>
+    </main>
+
+    <script type="module">
+      import { $, ask, dmy, followScheme, h, icon, seal, stampText } from './giay.js'
+
+      followScheme()
+      const METRICS = { nhiet_do: ['Nhiệt độ', '°C'], do_am: ['Độ ẩm', '%'] }
+      const number = (value) => Number(value).toLocaleString('vi-VN', { maximumFractionDigits: 1 })
+      const code = new URLSearchParams(location.search).get('ma')?.trim().toUpperCase()
+
+      const svg = (tag, attributes, ...children) => {
+        const element = document.createElementNS('http://www.w3.org/2000/svg', tag)
+        for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value)
+        element.append(...children)
+        return element
+      }
+
+      /** The device's curve over the stage: its peak marked, its hours underneath. */
+      function curve(s) {
+        const [name, unit] = METRICS[s.chi_so] || [s.chi_so, '']
+        const [width, height, top] = [320, 120, 20]
+        const low = Math.min(...s.duong)
+        const span = Math.max(...s.duong) - low || 1
+        const points = s.duong.map((value, i) => [(i / Math.max(1, s.duong.length - 1)) * width, top + (1 - (value - low) / span) * (height - top)])
+        const line = points.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('')
+        const [px, py] = points[s.duong.indexOf(Math.max(...s.duong))]
+        const anchor = px < 60 ? 'start' : px > width - 60 ? 'end' : 'middle'
+        const summary = `cao nhất ${number(s.cao)}${unit}, thấp nhất ${number(s.thap)}${unit}, trung bình ${number(s.trung_binh)}${unit}`
+        return h('figure', { class: 'tx-curve' },
+          svg('svg', { viewBox: `0 0 ${width} ${height + 4}`, role: 'img', 'aria-label': `${name} trong công đoạn: ${summary}` },
+            svg('path', { class: 'under', d: `${line}L${width} ${height}L0 ${height}Z` }), svg('path', { d: line }),
+            svg('text', { x: px.toFixed(1), y: (py - 7).toFixed(1), 'text-anchor': anchor }, `${number(s.cao)}${unit}`)),
+          h('figcaption', {}, `${name} do cảm biến ghi từ ${stampText(s.tu)} đến ${stampText(s.den)}: ${summary}. Có ${number(s.so_mau)} lần đo.`))
+      }
+
+      const facts = (pairs) => h('dl', { class: 'tx-facts' }, pairs.filter(([, value]) => value).map(([label, value]) => [h('dt', {}, label), h('dd', {}, value)]))
+
+      function report(lot) {
+        const status = h('p', { role: 'status' })
+        const error = h('span', { class: 'cg-error', role: 'alert' })
+        const button = h('button', { type: 'submit', class: 'cg-btn' }, 'Gửi phản ánh')
+        const form = h('form', { class: 'tx-report', novalidate: true },
+          h('label', { class: 'cg-field' }, 'Sản phẩm có vấn đề gì?', h('textarea', { name: 'noi_dung', maxlength: 1000, rows: 4, required: true })),
+          h('label', { class: 'cg-field' }, 'Số điện thoại', h('small', {}, 'Không bắt buộc. Chỉ dùng để liên hệ về phản ánh này.'),
+            h('input', { name: 'so_dien_thoai', inputmode: 'tel', autocomplete: 'tel', maxlength: 16 })),
+          h('label', { class: 'cg-field' }, lot.cau_hoi.noi_dung, h('input', { name: 'tra_loi', inputmode: 'numeric', autocomplete: 'off', maxlength: 3, required: true })),
+          error, button)
+        form.addEventListener('submit', async (event) => {
+          event.preventDefault()
+          const body = { ...Object.fromEntries(new FormData(form)), ma_lo: lot.ma_lo, cau_hoi_id: lot.cau_hoi.id }
+          button.disabled = true
+          error.replaceChildren()
+          try {
+            await ask('api/bao', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+            form.replaceWith(status)
+            status.textContent = 'Đã gửi. Đơn vị sản xuất đã nhận được phản ánh của bạn.'
+          } catch (problem) {
+            error.replaceChildren(icon('alert', 14), problem.message)
+            // A sum works once: ask for another, keeping what was typed.
+            const fresh = await ask(`api/lo/${encodeURIComponent(lot.ma_lo)}?tem=1`).catch(() => null)
+            if (fresh) {
+              lot.cau_hoi = fresh.cau_hoi
+              form.elements.tra_loi.value = ''
+              form.elements.tra_loi.previousSibling.textContent = fresh.cau_hoi.noi_dung
+            }
+          } finally {
+            button.disabled = false
+          }
+        })
+        return form
+      }
+
+      function page(lot) {
+        const p = lot.san_pham
+        const recalled = lot.trang_thai === 'recalled'
+        document.title = `${p.name}, lô ${lot.ma_lo}`
+        $('#unit').textContent = lot.don_vi
+        $('#under').textContent = 'Truy xuất nguồn gốc'
+        return [
+          recalled ? h('section', { class: 'tx-recall', role: 'alert' }, h('h2', {}, 'Lô này đã bị thu hồi'), h('p', {}, lot.ly_do),
+            h('p', {}, `Ngày thu hồi: ${dmy(lot.thu_hoi_luc)}. Ngừng dùng sản phẩm và liên hệ nơi bán.`)) : null,
+          h('img', { class: 'tx-photo', src: `api/anh/${encodeURIComponent(lot.ma_lo)}`, alt: p.name }),
+          h('h1', { class: 'tx-name' }, p.name),
+          h('p', { class: 'tx-maker' }, p.producer, h('br'), p.address),
+          h('section', { class: 'tx-check', 'aria-label': 'Đối chiếu tem' },
+            h('div', {}, 'Dấu niêm', h('span', { class: 'tx-seal' }, lot.dau_niem), h('p', {}, 'So với tám ký tự in trên tem. Nếu khác, tem hoặc dữ liệu đã bị thay đổi.')),
+            seal(recalled ? 'Đã thu hồi' : 'Đã công bố', dmy(recalled ? lot.thu_hoi_luc : lot.cong_bo_luc), recalled ? '' : 'ok')),
+          lot.chuoi_nguyen ? null : h('p', { class: 'gd-note tone-bad', role: 'alert' }, icon('alert', 15), 'Nhật ký của lô này không còn khớp với chuỗi mã băm. Đừng dựa vào thông tin bên dưới; hãy báo cho đơn vị sản xuất.'),
+          facts([['Mã lô', lot.ma_lo], ['Số lượng', p.quantity], ['Thương hiệu', p.brand], ['Số sê-ri', p.serial], ['Hạn sử dụng', p.expires && dmy(p.expires)], ['Tiêu chuẩn', p.standards], ['Mã GTIN', p.gtin]]),
+          h('h2', {}, 'Hành trình của lô'),
+          h('ol', { class: 'tx-journey' }, lot.nhat_ky.map((e) => h('li', {}, h('strong', {}, e.cong_doan),
+            h('p', { class: 'tx-where' }, h('time', { datetime: e.luc }, stampText(e.luc)), ` tại ${e.dia_diem}`, e.ma_dia_diem ? ` (mã địa điểm ${e.ma_dia_diem})` : ''),
+            e.ghi_chu ? h('p', {}, e.ghi_chu) : null, e.so_do ? curve(e.so_do) : null))),
+          p.story ? [h('h2', {}, 'Về sản phẩm'), h('p', { class: 'tx-story' }, p.story)] : null,
+          h('h2', {}, 'Báo vấn đề về sản phẩm'),
+          report(lot),
+          h('footer', { class: 'tx-foot' },
+            h('p', {}, 'Trang này đếm số lượt xem theo ngày và không lưu thông tin của người xem.'),
+            lot.dia_chi ? h('a', { href: `api/epcis/${encodeURIComponent(lot.ma_lo)}` }, 'Tải dữ liệu truy xuất (EPCIS 2.0)') : null),
+        ]
+      }
+
+      function search(message) {
+        $('#find').hidden = false
+        $('#find').elements.ma.value = code || ''
+        $('#find-error').replaceChildren(...(message ? [icon('alert', 14), message] : []))
+      }
+      $('#find').addEventListener('submit', (event) => {
+        event.preventDefault()
+        const typed = event.target.elements.ma.value.trim()
+        if (typed) location.search = `?ma=${encodeURIComponent(typed.toUpperCase())}`
+        else search('Nhập mã lô in trên tem.')
+      })
+
+      if (!code) search()
+      else {
+        try {
+          $('#out').replaceChildren(...page(await ask(`api/lo/${encodeURIComponent(code)}`)).flat(3).filter(Boolean))
+        } catch (error) {
+          search(error.status === 404 ? 'Không có lô nào mang mã này. Kiểm tra lại từng ký tự trên tem; nếu vẫn không thấy, tem có thể không phải của đơn vị.' : error.message)
+        }
+      }
+    </script>
+  </body>
+</html>
