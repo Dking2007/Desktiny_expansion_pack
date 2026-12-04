@@ -47,6 +47,8 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
 - **Đã kiểm 02/12 (1.1.3):** trong `ubuntu:24.04` sạch, từ gói nguồn: `make dist` ra 19 tệp, `make test` 100 đạt; các gói
   giao diện và plugin chỉ khác bản đóng từ `v1.1.2` ở tệp `NOTICE`, riêng plugin Tính hạn và Đọc giấy tờ (1.1.2) có thêm hai bản
   sửa hiển thị trong SDK trang. CI chạy lại việc này ở job `may-sach`.
+- **Đã kiểm 05/12, lần 2 (tag `v1.3.1` `e0abc2d`, Raphael-Fug):** trong kho không có phông, `vendor/` hay `node_modules/`; `sdk/desktiny-plugin-sdk.js`
+  trùng từng byte với Desktiny `v0.8.6`, `tests/desktiny/test_ban_chep_sdk.py` đạt; cả 24 tệp `.zip` đóng ra đều có `LICENSE` và `NOTICE`.
 - Vì sao trước `v1.1.3` giữ hai mục chép ([#8](https://github.com/Dking2007/Desktiny_expansion_pack/issues/8)): trang plugin chạy
   trong iframe `sandbox` của Desktiny (origin `null`), không tải được tệp từ Desktiny hay gói khác, nên mỗi gói, mỗi
   plugin phải tự mang SDK trang và phông trong `.zip` (`scripts/dong_goi.py` chép vào `ui/`). Đây là yêu cầu của định
@@ -135,6 +137,14 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
   Một cửa và Nhân sự hai chiều, mỗi chiều một hồ sơ qua trình duyệt 14/14 bước
   ([biên bản](https://github.com/Dking2007/DXOS_Desktiny/blob/main/docs/nghiem-thu.md)). Ba plugin kết nối Cảm biến, Truy xuất, Lịch hẹn chạy thật trên stack 0.8.5
   trước khi phát hành 1.3.0. **Chưa kiểm** lượt này trên máy chạy thật: các plugin kết nối còn lại.
+- **Đã kiểm 05/12, lần 2 (tag `v1.3.1` `e0abc2d`, Raphael-Fug; Windows 11, Python 3.13.5 venv mới, Node 22.17.0, clone mới, không Docker):** `ruff check .`
+  sạch; `pytest -q tests --ignore=tests/desktiny` **135 đạt**; `node --test tests/js/*.test.mjs` **8/8**; `scripts/dong_goi.py` đóng **24** tệp, kho không
+  đổi; `kiem_phien_ban.py --tag v1.3.1`: 18 gói và plugin đúng dạng, nhưng console Windows mặc định vẫn lỗi `UnicodeEncodeError`, phải đặt
+  `PYTHONIOENCODING=utf-8`. Ảnh trong 9 README: 89 tham chiếu tới 60 tệp, **0 thiếu**; 98 link cục bộ, **0 hỏng**; link ngoài chưa kiểm.
+- **Đã kiểm 05/12 (bản trực tuyến, Desktiny `v0.8.6`, Raphael-Fug):** nâng plugin Văn thư lên bản của `v1.3.1`. Trang của Tính hạn 1.1.4 (đóng gói), Sổ văn
+  bản 1.2.1, Ký số 1.2.0, Sổ văn bản đến 1.1.1 mở được; ba plugin kết nối qua kiểm tra sức khỏe. Máy chủ plugin dựng từ `may-chu-plugin-1.3.1.zip` lúc đầu
+  không chạy (`Permission denied`: `dong_goi.py` ghi quyền `0600` cho tệp trong `.zip`, giải nén bằng `root` thì người dùng của container không đọc được), chạy `chmod -R a+rX lib sdk expansion` rồi dựng lại
+  thì đạt. **Chưa kiểm** lượt này: cấp số, ký số, vào sổ trên bản trực tuyến; plugin Đọc giấy tờ trên máy chạy thật.
 
 ## 4. Rủi ro còn lại và cách xử lý
 
@@ -164,6 +174,6 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
 |---|---|---|---|
 | Dking2007 | 1 Giấy phép · 3 Phát hành · CI | Dking2007, 29/11/2026 | Dking2007, 04/12/2026 (`v1.2.0`) |
 | Mai1174 | 3 Đóng gói, cài vào Desktiny · gói giao diện, plugin kết nối · `requirements.txt` | Mai1174, 29/11/2026 | Mai1174, 05/12/2026 (`v1.3.1`) |
-| Raphael-Fug | 2 Thành phần bên ngoài (#8) · plugin đóng gói · ảnh chụp trong README | Raphael-Fug, 29/11/2026 | ________ |
+| Raphael-Fug | 2 Thành phần bên ngoài (#8) · plugin đóng gói · ảnh chụp trong README | Raphael-Fug, 29/11/2026 | Raphael-Fug, 05/12/2026 (`v1.3.1`) |
 
 Chúng tôi đã tự rà soát và khai báo trung thực theo thể lệ OLP PMNM 2026.
