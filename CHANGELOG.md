@@ -11,6 +11,10 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-05
+
+**PATCH**: sửa lỗi gặp khi gắn lần lượt sáu bản mở rộng lên máy chủ thật, và quyền tệp trong `.zip`. Sáu plugin tăng số, gói giao diện giữ nguyên; không cần quyền mới.
+
 ### Fixed
 - Tệp trong các `.zip` đóng ra có quyền `0644` thay vì `0600`. Trước đây giải nén `may-chu-plugin-*.zip` trên Linux rồi dựng image thì mọi máy chủ
   plugin dừng với `Permission denied`. Với bản 1.3.1 trở về trước: chạy `chmod -R a+rX lib sdk expansion` trước khi dựng, hoặc dùng `make up` từ mã nguồn.
@@ -211,7 +215,10 @@ Tương thích bên dưới).
   kèm lý do, khi chạy với 0.4.0.
 - Desktiny 0.5.0: chạy đủ mọi ca. CI cài thật vào cả hai bản (`v0.4.0`, `v0.5.0`); SDK Python lấy từ tag `v0.5.0`.
 
-[Unreleased]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.3.2...HEAD
+[1.3.2]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.3.1...v1.3.2
+[1.3.1]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.3.0...v1.3.1
+[1.3.0]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.4...v1.2.0
 [1.1.4]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.3...v1.1.4
 [1.1.3]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.2...v1.1.3
