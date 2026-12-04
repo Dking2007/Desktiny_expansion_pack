@@ -41,6 +41,7 @@ Theme packs and plugins for HR, commune one-stop service, records office, craft 
 
 | Expansion Pack | Minimum Desktiny | Tested |
 |---|---|---|
+| [1.3.1](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.3.1) (5 Dec 2026) | 0.4.0, 0.8.6 recommended | As 1.3.0; the buttons of *Đọc giấy tờ* and *Tính hạn* read well in dark mode |
 | [1.3.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.3.0) (4 Dec 2026) | 0.4.0, 0.8.5 recommended | As 1.2.0; a sixth sample, **Craft villages and OCOP products** (lot traceability); appointments and counter queue for the One-stop sample |
 | [1.2.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.2.0) (4 Dec 2026) | 0.4.0, 0.8.5 recommended | As 1.1.4; citizen portal: the secret code is no longer in the address, personal details are erased automatically, supplements can be sent when a dossier is returned |
 | [1.1.4](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.4) (3 Dec 2026) | 0.4.0, 0.8.3 recommended | As 1.1.3; fixes the word “null” on the pages of four plugins |
@@ -277,7 +278,7 @@ dist/
 │                       + copies of plugin-cam-bien, plugin-nhac-han (shared)
 ├── van-hanh/           goi-van-hanh-1.0.0.zip, plugin-cam-bien-1.1.0.zip
 ├── quan-tri-du-lieu/   plugin-luu-tru-lich-su-1.0.0.zip
-└── may-chu-plugin/     may-chu-plugin-1.3.0.zip   server code of 11 connected plugins + Dockerfile + compose.yaml
+└── may-chu-plugin/     may-chu-plugin-1.3.1.zip   server code of 11 connected plugins + Dockerfile + compose.yaml
 ```
 
 A connected plugin's `.zip` holds only the manifest (pages are served by the plugin server); a packaged plugin holds
