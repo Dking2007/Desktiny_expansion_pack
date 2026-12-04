@@ -6,7 +6,7 @@ SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
 [Tiếng Việt](README.md) | English
 
 <p align="center">
-<img src="docs/images/banner.svg" width="100%" alt="Desktiny Expansion Pack: five sample expansions (HR, One-stop, Records office, Operations, Data governance) plugging into Desktiny through packs and plugins">
+<img src="docs/images/banner.svg" width="100%" alt="Desktiny Expansion Pack: the sample expansions plugging into Desktiny through packs and plugins">
 </p>
 
 <p align="center"><img src="docs/images/desktiny-logo.svg" width="96" alt="Desktiny logo"></p>
@@ -15,7 +15,7 @@ SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
 
 <p align="center">
 <b>Bring Desktiny into a new line of work with one .zip file, without changing its code.</b><br>
-Theme packs and plugins for HR, commune one-stop service, records office, equipment operations and data governance.
+Theme packs and plugins for HR, commune one-stop service, records office, craft villages, equipment operations and data governance.
 </p>
 
 <p align="center">
@@ -41,8 +41,9 @@ Theme packs and plugins for HR, commune one-stop service, records office, equipm
 
 | Expansion Pack | Minimum Desktiny | Tested |
 |---|---|---|
-| [1.2.1](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.2.1) (5 Dec 2026) | 0.4.0, 0.8.5 recommended | As 1.2.0; the buttons of *Đọc giấy tờ* and *Tính hạn* read well in dark mode |
-| [1.2.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.2.0) (4 Dec 2026) | 0.4.0, 0.8.4 recommended | As 1.1.4; citizen portal: the secret code is no longer in the address, personal details are erased automatically, supplements can be sent when a dossier is returned |
+| [1.3.1](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.3.1) (5 Dec 2026) | 0.4.0, 0.8.6 recommended | As 1.3.0; the buttons of *Đọc giấy tờ* and *Tính hạn* read well in dark mode |
+| [1.3.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.3.0) (4 Dec 2026) | 0.4.0, 0.8.5 recommended | As 1.2.0; a sixth sample, **Craft villages and OCOP products** (lot traceability); appointments and counter queue for the One-stop sample |
+| [1.2.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.2.0) (4 Dec 2026) | 0.4.0, 0.8.5 recommended | As 1.1.4; citizen portal: the secret code is no longer in the address, personal details are erased automatically, supplements can be sent when a dossier is returned |
 | [1.1.4](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.4) (3 Dec 2026) | 0.4.0, 0.8.3 recommended | As 1.1.3; fixes the word “null” on the pages of four plugins |
 | [1.1.3](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.3) (3 Dec 2026) | 0.4.0, 0.8.1 recommended | As 1.1.2; fonts are fetched while packaging instead of being copied in the repository, `make dist` works on a clean Ubuntu; CI builds from the source archive in `ubuntu:24.04` |
 | [1.1.2](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.1.2) (30 Nov 2026) | 0.4.0, 0.8.0 recommended | Every `.zip` carries `LICENSE`, `NOTICE` and the fonts' OFL; the CI job `cai-vao-desktiny` installs into Desktiny `v0.4.0` to `v0.8.0` |
@@ -71,7 +72,7 @@ is installed from Desktiny's admin pages as `.zip` files.
 
 This repository contains:
 
-- **Five sample expansions** you can try right away, to see what a complete expansion looks like.
+- **Six sample expansions** you can try right away, to see what a complete expansion looks like.
 - **Packaging tools**: double-click `build.bat` and get the `.zip` files to install.
 - **A starter kit** for writing plugins: a ready plugin server (`lib/mo_rong`), a page SDK, Docker setup and tests.
 - **A guide** to build an expansion for your own line of work ([`docs/tu-tao-ban-mo-rong.md`](docs/tu-tao-ban-mo-rong.md), in Vietnamese).
@@ -198,8 +199,9 @@ All data in the images and GIFs is fake sample data.
 | Sample | For | Theme pack | Plugins |
 |---|---|---|---|
 | <img src="expansion/nhan-su/packs/nhan-su/assets/logo.svg" width="56" alt="HR logo"><br>[**Enterprise HR**](expansion/nhan-su/README.md) `nhan-su` | HR department of a company or small agency | 7 request workflows, 3 automations, policies for the AI assistant | GPS timekeeping, Payroll and KPI, Document deadline reminders |
-| <img src="expansion/mot-cua-xa/packs/mot-cua-xa/assets/logo.svg" width="56" alt="One-stop logo"><br>[**Commune one-stop**](expansion/mot-cua-xa/README.md) `mot-cua-xa` | One-stop desk of a commune People's Committee | 6 procedures (civil registration, certification, mediation); 3 automations | Document register, Digital signing, Online intake, Deadline calculation, Document reading |
+| <img src="expansion/mot-cua-xa/packs/mot-cua-xa/assets/logo.svg" width="56" alt="One-stop logo"><br>[**Commune one-stop**](expansion/mot-cua-xa/README.md) `mot-cua-xa` | One-stop desk of a commune People's Committee | 6 procedures (civil registration, certification, mediation); 3 automations | Document register, Digital signing, Online intake, Appointments and counter queue, Deadline calculation, Document reading |
 | <img src="expansion/van-thu/packs/van-thu/assets/logo.svg" width="56" alt="Records office logo"><br>[**Records office**](expansion/van-thu/README.md) `van-thu` | Records clerks and administrative office | Handling incoming documents, issuing outgoing documents, filing; 3 automations; records guidance for the AI assistant | Incoming document register; shares the Document register, Digital signing and Deadline calculation plugins of the one-stop expansion |
+| <img src="expansion/lang-nghe/packs/lang-nghe/assets/logo.svg" width="56" alt="Craft village logo"><br>[**Craft villages and OCOP products**](expansion/lang-nghe/README.md) `lang-nghe` | Cooperatives and workshops in craft villages | Publishing a lot, OCOP dossier and certificate, handling complaints; a “buyer report → case” automation template; OCOP guidance for the AI assistant | Lot traceability (append-only diary, kiln readings, QR labels, buyer page, recall); shares the Sensor and Deadline reminder plugins |
 | <img src="expansion/van-hanh/logo.svg" width="56" alt="Operations logo"><br>[**Operations: equipment monitoring**](expansion/van-hanh/README.md) `van-hanh` | Operations and technical teams with equipment to watch | An equipment-incident workflow; a flow template "sensor over threshold → incident case"; no change to the look | Device sensors (receive readings over HTTP, alert on threshold) |
 | <img src="expansion/quan-tri-du-lieu/logo.svg" width="56" alt="Data governance logo"><br>[**Data governance**](expansion/quan-tri-du-lieu/README.md) `quan-tri-du-lieu` (illustration) | Desktiny administrators | None | Case history archive: copies approved and closed cases (national ID, phone and email masked) into monthly files with a hash chain; integrity check, lineage back to the source case |
 
@@ -262,19 +264,21 @@ machine). Before writing anything, packaging **validates every manifest** by the
 checks that every file a pack points to (logo, workflows, templates, knowledge) exists and is valid JSON; on an error it
 names the file and writes nothing.
 
-`dist/` is emptied and rewritten on every run. Packaging everything produces 19 files:
+`dist/` is emptied and rewritten on every run. Packaging everything produces 24 files:
 
 ```
 dist/
 ├── HUONG-DAN-CAI.txt                       which file to upload where, in order
 ├── nhan-su/            goi-nhan-su-1.2.1.zip, plugin-cham-cong, plugin-luong-kpi, plugin-nhac-han
 ├── mot-cua-xa/         goi-mot-cua-xa-1.2.1.zip, plugin-tinh-han, plugin-doc-giay-to,
-│                       plugin-so-van-ban, plugin-ky-so, plugin-tiep-nhan
+│                       plugin-so-van-ban, plugin-ky-so, plugin-tiep-nhan, plugin-lich-hen
 ├── van-thu/            goi-van-thu-1.1.1.zip, plugin-so-van-ban-den
 │                       + copies of plugin-so-van-ban, plugin-ky-so, plugin-tinh-han (shared)
-├── van-hanh/           goi-van-hanh-1.0.0.zip, plugin-cam-bien-1.0.0.zip
+├── lang-nghe/          goi-lang-nghe-1.0.0.zip, plugin-truy-xuat
+│                       + copies of plugin-cam-bien, plugin-nhac-han (shared)
+├── van-hanh/           goi-van-hanh-1.0.0.zip, plugin-cam-bien-1.1.0.zip
 ├── quan-tri-du-lieu/   plugin-luu-tru-lich-su-1.0.0.zip
-└── may-chu-plugin/     may-chu-plugin-1.2.1.zip   server code of 9 connected plugins + Dockerfile + compose.yaml
+└── may-chu-plugin/     may-chu-plugin-1.3.1.zip   server code of 11 connected plugins + Dockerfile + compose.yaml
 ```
 
 A connected plugin's `.zip` holds only the manifest (pages are served by the plugin server); a packaged plugin holds
@@ -390,7 +394,7 @@ docs/                   build-your-own guide; images/ (banner, Desktiny logo, sc
 | `reuse lint` | Every file declares its licence | the `reuse` tool |
 
 Without `make` (Windows): `set PYTHONPATH=lib`, then `python -m pytest -q tests --ignore=tests/desktiny` and
-`node --test tests/js/*.test.mjs`. CI runs lint, tests, JS tests, packaging, and a trial install into every released Desktiny (`v0.4.0` to `v0.8.3`).
+`node --test tests/js/*.test.mjs`. CI runs lint, tests, JS tests, packaging, and a trial install into every released Desktiny (`v0.4.0` to `v0.8.4`).
 
 Run a plugin by hand:
 

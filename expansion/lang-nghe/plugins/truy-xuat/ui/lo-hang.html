@@ -1,0 +1,195 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors -->
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lô hàng</title>
+    <link rel="stylesheet" href="chung.css" />
+    <link rel="stylesheet" href="giao-dien.css" />
+    <link rel="stylesheet" href="lo.css" />
+    <style>
+      .lh-cols {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        gap: 16px;
+        align-items: start;
+      }
+      .lh-list {
+        max-height: 720px;
+        overflow: auto;
+      }
+      .lh-list button {
+        display: grid;
+        gap: 2px;
+        width: 100%;
+        padding: 11px 16px;
+        border: 0;
+        border-top: 1px solid var(--gd-border);
+        border-radius: 0;
+        background: none;
+        color: var(--gd-ink);
+        font-weight: 400;
+        text-align: left;
+      }
+      .lh-list button[aria-pressed='true'] {
+        background: var(--gd-accent-soft);
+      }
+      .lh-tools {
+        padding: 0 16px 12px;
+      }
+      .lh-tools input {
+        width: 100%;
+      }
+      @media (max-width: 760px) {
+        .lh-cols {
+          grid-template-columns: 1fr;
+        }
+        .lh-list {
+          max-height: 340px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="gd-hero">
+      <div>
+        <h1>Lô hàng</h1>
+        <p>Ghi từng công đoạn của lô khi vừa làm xong. Dòng đã ghi không sửa được; ghi nhầm thì thêm một dòng đính chính.</p>
+      </div>
+    </header>
+    <p id="note"></p>
+    <section class="gd-panel" id="new" hidden>
+      <div class="gd-panel-head"><h2>Tạo lô mới</h2></div>
+      <div class="gd-panel-body">
+        <form class="tx-form" id="new-form">
+          <label>Sản phẩm <select name="san_pham" required></select></label>
+          <label>Số lượng <input name="so_luong" maxlength="60" placeholder="120 chiếc" /></label>
+          <label>Hạn sử dụng (nếu có) <input name="han_dung" type="date" /></label>
+          <label>Số sê-ri (nếu có) <input name="so_seri" maxlength="60" /></label>
+          <button type="submit">Tạo lô</button>
+        </form>
+      </div>
+    </section>
+    <div class="lh-cols">
+      <section class="gd-panel" aria-labelledby="list-title">
+        <div class="gd-panel-head"><h2 id="list-title">Danh sách lô</h2><span class="gd-sub" id="count"></span></div>
+        <div class="lh-tools"><input type="search" id="q" aria-label="Tìm lô" placeholder="Tìm theo mã lô hoặc sản phẩm" /></div>
+        <div class="lh-list" id="list"></div>
+      </section>
+      <div>
+        <section class="gd-panel"><div class="gd-panel-body" style="padding-top: 16px" id="lot"></div></section>
+        <section class="gd-panel" id="write" hidden>
+          <div class="gd-panel-head"><h2>Ghi công đoạn</h2></div>
+          <div class="gd-panel-body">
+            <form class="tx-form" id="write-form">
+              <label>Công đoạn <select name="cong_doan" required></select></label>
+              <label>Làm lúc <input name="luc" type="datetime-local" required /></label>
+              <label>Địa điểm <input name="dia_diem" maxlength="200" /></label>
+              <label>Mã địa điểm <input name="ma_dia_diem" maxlength="40" /></label>
+              <label class="wide">Ghi chú <textarea name="ghi_chu" rows="2" maxlength="1000"></textarea><small>Người mua đọc được dòng này.</small></label>
+              <fieldset class="wide" id="sensor" hidden>
+                <legend>Số đo cảm biến</legend>
+                <div class="tx-form">
+                  <label class="wide tx-check"><input type="checkbox" name="co_do" /> Gắn số đo của thiết bị vào công đoạn này</label>
+                  <label>Mã thiết bị <input name="thiet_bi" maxlength="40" placeholder="lo-nung-1" /></label>
+                  <label>Chỉ số <select name="chi_so"><option value="nhiet_do">Nhiệt độ</option><option value="do_am">Độ ẩm</option></select></label>
+                  <label>Từ <input name="tu" type="datetime-local" /></label>
+                  <label>Đến <input name="den" type="datetime-local" /></label>
+                </div>
+              </fieldset>
+              <button type="submit">Ghi vào nhật ký</button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script type="module">
+      import { $, desktiny, h, server } from './mo-rong.js'
+      import { chip, empty, icon, skeleton } from './bieu-do.js'
+      import { at, lotView, TONE } from './lo.js'
+
+      let data = null
+      let open = null
+
+      const fail = (error) => $('#note').replaceChildren(h('span', { class: 'gd-note tone-bad', role: 'alert' }, icon('alert', 15), error.message))
+
+      function drawList() {
+        const words = $('#q').value.trim().toLocaleLowerCase('vi').split(/\s+/).filter(Boolean)
+        const rows = data.items.filter((l) => words.every((w) => `${l.code} ${l.product}`.toLocaleLowerCase('vi').includes(w)))
+        $('#count').textContent = `${rows.length} lô`
+        $('#list').replaceChildren(...(rows.length
+          ? rows.map((l) => h('button', { type: 'button', 'aria-pressed': open?.code === l.code ? 'true' : 'false', onclick: () => choose(l.code) },
+              h('span', { class: 'tx-head', style: 'margin:0' }, h('span', { class: 'tx-code' }, l.code), chip(l.state_label, TONE[l.state])),
+              h('span', {}, l.product),
+              h('span', { class: 'gd-sub' }, l.entries ? `${l.entries} dòng nhật ký, gần nhất ${at(l.last_at)}` : 'Chưa ghi nhật ký', l.scans ? `. Đã quét ${l.scans} lần` : '')))
+          : [empty(data.items.length ? 'Không có lô khớp' : 'Chưa có lô nào', data.items.length ? '' : 'Quản trị khai sản phẩm, rồi tạo lô đầu tiên ở trên.', 'file')]))
+      }
+
+      function drawLot(lot) {
+        open = lot
+        const page = lot.state !== 'draft' && `/cong/lo.html?ma=${lot.code}`
+        const link = (path, text) => h('a', { class: 'gd-ghost', href: new URL(`..${path}`, document.baseURI).href, target: '_blank', rel: 'noopener' }, text)
+        $('#lot').replaceChildren(lotView(lot), page ? h('div', { class: 'tx-actions' }, link(page, 'Xem trang người mua'), lot.state === 'published' ? link(`/cong/tem.html?ma=${lot.code}`, 'In tem') : null) : '')
+        const stages = lot.product.stages.filter((s) => lot.state === 'draft' || s.kind === 'giao_hang')
+        $('#write').hidden = !data.may_write || lot.state === 'recalled' || !stages.length
+        $('#write-form').elements.cong_doan.replaceChildren(...stages.map((s) => h('option', { value: s.name }, `${s.name} (${data.kinds[s.kind]})`)))
+        $('#write-form').elements.dia_diem.placeholder = lot.product.address
+        $('#write-form').elements.ma_dia_diem.placeholder = lot.product.place_code
+        drawList()
+      }
+
+      async function choose(code) {
+        try {
+          drawLot(await server(`/api/lo/${encodeURIComponent(code)}`))
+          $('#note').replaceChildren()
+        } catch (error) {
+          fail(error)
+        }
+      }
+
+      async function load() {
+        try {
+          data = await server('/api/lo')
+          $('#new').hidden = !data.may_write || !data.products.length
+          $('#sensor').hidden = !data.sensors
+          $('#new-form').elements.san_pham.replaceChildren(...data.products.map((p) => h('option', { value: p.id }, `${p.name} (${p.code})`)))
+          if (!data.may_write) $('#note').replaceChildren(h('span', { class: 'gd-sub' }, 'Bạn xem được các lô; người được phân công mới ghi nhật ký.'))
+          drawList()
+          if (data.items.length && !open) await choose(data.items[0].code)
+          else if (!open) $('#lot').replaceChildren(empty('Chọn một lô', 'Nhật ký của lô hiện ở đây.', 'file'))
+        } catch (error) {
+          fail(error)
+        }
+      }
+
+      async function submit(event, run) {
+        event.preventDefault()
+        const button = event.target.querySelector('[type=submit]')
+        button.disabled = true
+        try {
+          drawLot(await run(event.target.elements))
+          event.target.reset()
+          desktiny.toast('Đã ghi')
+          await load()
+        } catch (error) {
+          desktiny.toast(error.message, 'error')
+        } finally {
+          button.disabled = false
+        }
+      }
+      $('#new-form').addEventListener('submit', (event) => submit(event, (f) =>
+        server('/api/lo', { method: 'POST', body: { san_pham: Number(f.san_pham.value), so_luong: f.so_luong.value, han_dung: f.han_dung.value, so_seri: f.so_seri.value } })))
+      $('#write-form').addEventListener('submit', (event) => submit(event, (f) =>
+        server(`/api/lo/${encodeURIComponent(open.code)}/nhat-ky`, { method: 'POST', body: {
+          cong_doan: f.cong_doan.value, luc: f.luc.value, dia_diem: f.dia_diem.value, ma_dia_diem: f.ma_dia_diem.value, ghi_chu: f.ghi_chu.value,
+          cam_bien: f.co_do.checked ? { thiet_bi: f.thiet_bi.value, chi_so: f.chi_so.value, tu: f.tu.value, den: f.den.value } : null } })))
+      $('#q').addEventListener('input', () => data && drawList())
+
+      $('#list').replaceChildren(h('div', { style: 'padding:0 16px 16px' }, skeleton(5, 16)))
+      load()
+    </script>
+  </body>
+</html>

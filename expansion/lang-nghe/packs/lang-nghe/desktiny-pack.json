@@ -1,0 +1,110 @@
+{
+  "schema": "desktiny-pack/1",
+  "id": "vn.mo-rong.lang-nghe",
+  "name": "Làng nghề và sản phẩm OCOP",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "authors": [
+    "Desktiny Expansion Pack contributors"
+  ],
+  "description": "Gói cho hợp tác xã, cơ sở sản xuất ở làng nghề: giao diện xanh men lam; quy trình công bố lô hàng, chuẩn bị hồ sơ đánh giá OCOP, ghi nhận giấy chứng nhận OCOP, xử lý phản ánh sản phẩm; hướng dẫn ghi nhật ký sản xuất và tiêu chí OCOP cho trợ lý AI. Cài và bật plugin Truy xuất nguồn gốc trước khi cài gói. Tên hợp tác xã là tên giả.",
+  "requires": {
+    "desktiny": ">=0.4.0"
+  },
+  "appearance": {
+    "app_name": "Sổ làng nghề",
+    "org_name": "HTX Làng nghề Mẫu",
+    "logo": "assets/logo.svg",
+    "favicon": "assets/logo.svg",
+    "colors": {
+      "light": {
+        "navy": "#14233f",
+        "ink-2": "#31415f",
+        "muted": "#50607c",
+        "canvas": "#f3f6fb",
+        "surface": "#fdfeff",
+        "surface-2": "#edf2f9",
+        "surface-3": "#e2e9f4",
+        "surface-4": "#c3cfe2",
+        "border": "#d4ddeb",
+        "border-soft": "#e5ebf4",
+        "border-strong": "#bfcbde",
+        "teal": "#1f4e9c",
+        "teal-strong": "#173c7a",
+        "teal-soft": "#e0eafa",
+        "teal-ink": "#1a4488",
+        "teal-line": "#a9c2ea",
+        "focus": "#2f68c4"
+      },
+      "dark": {
+        "navy": "#e5ebf5",
+        "ink-2": "#c2cde0",
+        "muted": "#a4b1c8",
+        "canvas": "#0a101b",
+        "surface": "#101828",
+        "surface-2": "#172134",
+        "surface-3": "#202c42",
+        "surface-4": "#354360",
+        "border": "#293650",
+        "border-soft": "#1d283d",
+        "border-strong": "#3e4d6c",
+        "teal": "#93b7f2",
+        "teal-strong": "#7ba3e6",
+        "teal-soft": "#1b3158",
+        "teal-ink": "#b6cff8",
+        "teal-line": "#3c5c94",
+        "focus": "#82abf0"
+      }
+    },
+    "font": "be-vietnam-pro",
+    "density": "comfortable",
+    "radius": "large",
+    "login": {
+      "style": "framed",
+      "title": "Nơi làm việc của làng nghề",
+      "subtitle": "Ghi nhật ký, duyệt lô hàng, theo dõi OCOP",
+      "ground": "#1b3b73",
+      "ground_to": "#08142b",
+      "button_label": "Đăng nhập",
+      "note": "Dành cho thành viên hợp tác xã. Người mua quét mã QR trên tem để xem nguồn gốc, không cần tài khoản.",
+      "effects": true
+    },
+    "terminology": {
+      "Phòng ban": "Tổ, xưởng"
+    },
+    "menu": {
+      "hide": [
+        "chat"
+      ],
+      "order": [
+        "home",
+        "cases",
+        "approvals",
+        "tasks",
+        "drive",
+        "feed",
+        "reports"
+      ]
+    },
+    "home": [
+      "cases.recent",
+      "plugins.widgets",
+      "tasks.today",
+      "quick.start"
+    ]
+  },
+  "processes": [
+    "processes/cong-bo-lo-hang.json",
+    "processes/ho-so-ocop.json",
+    "processes/giay-chung-nhan-ocop.json",
+    "processes/xu-ly-phan-anh.json"
+  ],
+  "templates": [
+    "templates/phan-anh-san-pham.json"
+  ],
+  "knowledge": [
+    "knowledge/ghi-nhat-ky-san-xuat.md",
+    "knowledge/danh-gia-ocop.md",
+    "knowledge/truy-xuat-nguon-goc.md"
+  ]
+}

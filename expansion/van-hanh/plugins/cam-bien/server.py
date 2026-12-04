@@ -8,6 +8,7 @@
   and queues the event `canh_bao_cam_bien`; later readings past it add nothing until a normal reading closes it.
 * Queued events are sent at once and, while Desktiny cannot be reached, again every minute (same idempotency key,
   so a resend is never a second event). A flow starting on the event creates the incident dossier.
+* Another plugin (Truy xuất nguồn gốc) may read one device's readings over some hours, with the shared key `khoa_chia_se`.
 * Readings and closed incidents older than `luu_ngay` days are deleted every round.
 """
 
@@ -53,6 +54,7 @@ DEVICE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,39}$")
 METRIC = re.compile(r"^[a-z][a-z0-9_]{0,39}$")
 RULE = re.compile(r"^([a-z][a-z0-9_]{0,39})\s*([<>])\s*(-?\d+(?:[.,]\d+)?)$")
 SERIES = 30  # points per chart on the home block
+MOST_SHARED = 10_000  # readings in one answer to another plugin: five and a half hours at the fastest rate, days at one a minute
 
 
 def rules(spec) -> dict[str, list[tuple[str, float]]]:
@@ -206,7 +208,7 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
     def admin(request):
         devices = db.all("SELECT d.id, d.name, d.location, d.created_at, (SELECT MAX(at) FROM readings WHERE device = d.id) AS last_at, "
                          "(SELECT COUNT(*) FROM incidents WHERE device = d.id AND closed_at IS NULL) AS open FROM devices d ORDER BY d.name")  # fmt: skip
-        return {"devices": devices, "thresholds": rules(config()["nguong"]), "settings": config(), "rate": RATE,
+        return {"devices": devices, "thresholds": rules(config()["nguong"]), "rate": RATE,
                 "incidents": db.all("SELECT * FROM incidents ORDER BY id DESC LIMIT 50"),
                 "pending": db.one("SELECT COUNT(*) AS n FROM outbox WHERE error IS NULL")["n"],
                 "failed": db.all("SELECT key, error, created_at FROM outbox WHERE error IS NOT NULL ORDER BY id DESC LIMIT 20")}  # fmt: skip
@@ -234,6 +236,19 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
             raise HttpError(404, "Không có thiết bị này.", "not_found")
         db.run("UPDATE devices SET key_hash = ? WHERE id = ?", digest(key), request.params["device_id"])
         return {"ma": request.params["device_id"], "khoa": key}
+
+    @app.route("GET", "/share/so-do")
+    def shared(request):
+        """One device's readings between two moments, for another plugin holding the shared key."""
+        key = str(config().get("khoa_chia_se") or "")
+        if not key or not hmac.compare_digest(key.encode(), request.header("x-share-key").encode()):
+            raise HttpError(401, "Sai khoá chia sẻ.", "share_key_invalid")
+        q = request.query
+        rows = db.all("SELECT at, value FROM readings WHERE device = ? AND metric = ? AND at >= ? AND at <= ? ORDER BY at, id LIMIT ?",
+                      q.get("thiet_bi", ""), q.get("chi_so", ""), moment(q.get("tu")), moment(q.get("den")), MOST_SHARED + 1)  # fmt: skip
+        if len(rows) > MOST_SHARED:
+            raise HttpError(422, f"Khoảng này có hơn {MOST_SHARED} số đo; chọn khoảng ngắn hơn.", "too_many_readings")
+        return {"items": rows}
 
     @app.route("POST", "/events", signed=True)
     def events(request):

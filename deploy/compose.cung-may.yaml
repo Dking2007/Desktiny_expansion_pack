@@ -21,6 +21,8 @@ services:
   so-van-ban-den: *desktiny-network
   cam-bien: *desktiny-network
   luu-tru-lich-su: *desktiny-network
+  truy-xuat: *desktiny-network
+  lich-hen: *desktiny-network
 
 networks:
   desktiny:

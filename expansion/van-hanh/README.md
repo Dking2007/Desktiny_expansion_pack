@@ -59,6 +59,7 @@ nội dung khi trình thì bước *Khắc phục sự cố* được giao cho n
 | Sự kiện | **Cảm biến vượt ngưỡng** (`canh_bao_cam_bien`): `thiet_bi`, `ten_thiet_bi`, `vi_tri`, `chi_so`, `gia_tri`, `nguong`, `thoi_diem`, `nguoi_phu_trach`. Khoá kích hoạt trong luồng: `plugin.vn.mo-rong.cam-bien.canh_bao_cam_bien`. |
 | Lưu trữ | SQLite trong volume của plugin. Số đo và sự cố đã đóng cũ hơn `luu_ngay` ngày (mặc định 30) bị xoá mỗi phút. |
 | Khối trang chủ | Mỗi thiết bị: số đo mới nhất của từng chỉ số, ngưỡng, biểu đồ 30 số đo gần nhất (`sdk/bieu-do.js`), tô đỏ chỉ số đang vượt. |
+| Chia sẻ số đo | `GET /share/so-do?thiet_bi=…&chi_so=…&tu=…&den=…` với `X-Share-Key`: số đo của một thiết bị trong một khoảng, tối đa 10.000. Đặt ở cấu hình `khoa_chia_se`; để trống thì tắt. Plugin Truy xuất nguồn gốc (bản [Làng nghề](../lang-nghe/README.md)) đọc đường này. |
 | Trang quản trị | Đăng ký thiết bị, đổi khoá, danh sách thiết bị và sự cố gần đây, số sự kiện đang chờ gửi (tự gửi lại mỗi phút), sự kiện Desktiny từ chối. |
 
 ## Gói `vn.mo-rong.van-hanh`

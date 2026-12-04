@@ -150,7 +150,7 @@ def test_every_plugin_installs_and_its_pages_and_steps_are_offered(world, tmp_pa
     rows = {row["id"]: row for row in director.get(API + "/plugins").json()["items"]}
     assert len(rows) == len(packaged) + len(connected) and {r["state"] for r in rows.values()} == {"enabled"}
     nodes = {n["kind"] for n in director.get(API + "/plugins/nodes").json()["items"]}
-    assert {"cap_so_van_ban", "ky_so_van_ban", "chot_ky_luong", "vao_so_van_ban_den"} <= nodes
+    assert {"cap_so_van_ban", "ky_so_van_ban", "chot_ky_luong", "vao_so_van_ban_den", "kiem_lo", "cong_bo_lo"} <= nodes
     staff = as_(world, "staff")
     pages = staff.get(API + "/plugin-slots?slot=page").json()["items"]
     assert {"Chấm công", "Phiếu lương", "Sổ văn bản", "Sổ văn bản đến", "Văn bản chờ ký", "Tính hạn giải quyết"} <= {p["title"] for p in pages}
@@ -460,3 +460,102 @@ def test_a_pack_dossier_whose_flow_ends_with_a_notice_closes_once_approved(world
         drain(world, rounds=40)
     assert staff.get(f"{API}/cases/{case['id']}").json()["status"] == "approved"
     assert any(title.startswith("Đã có kết quả, mời đến nhận") for title in titles(world))
+
+
+def test_a_lot_is_checked_approved_and_opened_to_buyers_and_a_report_becomes_a_dossier(world, tmp_path):  # noqa: F811
+    """The craft village pack with its plugin: a lot still missing something stops before anybody is asked; a complete
+    one opens to buyers after both approvals; one that changed in between does not; a buyer's report starts a dossier."""
+    import base64
+    import re
+
+    world[8].plugin_allowed_hosts = "localhost"
+    trace, manifest = install_connected(world, "truy-xuat", tmp_path)
+    serve({9210: trace})
+    director = as_(world, "director")
+    files = dong_goi.pack_files("lang-nghe")
+    installed = upload(director, "/packs", "lang-nghe.zip", dong_goi.zipped(files), activate="true")
+    assert installed.status_code == 201, installed.text
+    saved = director.put(f"{API}/plugins/{manifest['id']}/settings", json={"expected_revision": 0, "values": {
+        "nguoi_ghi_nhat_ky": world[7]["staff"], "dia_chi_cong": "https://truy-xuat.vi-du.vn", "ten_don_vi": "HTX Mẫu"}})  # fmt: skip
+    assert saved.status_code == 200, saved.text
+
+    def ask(who, slot, path, body=None, **record):
+        session = as_(world, who).post(API + "/plugin-sessions", json={"plugin_id": manifest["id"], "slot": slot, **record}).json()
+        result = trace.handle("POST" if body else "GET", path, {"X-Desktiny-Session": session["token"]}, json.dumps(body or {}).encode())
+        assert result.status == 200, result.body
+        return result.data
+
+    ask("director", "admin.page", "/api/quan-tri/san-pham", {
+        "code": "GOM", "name": "Bình gốm", "producer": "HTX Mẫu", "address": "Làng Mẫu", "place_code": "X1", "standards": "TCCS 01:2026",
+        "image": base64.b64encode(b"\xff\xd8\xffanh").decode(),
+        "stages": [{"name": "Nung", "kind": "san_xuat", "required": True}, {"name": "Đóng gói", "kind": "dong_goi"}]})  # fmt: skip
+    product = ask("staff", "page", "/api/lo")["products"][0]["id"]
+    process = next(p for p in as_(world, "staff").get(API + "/processes/available").json()["items"] if p["name"] == "Công bố lô hàng")
+
+    def new_lot():
+        return ask("staff", "page", "/api/lo", {"san_pham": product})["code"]
+
+    def write(code, stage):
+        ask("staff", "page", f"/api/lo/{code}/nhat-ky", {"cong_doan": stage, "luc": "2026-01-05T08:00"})
+
+    def apply(code, key):
+        staff = as_(world, "staff")
+        case = staff.post(API + "/cases", json={"title": f"Công bố {code}", "form_id": process["form_id"], "process_id": process["id"],
+                                                "payload": {"ma_lo": code, "ket_qua_kiem": "Đạt"}}, headers={"Idempotency-Key": key})  # fmt: skip
+        assert case.status_code == 201, case.text
+        sent = staff.post(f"{API}/cases/{case.json()['id']}/submit", json={"expected_revision": case.json()["revision"]},
+                          headers={"Idempotency-Key": key + "-s"})  # fmt: skip
+        assert sent.status_code == 202, sent.text
+        drain(world, rounds=40)
+        return case.json()["id"]
+
+    def approve_by(who, case_id):
+        client = as_(world, who)
+        task = next(t for t in client.get(API + "/approval-tasks").json()["items"] if t["case_id"] == case_id)
+        decided = client.post(f"{API}/approval-tasks/{task['id']}/decisions", headers={"Idempotency-Key": f"{case_id}-{who}"},
+                              json={"expected_revision": task["revision"], "decision": "approve", "reason": ""})  # fmt: skip
+        assert decided.status_code in (200, 202), decided.text
+        drain(world, rounds=40)
+
+    def status(case_id):
+        return as_(world, "staff").get(f"{API}/cases/{case_id}").json()["status"]
+
+    def public(code):
+        return trace.handle("GET", f"/cong/api/lo/{code}")
+
+    bare = new_lot()
+    assert status(apply(bare, "lo-thieu")) == "rejected"  # nobody was asked to approve it
+    assert any(t.startswith(f"Lô {bare} chưa công bố được: ") and "“Nung” chưa ghi" in t for t in titles(world)), titles(world)
+
+    code = new_lot()
+    write(code, "Nung")
+    case_id = apply(code, "lo-du")
+    side = ask("manager", "case.side", f"/api/ho-so/{case_id}", case_id=case_id)
+    assert side["lot"]["code"] == code and side["lot"]["missing"] == []
+    approve_by("manager", case_id)
+    assert public(code).status == 404  # not before the last approval
+    approve_by("director", case_id)
+    assert status(case_id) == "approved" and public(code).data["dau_niem"]
+    assert any(public(code).data["dau_niem"] in t for t in titles(world))
+
+    changed = new_lot()
+    write(changed, "Nung")
+    case_id = apply(changed, "lo-doi")
+    approve_by("manager", case_id)
+    write(changed, "Đóng gói")  # after the check, before the last approval
+    approve_by("director", case_id)
+    assert status(case_id) == "rejected" and public(changed).status == 404
+
+    rule = next(r for r in as_(world, "director").get(API + "/automations?limit=200").json()["items"] if r["name"] == "Xử lý phản ánh sản phẩm")
+    template = json.loads(files["templates/phan-anh-san-pham.json"])
+    template["graph"]["nodes"][1]["data"]["form_id"] = rule["form_id"]
+    enable_flow(world, template["title"], template["graph"])
+    challenge = public(code).data["cau_hoi"]
+    sent = trace.handle("POST", "/cong/api/bao", {}, json.dumps({
+        "ma_lo": code, "noi_dung": "Bình bị nứt ở đáy", "cau_hoi_id": challenge["id"],
+        "tra_loi": str(sum(map(int, re.findall(r"\d+", challenge["noi_dung"]))))}).encode())  # fmt: skip
+    assert sent.status == 200, sent.body
+    drain(world, rounds=40)
+    made = next(c for c in as_(world, "director").get(API + "/cases?limit=50").json()["items"] if c["title"] == f"Phản ánh lô {code}: Bình gốm")
+    assert as_(world, "director").get(f"{API}/cases/{made['id']}").json()["payload"]["noi_dung"] == "Bình bị nứt ở đáy"
+    desktiny_plugins.use_transport(None)

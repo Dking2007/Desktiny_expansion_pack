@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors -->
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Đặt lịch hẹn</title>
+    <script>
+      document.documentElement.dataset.theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    </script>
+    <link rel="stylesheet" href="../ui/chung.css" />
+    <link rel="stylesheet" href="../ui/giao-dien.css" />
+    <link rel="stylesheet" href="cong.css" />
+    <link rel="stylesheet" href="lich-hen.css" />
+  </head>
+  <body>
+    <header class="cg-top">
+      <div class="cg-top-in">
+        <a class="cg-brand" href="dat-lich.html"><strong id="agency">Bộ phận Một cửa</strong><span>Lịch hẹn trực tuyến</span></a>
+        <nav class="cg-nav" aria-label="Trang"><a href="dat-lich.html" aria-current="page">Đặt lịch</a><a href="lich.html">Lịch của tôi</a></nav>
+      </div>
+    </header>
+    <main>
+      <div id="book">
+        <div class="cg-intro">
+          <h1>Đặt lịch hẹn</h1>
+          <p>Chọn giờ đến để được gọi trước người chưa hẹn. Đến đúng giờ và báo mã lịch hẹn tại quầy.</p>
+        </div>
+        <form id="form" novalidate>
+          <fieldset class="lh-pick"><legend>Bạn cần làm việc gì?</legend><div class="lh-services" id="services"></div></fieldset>
+          <fieldset class="lh-pick"><legend>Ngày nào?</legend><div class="lh-days" id="days"></div></fieldset>
+          <fieldset class="lh-pick"><legend id="times-title">Mấy giờ?</legend><div id="times"></div></fieldset>
+          <fieldset>
+            <legend>Người đến làm việc</legend>
+            <div class="lh-form">
+              <label class="cg-field">Họ và tên <input name="ho_ten" autocomplete="name" maxlength="120" required /></label>
+              <label class="cg-field">Số điện thoại <input name="so_dien_thoai" inputmode="tel" autocomplete="tel" maxlength="16" required /></label>
+              <label class="cg-field">Ghi chú cho cán bộ (không bắt buộc) <textarea name="ghi_chu" maxlength="500" rows="2"></textarea></label>
+              <label class="cg-field"><span id="sum"></span> <input name="tra_loi" inputmode="numeric" autocomplete="off" maxlength="3" required /></label>
+              <span class="cg-error" id="error" role="alert"></span>
+              <button type="submit" class="cg-btn">Đặt lịch</button>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+      <div id="out"></div>
+    </main>
+
+    <script type="module">
+      import { $, ask, dayOf, followScheme, h, icon, longDay } from './giay.js'
+
+      followScheme()
+      const SHORT = ['CN', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7']
+      const form = $('#form')
+      let data = null
+
+      const fail = (message) => $('#error').replaceChildren(...(message ? [icon('alert', 14), message] : []))
+      const radio = (name, value, checked, disabled, ...label) => h('label', {}, h('input', { type: 'radio', name, value, checked, disabled }), label)
+
+      function drawTimes(keep) {
+        const day = data.ngay.find((d) => d.ngay === form.elements.ngay?.value)
+        $('#times-title').textContent = day ? `Mấy giờ, ${longDay(day.ngay).toLocaleLowerCase('vi')}?` : 'Mấy giờ?'
+        const part = (title, times) => times.length
+          ? h('div', { class: 'lh-times', role: 'group', 'aria-label': title }, times.map((t) => radio('gio', t.gio, t.gio === keep && t.con > 0, !t.con, h('span', {}, t.gio), h('small', {}, t.con ? `còn ${t.con}` : 'hết chỗ'))))
+          : null
+        const times = day?.gio || []
+        $('#times').replaceChildren(...[part('Buổi sáng', times.filter((t) => t.gio < '12')), part('Buổi chiều', times.filter((t) => t.gio >= '12')),
+          times.length ? null : h('p', {}, 'Ngày này không còn giờ nào. Chọn ngày khác.')].filter(Boolean))
+      }
+
+      async function load(first) {
+        data = await ask('api/lich')
+        $('#sum').textContent = data.cau_hoi.noi_dung
+        form.elements.tra_loi.value = ''
+        const [chosen, time] = [form.elements.ngay?.value, form.elements.gio?.value]
+        const days = data.ngay.filter((d) => d.gio.length)
+        const pick = days.find((d) => d.ngay === chosen) || days.find((d) => d.gio.some((t) => t.con))
+        if (first) {
+          $('#agency').textContent = data.co_quan
+          $('#services').replaceChildren(...data.dich_vu.map((s) => radio('dich_vu', s, false, false, s)))
+        }
+        $('#days').replaceChildren(...days.map((d) => {
+          const date = dayOf(d.ngay)
+          return radio('ngay', d.ngay, d === pick, !d.gio.some((t) => t.con), h('small', {}, SHORT[date.getDay()]), h('b', {}, date.getDate()), h('small', {}, `Tháng ${date.getMonth() + 1}`))
+        }))
+        if (!days.length) form.replaceWith(h('p', { class: 'gd-note tone-warn' }, icon('alert', 15), 'Cơ quan chưa mở lịch hẹn. Mời bạn đến trực tiếp trong giờ làm việc.'))
+        else drawTimes(time)
+      }
+
+      /** A calendar file, made here: the booking never goes to another service. */
+      function calendarFile(booked) {
+        const start = `${booked.ngay.replaceAll('-', '')}T${booked.gio.replace(':', '')}00`
+        const [hour, minute] = booked.gio.split(':').map(Number)
+        const until = hour * 60 + minute + data.phut
+        const end = `${booked.ngay.replaceAll('-', '')}T${String(Math.floor(until / 60)).padStart(2, '0')}${String(until % 60).padStart(2, '0')}00`
+        const clean = (text) => text.replace(/[\;,]/g, '\\$&').replace(/\r?\n/g, '\\n')
+        const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Desktiny Expansion Pack//Lich hen//VI', 'BEGIN:VTIMEZONE', 'TZID:Asia/Ho_Chi_Minh', 'BEGIN:STANDARD',
+          'DTSTART:19700101T000000', 'TZOFFSETFROM:+0700', 'TZOFFSETTO:+0700', 'END:STANDARD', 'END:VTIMEZONE', 'BEGIN:VEVENT', `UID:${booked.ma}@lich-hen`,
+          `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART;TZID=Asia/Ho_Chi_Minh:${start}`, `DTEND;TZID=Asia/Ho_Chi_Minh:${end}`,
+          `SUMMARY:${clean(booked.dich_vu)}`, `LOCATION:${clean(booked.co_quan)}`, `DESCRIPTION:Mã lịch hẹn ${booked.ma}`, 'END:VEVENT', 'END:VCALENDAR']
+        return URL.createObjectURL(new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar' }))
+      }
+
+      function slip(booked) {
+        return h('article', { class: 'lh-slip', 'aria-labelledby': 'slip-title' },
+          h('h1', { id: 'slip-title', tabindex: '-1' }, 'Đã đặt lịch'),
+          h('p', { class: 'lh-when' }, booked.gio), h('p', {}, h('strong', {}, longDay(booked.ngay))),
+          h('dl', {}, h('dt', {}, 'Nơi đến'), h('dd', {}, booked.co_quan), h('dt', {}, 'Việc'), h('dd', {}, booked.dich_vu),
+            h('dt', {}, 'Mã lịch hẹn'), h('dd', { class: 'cg-code' }, booked.ma), h('dt', {}, 'Mã bí mật'), h('dd', { class: 'cg-code' }, booked.ma_bi_mat)),
+          h('p', { class: 'gd-note' }, icon('lock', 15), 'Chụp lại trang này. Hai mã trên dùng để xem lượt, huỷ hẹn và chấm điểm; chỉ hiện một lần.'),
+          h('div', { class: 'lh-actions cg-noprint' },
+            h('a', { class: 'cg-btn', href: calendarFile(booked), download: `${booked.ma}.ics` }, 'Thêm vào lịch điện thoại'),
+            h('button', { type: 'button', class: 'cg-btn ghost', onclick: () => window.print() }, 'In phiếu hẹn'),
+            h('a', { class: 'cg-btn ghost', href: `lich.html?ma=${booked.ma}` }, 'Xem lịch của tôi')))
+      }
+
+      form.addEventListener('change', (event) => event.target.name === 'ngay' && drawTimes())
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault()
+        const body = Object.fromEntries(new FormData(form))
+        const missing = [['dich_vu', 'Chọn việc cần làm.'], ['ngay', 'Chọn ngày.'], ['gio', 'Chọn giờ.'], ['ho_ten', 'Nhập họ và tên.'], ['so_dien_thoai', 'Nhập số điện thoại.'], ['tra_loi', 'Trả lời câu tính ở cuối.']]
+          .find(([name]) => !String(body[name] || '').trim())
+        if (missing) {
+          fail(missing[1])
+          const field = form.elements[missing[0]]
+          return (field?.length ? field[0] : field)?.focus()
+        }
+        fail('')
+        const button = form.querySelector('[type=submit]')
+        button.disabled = true
+        try {
+          const booked = await ask('api/dat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, cau_hoi_id: data.cau_hoi.id }) })
+          $('#book').hidden = true
+          $('#out').replaceChildren(slip(booked))
+          $('#slip-title').focus()
+        } catch (error) {
+          await load().catch(() => {}) // a new sum, and the places left now
+          fail(error.message)
+        } finally {
+          button.disabled = false
+        }
+      })
+      load(true).catch((error) => fail(error.message))
+    </script>
+  </body>
+</html>

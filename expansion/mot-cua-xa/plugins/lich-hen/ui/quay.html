@@ -1,0 +1,211 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors -->
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quầy tiếp dân</title>
+    <link rel="stylesheet" href="chung.css" />
+    <link rel="stylesheet" href="giao-dien.css" />
+    <style>
+      [hidden] {
+        display: none !important;
+      }
+      .q-now {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px 24px;
+        margin-bottom: 16px;
+        padding: 18px;
+        border: 2px solid var(--gd-accent);
+        border-radius: var(--gd-radius);
+      }
+      .q-ticket {
+        color: var(--gd-accent-ink);
+        font-family: var(--gd-display);
+        font-size: 64px;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .q-who {
+        flex: 1 1 220px;
+        min-width: 0;
+      }
+      .q-who strong {
+        font-size: 17px;
+      }
+      .q-who p {
+        margin: 2px 0 0;
+        overflow-wrap: anywhere;
+      }
+      .q-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .q-actions button {
+        min-height: 42px;
+      }
+      .q-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: 12px;
+      }
+      .q-top a {
+        color: var(--gd-accent-ink);
+      }
+      .q-num {
+        flex: none;
+        width: 44px;
+        font-family: var(--gd-display);
+        font-size: 22px;
+        font-weight: 700;
+        text-align: center;
+      }
+      .q-time {
+        flex: none;
+        width: 52px;
+        font-weight: 700;
+      }
+      .q-walk {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+        gap: 10px;
+        align-items: end;
+      }
+      .q-walk input,
+      .q-walk select {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="gd-hero">
+      <div>
+        <h1>Quầy tiếp dân</h1>
+        <p id="sum">Đang tải…</p>
+      </div>
+      <div class="q-top">
+        <label>Quầy của bạn <select id="counter"></select></label>
+        <a class="gd-ghost" id="board" target="_blank" rel="noopener">Mở bảng phòng chờ</a>
+      </div>
+    </header>
+    <p id="note"></p>
+    <div id="desk" hidden>
+      <section class="q-now" id="now" aria-live="polite"></section>
+      <div class="gd-cols">
+        <section class="gd-panel">
+          <div class="gd-panel-head"><h2>Đang chờ, theo thứ tự gọi</h2></div>
+          <div class="gd-panel-body" id="waiting"></div>
+        </section>
+        <div>
+          <section class="gd-panel">
+            <div class="gd-panel-head"><h2>Người đến không hẹn</h2></div>
+            <form class="gd-panel-body q-walk" id="walk">
+              <label>Việc <select name="dich_vu" required></select></label>
+              <label>Họ tên (nếu cần) <input name="ho_ten" maxlength="120" autocomplete="off" /></label>
+              <button type="submit">Cấp số</button>
+            </form>
+          </section>
+          <section class="gd-panel">
+            <div class="gd-panel-head"><h2>Có hẹn hôm nay, chưa đến</h2></div>
+            <div class="gd-panel-body" id="booked"></div>
+          </section>
+          <section class="gd-panel" id="missed-panel" hidden>
+            <div class="gd-panel-head"><h2>Lỡ lượt gọi</h2></div>
+            <div class="gd-panel-body" id="missed"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import { $, desktiny, h, server } from './mo-rong.js'
+      import { empty, icon } from './bieu-do.js'
+
+      let data = null
+      let timer = 0
+      let shown = '' // redrawn only when something changed: a refresh must not take the focus or close a list
+      $('#board').href = new URL('../cong/bang.html', document.baseURI).href
+
+      const minutes = (from) => Math.max(0, Math.round((new Date(data.now) - new Date(from)) / 60000))
+      const button = (text, run, quiet) => h('button', { type: 'button', class: quiet ? 'secondary' : null, onclick: run }, text)
+      const person = (v) => h('div', { class: 'gd-grow' }, h('div', { class: 'gd-title' }, v.full_name || 'Không ghi tên'),
+        h('div', { class: 'gd-sub' }, v.service, v.slot ? `, hẹn ${v.slot}` : ', không hẹn', v.status === 'waiting' ? `, chờ ${minutes(v.arrived_at)} phút` : ''))
+
+      async function act(path, body, done) {
+        try {
+          draw(await server(`/api/quay${path}`, { method: 'POST', body }))
+          if (done) desktiny.toast(done(data))
+          return true
+        } catch (error) {
+          desktiny.toast(error.message, 'error')
+          load()
+          return false
+        }
+      }
+
+      function drawNow() {
+        const at = Number($('#counter').value) || 1
+        const v = data.serving.find((x) => x.counter === at)
+        $('#now').replaceChildren(...(v
+          ? [h('span', { class: 'q-ticket' }, v.ticket),
+              h('div', { class: 'q-who' }, h('strong', {}, v.full_name || 'Không ghi tên'), h('p', {}, v.service, v.phone ? `. Điện thoại ${v.phone}` : ''), v.note ? h('p', {}, `Ghi chú: ${v.note}`) : null,
+                h('p', { class: 'gd-sub' }, `Gọi lúc ${v.called_at.slice(11, 16)}, ${v.slot ? `hẹn ${v.slot}, mã ${v.code}` : 'không hẹn'}`)),
+              h('div', { class: 'q-actions' }, button('Xong', () => act('/xong', { id: v.id })), button('Gọi không thấy', () => act('/vang', { id: v.id }), true))]
+          : [h('div', { class: 'q-who' }, h('strong', {}, `Quầy ${at} đang trống`), h('p', { class: 'gd-sub' }, data.waiting.length ? `Tiếp theo là số ${data.waiting[0].ticket}.` : 'Chưa có ai chờ.')),
+              h('div', { class: 'q-actions' }, h('button', { type: 'button', disabled: !data.waiting.length, onclick: () => act('/goi', { quay: at }) }, 'Gọi số tiếp theo'))]))
+      }
+
+      function draw(fresh) {
+        data = fresh
+        const { now, ...rest } = fresh
+        const state = JSON.stringify(rest) + now.slice(0, 16)
+        clearTimeout(timer)
+        timer = setTimeout(load, 8000)
+        if (state === shown) return
+        shown = state
+        $('#desk').hidden = false
+        $('#sum').textContent = `${data.waiting.length} người đang chờ, ${data.booked.length} người có hẹn chưa đến, ${data.done} lượt đã xong hôm nay.`
+        const at = $('#counter').value
+        $('#counter').replaceChildren(...Array.from({ length: data.counters }, (_, i) => h('option', { value: i + 1 }, `Quầy ${i + 1}`)))
+        $('#counter').value = at && Number(at) <= data.counters ? at : '1'
+        const service = $('#walk').elements.dich_vu
+        if (service.length !== data.services.length) service.replaceChildren(...data.services.map((s) => h('option', { value: s }, s)))
+        drawNow()
+        $('#waiting').replaceChildren(data.waiting.length
+          ? h('ol', { class: 'gd-list' }, data.waiting.map((v) => h('li', {}, h('span', { class: 'q-num' }, v.ticket), person(v), button('Bỏ lượt', () => act('/vang', { id: v.id }), true))))
+          : empty('Chưa có ai chờ', 'Bấm “Đã đến” khi người có hẹn tới, hoặc cấp số cho người đến không hẹn.', 'clock'))
+        $('#booked').replaceChildren(data.booked.length
+          ? h('ul', { class: 'gd-list' }, data.booked.map((v) => h('li', {}, h('span', { class: 'q-time' }, v.slot), h('div', { class: 'gd-grow' }, h('div', { class: 'gd-title' }, v.full_name), h('div', { class: 'gd-sub' }, `${v.code}, ${v.service}`)), button('Đã đến', () => act('/den', { id: v.id }, () => `Đã cấp số cho ${v.full_name}`)))))
+          : h('p', { class: 'gd-sub' }, 'Không còn ai.'))
+        $('#missed-panel').hidden = !data.missed.length
+        $('#missed').replaceChildren(h('ul', { class: 'gd-list' }, data.missed.map((v) => h('li', {}, person(v), button('Cấp số mới', () => act('/den', { id: v.id }), true)))))
+      }
+
+      async function load() {
+        try {
+          draw(await server('/api/quay'))
+          $('#note').replaceChildren()
+        } catch (error) {
+          $('#sum').textContent = ''
+          $('#note').replaceChildren(h('span', { class: 'gd-note tone-warn', role: 'alert' }, icon('alert', 15), error.message))
+          clearTimeout(timer)
+          timer = setTimeout(load, 30000)
+        }
+      }
+      $('#counter').addEventListener('change', drawNow)
+      $('#walk').addEventListener('submit', async (event) => {
+        event.preventDefault()
+        const f = event.target.elements
+        if (await act('/khach', { dich_vu: f.dich_vu.value, ho_ten: f.ho_ten.value }, (d) => `Số thứ tự ${Math.max(...d.waiting.map((v) => v.ticket))}`)) f.ho_ten.value = ''
+      })
+      load()
+    </script>
+  </body>
+</html>

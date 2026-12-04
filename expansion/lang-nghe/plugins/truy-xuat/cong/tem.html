@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors -->
+<html lang="vi" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>In tem truy xuất</title>
+    <link rel="stylesheet" href="../ui/chung.css" />
+    <link rel="stylesheet" href="../ui/giao-dien.css" />
+    <link rel="stylesheet" href="cong.css" />
+    <link rel="stylesheet" href="men-lam.css" />
+    <style>
+      :root {
+        --cg-width: 900px;
+      }
+      .tem-tools {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+      .tem-tools input {
+        width: 110px;
+      }
+      #sheet {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, 60mm);
+        gap: 4mm;
+      }
+      .tem {
+        display: grid;
+        grid-template-columns: 24mm minmax(0, 1fr);
+        gap: 1.5mm;
+        align-items: center;
+        box-sizing: border-box;
+        width: 60mm;
+        height: 32mm;
+        padding: 2mm;
+        border: 0.3mm solid #16233c;
+        border-radius: 1.5mm;
+        background: #fff;
+        color: #16233c;
+        font-size: 7.5pt;
+        line-height: 1.25;
+        break-inside: avoid;
+      }
+      .tem svg {
+        display: block;
+        width: 24mm;
+        height: 24mm;
+      }
+      .tem strong {
+        display: -webkit-box;
+        overflow: hidden;
+        margin-bottom: 1mm;
+        font-size: 8.5pt;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+      }
+      .tem span {
+        display: block;
+      }
+      .tem b {
+        font-family: var(--gd-display);
+        font-size: 8.8pt;
+        white-space: nowrap;
+      }
+      @media print {
+        @page {
+          margin: 8mm;
+        }
+        main {
+          max-width: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="cg-noprint">
+        <div class="cg-intro">
+          <h1>In tem truy xuất</h1>
+          <p>Mỗi tem 60 × 32 mm, có mã QR, mã lô và dấu niêm. In ở tỷ lệ 100% rồi quét thử một tem trước khi in cả lô.</p>
+        </div>
+        <form class="tem-tools" id="tools" hidden>
+          <label class="cg-field">Số tem <input name="so" type="number" min="1" max="500" value="24" /></label>
+          <button type="submit" class="cg-btn">In tem</button>
+        </form>
+        <p id="say" role="status"></p>
+      </div>
+      <div id="sheet"></div>
+    </main>
+    <script type="module">
+      import { $, ask, h } from './giay.js'
+
+      const code = new URLSearchParams(location.search).get('ma')?.trim().toUpperCase() || ''
+      const draw = (lot) => {
+        const count = Math.min(500, Math.max(1, Number($('#tools').elements.so.value) || 1))
+        const picture = new DOMParser().parseFromString(lot.qr, 'image/svg+xml').documentElement
+        picture.setAttribute('role', 'img')
+        picture.setAttribute('aria-label', `Mã QR mở ${lot.dia_chi}`)
+        $('#sheet').replaceChildren(...Array.from({ length: count }, () => h('div', { class: 'tem' }, document.importNode(picture, true),
+          h('div', {}, h('strong', {}, lot.san_pham.name), h('span', {}, 'Dấu niêm'), h('b', {}, lot.dau_niem), h('span', {}, `Lô ${lot.ma_lo}`), h('span', {}, 'Quét mã để xem nguồn gốc')))))
+      }
+      try {
+        const lot = await ask(`api/lo/${encodeURIComponent(code)}?tem=1`)
+        if (lot.trang_thai === 'recalled') $('#say').textContent = 'Lô này đã bị thu hồi nên không in tem nữa.'
+        else if (!lot.qr) $('#say').textContent = 'Chưa khai địa chỉ công khai nên chưa tạo được mã QR. Quản trị khai ở Plugin › Cấu hình, ô “Địa chỉ công khai của trang truy xuất”.'
+        else {
+          $('#tools').hidden = false
+          draw(lot)
+          $('#tools').addEventListener('input', () => draw(lot))
+          $('#tools').addEventListener('submit', (event) => {
+            event.preventDefault()
+            window.print()
+          })
+        }
+      } catch (error) {
+        $('#say').textContent = error.status === 404 ? 'Chỉ in được tem của lô đã công bố.' : error.message
+      }
+    </script>
+  </body>
+</html>

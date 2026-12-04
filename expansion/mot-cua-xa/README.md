@@ -7,7 +7,7 @@ SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
 
 # Bản mẫu: Một cửa cấp xã
 
-> Gói `vn.mo-rong.mot-cua-xa` **1.2.1** · **5** plugin riêng · Cần Desktiny **0.4.0** trở lên · Giấy phép Apache-2.0
+> Gói `vn.mo-rong.mot-cua-xa` **1.2.1** · **6** plugin riêng · Cần Desktiny **0.4.0** trở lên · Giấy phép Apache-2.0
 
 <p align="center">
   <img src="anh/dang-nhap.webp" alt="Trang đăng nhập của cán bộ" width="49%">
@@ -15,7 +15,8 @@ SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
 </p>
 
 Bản mở rộng mẫu cho **bộ phận một cửa của UBND cấp xã**. Bản này lo trọn đường đi của một hồ sơ thủ tục:
-- người dân nộp trực tuyến hoặc tại quầy;
+- người dân đặt lịch hẹn, nộp trực tuyến hoặc tại quầy;
+- quầy gọi số theo thứ tự, người dân theo dõi lượt trên điện thoại;
 - cán bộ đọc giấy tờ để điền sẵn hồ sơ;
 - tự tính hạn theo ngày làm việc;
 - lãnh đạo duyệt;
@@ -33,6 +34,7 @@ expansion/mot-cua-xa/
     ├── so-van-ban/           Sổ văn bản                (plugin kết nối, cổng 9203)
     ├── ky-so/                Ký số văn bản             (plugin kết nối, cổng 9204)
     ├── tiep-nhan/            Tiếp nhận trực tuyến      (plugin kết nối, cổng 9206)
+    ├── lich-hen/             Lịch hẹn và quầy tiếp dân (plugin kết nối, cổng 9211)
     ├── tinh-han/             Tính hạn theo ngày làm việc (plugin đóng gói)
     └── doc-giay-to/          Đọc giấy tờ, điền sẵn     (plugin đóng gói)
 ```
@@ -61,6 +63,11 @@ này thì nhớ kiểm tra cả bản đó.
   </tr>
   <tr>
     <td width="50%" valign="top"><a href="anh/quy-trinh.webp"><img src="anh/quy-trinh.webp" alt="Quy trình Đăng ký khai sinh trên canvas của Desktiny" width="100%"></a><br><sub>Quy trình <b>Đăng ký khai sinh</b> trên canvas của Desktiny</sub></td>
+    <td width="50%" valign="top"><a href="anh/bang-goi-so.webp"><img src="anh/bang-goi-so.webp" alt="Bảng gọi số ở phòng chờ: chỉ hiện số và quầy" width="100%"></a><br><sub><b>Bảng gọi số</b> ở phòng chờ: chỉ hiện số và quầy, không hiện họ tên</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="anh/dat-lich.webp"><img src="anh/dat-lich.webp" alt="Trang công khai Đặt lịch hẹn và phiếu hẹn trên điện thoại" width="100%"></a><br><sub>Trang công khai <b>Đặt lịch hẹn</b> và phiếu hẹn trên điện thoại</sub></td>
+    <td width="50%" valign="top"><a href="anh/quay-tiep-dan.webp"><img src="anh/quay-tiep-dan.webp" alt="Quầy tiếp dân: người đang làm việc, hàng chờ, cấp số cho người không hẹn" width="100%"></a><br><sub><b>Quầy tiếp dân</b>: người đang làm việc, hàng chờ, cấp số cho người không hẹn</sub></td>
   </tr>
 </table>
 
@@ -91,6 +98,7 @@ Biểu mẫu có sẵn các trường mà plugin dùng. Đổi mã trường th�
 | **Sổ văn bản** `so-van-ban` | kết nối | Sổ theo loại văn bản, số liên tục theo năm, không nhảy số, không trùng; số đã huỷ vẫn giữ trong sổ | Bước **Cấp số văn bản**; nút *Cấp số văn bản* trên hồ sơ (ghi số và ngày vào hồ sơ); tab *Số văn bản*; trang *Sổ văn bản* |
 | **Ký số văn bản** `ky-so` | kết nối | Ký tài liệu của hồ sơ bằng mã PIN cá nhân, gắn phiếu xác nhận (Word) có mã; trang công khai để kiểm mã | Bước chạy lâu **Ký số văn bản** (chờ người ký); trang *Văn bản chờ ký*; nút *Ký số* |
 | **Tiếp nhận trực tuyến** `tiep-nhan` | kết nối | Trang công khai để nộp yêu cầu và tra cứu tình trạng bằng mã tra cứu và mã bí mật (không cần tài khoản); nhận hồ sơ từ hệ thống ngoài bằng khoá | Sự kiện **có yêu cầu nộp trực tuyến** để luồng tạo hồ sơ; **người nộp đã gửi bổ sung** để luồng báo cán bộ; cập nhật tình trạng theo sự kiện của hồ sơ; khung trên hồ sơ |
+| **Lịch hẹn và quầy tiếp dân** `lich-hen` | kết nối | Người dân đặt giờ đến không cần tài khoản, theo dõi còn mấy lượt, huỷ hẹn, chấm điểm; cán bộ cấp số và gọi lượt; bảng gọi số đọc thành tiếng ở phòng chờ | Trang *Quầy tiếp dân*; trang quản trị (thời gian chờ, tỉ lệ vắng hẹn, điểm hài lòng); sự kiện **có lịch hẹn mới**, **người dân chấm 1 hoặc 2 điểm** |
 | **Tính hạn theo ngày làm việc** `tinh-han` | đóng gói | Tính hạn bỏ cuối tuần và ngày lễ, có tính ngày làm bù | Trang *Tính hạn giải quyết*; khung *Hạn giải quyết* trên hồ sơ |
 | **Đọc giấy tờ, điền sẵn** `doc-giay-to` | đóng gói | Đọc lớp chữ của tài liệu đã nộp (văn bản, PDF có chữ) hoặc nội dung dán vào; nhận ra họ tên, ngày sinh, số định danh, quê quán, nơi thường trú, MST, điện thoại | Nút *Đọc giấy tờ* trên hồ sơ: cán bộ xem, sửa, xác nhận rồi mới ghi vào hồ sơ |
 
@@ -121,21 +129,24 @@ Cài theo [hướng dẫn chung](../../README.md#cài-vào-desktiny), với các
 1. Đóng gói cả bản: `build.bat mot-cua-xa` (hoặc `python scripts/dong_goi.py mot-cua-xa`).
 2. **Tính hạn** và **Đọc giấy tờ** là plugin đóng gói, không cần máy chủ. Khi duyệt quyền cho Đọc giấy tờ, cấp đủ các
    trường được ghi.
-3. Ba plugin kết nối cần máy chủ plugin. Biến trong `deploy/.env`:
+3. Bốn plugin kết nối cần máy chủ plugin. Biến trong `deploy/.env`:
 
    | Plugin | Cổng | Biến |
    |---|---|---|
    | Sổ văn bản | 9203 | `SO_VAN_BAN_TOKEN`, `SO_VAN_BAN_SECRET` |
    | Ký số văn bản | 9204 | `KY_SO_TOKEN`, `KY_SO_SECRET` |
    | Tiếp nhận trực tuyến | 9206 | `TIEP_NHAN_TOKEN`, `TIEP_NHAN_SECRET`; `TIEP_NHAN_TRUST_PROXY=1` chỉ khi đặt sau reverse proxy |
+   | Lịch hẹn và quầy tiếp dân | 9211 | `LICH_HEN_TOKEN`, `LICH_HEN_SECRET`; `LICH_HEN_TRUST_PROXY=1` chỉ khi đặt sau reverse proxy |
 
 4. **Cấu hình**:
    - **Ký số**: khoá ký của cơ quan (bắt buộc, một chuỗi ngẫu nhiên dài).
    - **Sổ văn bản**: ký hiệu cơ quan.
    - **Tiếp nhận**: tên cơ quan, danh sách thủ tục, khoá cho hệ thống ngoài, số ngày giữ thông tin cá nhân sau khi hồ
      sơ kết thúc (mặc định 90; 0 là không tự xoá).
+   - **Lịch hẹn**: giờ tiếp dân, ngày nghỉ, số chỗ mỗi khung giờ, số quầy, người trực quầy (để trống thì chưa ai gọi được).
 5. **Trang công khai** cần mở ra Internet qua reverse proxy:
    - của Tiếp nhận trực tuyến (cổng 9206): `/cong/nop.html` và `/cong/tra-cuu.html`;
+   - của Lịch hẹn (cổng 9211): `/cong/dat-lich.html` và `/cong/lich.html`; bảng phòng chờ là `/cong/bang.html`;
    - trang kiểm mã ký số (cổng 9204): `/cong/xac-thuc.html`.
 
    Phần còn lại của máy chủ plugin chỉ cần Desktiny gọi tới được. Ví dụ Nginx cho cổng tiếp nhận, trên một tên miền
@@ -152,6 +163,8 @@ Cài theo [hướng dẫn chung](../../README.md#cài-vào-desktiny), với các
    location / { return 404; }
    ```
 
+   Lịch hẹn dùng cùng mẫu này trên tên miền riêng, đổi cổng thành 9211 và trang đầu thành `/cong/dat-lich.html`.
+
    Bản chạy thử thì ghi rõ trong *tên cơ quan* là bản thử, đừng nhập CCCD thật.
 
 ## Luồng gợi ý
@@ -160,6 +173,8 @@ Cài theo [hướng dẫn chung](../../README.md#cài-vào-desktiny), với các
 |---|---|---|
 | Hồ sơ từ cổng trực tuyến | Sự kiện *Tiếp nhận trực tuyến: Có yêu cầu nộp trực tuyến* | **Tạo hồ sơ** theo biểu mẫu thủ tục, với `ma_tra_cuu` = `{trigger.ma_tra_cuu}`, `ho_ten` = `{trigger.ho_ten}`… |
 | Báo có bổ sung | Sự kiện *Tiếp nhận trực tuyến: Người nộp đã gửi bổ sung* | **Gửi thông báo** cho cán bộ tiếp nhận: `Hồ sơ {trigger.ma_ho_so} có bổ sung`; cán bộ đọc ở khung *Nộp trực tuyến*, sửa rồi trình lại |
+| Giao việc chuẩn bị trước buổi hẹn | Sự kiện *Lịch hẹn: Có lịch hẹn mới* | **Gửi thông báo** cho cán bộ phụ trách: `{trigger.dich_vu}, {trigger.gio} ngày {trigger.ngay}` |
+| Xem lại buổi tiếp dân bị chấm thấp | Sự kiện *Lịch hẹn: Người dân chấm 1 hoặc 2 điểm* | **Gửi thông báo** cho lãnh đạo: `{trigger.dich_vu}: {trigger.diem} điểm. {trigger.y_kien}` |
 | Trả kết quả một cửa | Gắn vào quy trình thủ tục | Sau bước lãnh đạo: **Cấp số văn bản** (sổ `GXN`) → **Ký số văn bản** → thông báo `Số {cap_so.so_van_ban}` |
 
 ## An toàn riêng của bản này
@@ -170,6 +185,8 @@ Cài theo [hướng dẫn chung](../../README.md#cài-vào-desktiny), với các
   mỗi mã.
 - Nội dung người nộp bổ sung nằm ở máy chủ plugin, chỉ người đọc được hồ sơ mới thấy; cổng không sửa hồ sơ.
 - Thông tin cá nhân ở cổng tự xoá sau khi hồ sơ kết thúc một số ngày (mặc định 90).
+- Lịch hẹn: mỗi địa chỉ đặt tối đa 5 lần/giờ, mỗi số điện thoại tối đa 2 lịch đang chờ; nhập sai mã bí mật 10 lần/giờ thì
+  lịch đó tạm khoá tra cứu. Họ tên và số điện thoại tự xoá sau ngày hẹn (mặc định 30 ngày).
 - Sổ văn bản: người dùng chỉ thấy số của hồ sơ họ mở được và số họ tự cấp. Cả sổ chỉ xem được ở trang quản trị.
 
 ## Cần sửa trước khi dùng thật
@@ -178,6 +195,9 @@ Cài theo [hướng dẫn chung](../../README.md#cài-vào-desktiny), với các
   `Signer` trong `plugins/ky-so/server.py` bằng chữ ký từ chứng thư số của tổ chức cung cấp dịch vụ được cấp phép.
 - **Ngày lễ** (`plugins/tinh-han/ui/ngay-lam-viec.js`) và thời hạn thủ tục chỉ là mặc định. Sửa theo thông báo nghỉ lễ
   hằng năm và bộ thủ tục đang áp dụng, rồi đóng gói lại.
+- **Lịch hẹn** không gửi tin nhắn nhắc lịch (người dân tự thêm vào lịch điện thoại) và chỉ chấm điểm được cho người có
+  hẹn; người lấy số tại quầy không có mã để chấm. Câu tính và
+  giới hạn theo địa chỉ chỉ chặn máy gửi tự động đơn giản: mở ra Internet thì đặt thêm lớp chống bot ở reverse proxy.
 - **Đọc giấy tờ** chỉ đọc được lớp chữ. Với ảnh quét, cần dùng ứng dụng quét có nhận dạng chữ rồi dán nội dung vào.
   Mọi giá trị đều cần cán bộ kiểm tra trước khi ghi.
 - **Kiến thức** trong `packs/mot-cua-xa/knowledge/` là mẫu, cần đối chiếu với văn bản hiện hành.

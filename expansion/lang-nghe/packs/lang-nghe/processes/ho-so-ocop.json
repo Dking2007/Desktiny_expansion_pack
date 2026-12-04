@@ -1,0 +1,304 @@
+{
+  "name": "Chuẩn bị hồ sơ đánh giá OCOP",
+  "description": "Đơn vị tự chấm theo ba phần A, B, C của Bộ tiêu chí (Quyết định 26/2026/QĐ-TTg), người phụ trách và lãnh đạo soát, rồi nộp hồ sơ tới UBND cấp xã và ghi lại kết quả.",
+  "form": {
+    "name": "Phiếu chuẩn bị hồ sơ OCOP",
+    "description": "Điểm tự chấm theo Báo cáo tự đánh giá (Mẫu số 02). Tổng tối đa 100 điểm.",
+    "fields": [
+      {
+        "key": "ten_san_pham",
+        "label": "Tên sản phẩm",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "nhom",
+        "label": "Nhóm sản phẩm",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Thực phẩm",
+          "Đồ uống",
+          "Dược liệu và sản phẩm từ dược liệu",
+          "Hàng thủ công mỹ nghệ",
+          "Sinh vật cảnh",
+          "Dịch vụ du lịch cộng đồng, du lịch sinh thái và điểm du lịch"
+        ]
+      },
+      {
+        "key": "chu_the",
+        "label": "Chủ thể đăng ký",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "loai_chu_the",
+        "label": "Loại chủ thể",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Hợp tác xã",
+          "Tổ hợp tác",
+          "Doanh nghiệp nhỏ và vừa",
+          "Trang trại",
+          "Hộ sản xuất, hộ gia đình có đăng ký kinh doanh",
+          "Hội, hiệp hội, trung tâm điều hành (chỉ nhóm du lịch)"
+        ]
+      },
+      {
+        "key": "hinh_thuc",
+        "label": "Đăng ký",
+        "type": "select",
+        "required": true,
+        "options": [
+          "Đánh giá lần đầu",
+          "Nâng hạng",
+          "Phân hạng lại"
+        ]
+      },
+      {
+        "key": "diem_a",
+        "label": "Phần A: sản phẩm và sức mạnh cộng đồng (tối đa 40)",
+        "type": "number",
+        "required": true
+      },
+      {
+        "key": "diem_b",
+        "label": "Phần B: khả năng tiếp thị (tối đa 25)",
+        "type": "number",
+        "required": true
+      },
+      {
+        "key": "diem_c",
+        "label": "Phần C: chất lượng sản phẩm (tối đa 35)",
+        "type": "number",
+        "required": true
+      },
+      {
+        "key": "tong_diem",
+        "label": "Tổng điểm tự chấm",
+        "type": "number",
+        "required": true
+      },
+      {
+        "key": "ma_lo",
+        "label": "Mã một lô đã công bố làm minh chứng truy xuất (nếu có)",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "thay_doi",
+        "label": "Thay đổi so với lần công nhận trước (khi nâng hạng, phân hạng lại)",
+        "type": "textarea",
+        "required": false
+      }
+    ]
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "trigger",
+        "type": "trigger",
+        "label": "",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "event": "case.submitted",
+          "form_id": null,
+          "required_documents": [
+            "Phiếu đăng ký đánh giá, phân hạng (Mẫu số 01)",
+            "Báo cáo tự đánh giá (Mẫu số 02)",
+            "Tài liệu minh chứng"
+          ]
+        }
+      },
+      {
+        "id": "du_diem",
+        "type": "if",
+        "label": "Từ 50 điểm trở lên?",
+        "position": {
+          "x": 320,
+          "y": 0
+        },
+        "data": {
+          "mode": "all",
+          "conditions": [
+            {
+              "field": "form.tong_diem",
+              "operator": "gte",
+              "value": 50
+            }
+          ]
+        }
+      },
+      {
+        "id": "phu_trach",
+        "type": "approval",
+        "label": "Người phụ trách soát hồ sơ",
+        "position": {
+          "x": 680,
+          "y": 0
+        },
+        "data": {
+          "resolver": "department_manager",
+          "user_id": null,
+          "allow_return": true,
+          "allow_reject": true,
+          "due_in_days": 3,
+          "instructions": "Đối chiếu điểm từng phần với minh chứng; cộng lại tổng điểm."
+        }
+      },
+      {
+        "id": "can_nhac",
+        "type": "approval",
+        "label": "Cân nhắc khi chưa đủ điểm 3 sao",
+        "position": {
+          "x": 680,
+          "y": 260
+        },
+        "data": {
+          "resolver": "department_manager",
+          "user_id": null,
+          "allow_return": true,
+          "allow_reject": true,
+          "due_in_days": 3,
+          "instructions": "Tự chấm dưới 50 điểm, tức dưới hạng 3 sao. Duyệt nếu vẫn muốn nộp; trả lại để hoàn thiện thêm."
+        }
+      },
+      {
+        "id": "lanh_dao",
+        "type": "approval",
+        "label": "Lãnh đạo ký hồ sơ",
+        "position": {
+          "x": 1040,
+          "y": 0
+        },
+        "data": {
+          "resolver": "role",
+          "user_id": null,
+          "allow_return": true,
+          "allow_reject": true,
+          "due_in_days": 2,
+          "instructions": "",
+          "role": "director",
+          "role_scope": "organization"
+        }
+      },
+      {
+        "id": "nop",
+        "type": "input",
+        "label": "Nộp hồ sơ tới UBND cấp xã",
+        "position": {
+          "x": 1400,
+          "y": 0
+        },
+        "data": {
+          "resolver": "owner",
+          "user_id": null,
+          "user_ids": [],
+          "allow_files": true,
+          "due_in_days": 5,
+          "instructions": "Nộp hồ sơ, chuẩn bị 05 sản phẩm mẫu (trừ nhóm du lịch), rồi ghi ngày nộp.",
+          "fields": [
+            {
+              "key": "noi_nop",
+              "label": "UBND xã, phường nhận hồ sơ",
+              "type": "text",
+              "required": true,
+              "options": []
+            },
+            {
+              "key": "ngay_nop",
+              "label": "Ngày nộp",
+              "type": "date",
+              "required": true,
+              "options": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "bao_xong",
+        "type": "notify",
+        "label": "Nhắc ghi giấy chứng nhận",
+        "position": {
+          "x": 1760,
+          "y": 0
+        },
+        "data": {
+          "recipients": [
+            "owner"
+          ],
+          "title": "Đã nộp hồ sơ OCOP “{form.ten_san_pham}”. Khi có kết quả, lập hồ sơ “Ghi nhận giấy chứng nhận OCOP” để được nhắc trước ngày hết hạn"
+        }
+      },
+      {
+        "id": "xong",
+        "type": "finish",
+        "label": "Hoàn tất",
+        "position": {
+          "x": 2100,
+          "y": 0
+        },
+        "data": {
+          "result": "approved",
+          "message": ""
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "trigger->du_diem",
+        "source": "trigger",
+        "target": "du_diem",
+        "branch": null
+      },
+      {
+        "id": "du_diem:true->phu_trach",
+        "source": "du_diem",
+        "target": "phu_trach",
+        "branch": "true"
+      },
+      {
+        "id": "du_diem:false->can_nhac",
+        "source": "du_diem",
+        "target": "can_nhac",
+        "branch": "false"
+      },
+      {
+        "id": "phu_trach:approve->lanh_dao",
+        "source": "phu_trach",
+        "target": "lanh_dao",
+        "branch": "approve"
+      },
+      {
+        "id": "can_nhac:approve->lanh_dao",
+        "source": "can_nhac",
+        "target": "lanh_dao",
+        "branch": "approve"
+      },
+      {
+        "id": "lanh_dao:approve->nop",
+        "source": "lanh_dao",
+        "target": "nop",
+        "branch": "approve"
+      },
+      {
+        "id": "nop:submitted->bao_xong",
+        "source": "nop",
+        "target": "bao_xong",
+        "branch": "submitted"
+      },
+      {
+        "id": "bao_xong->xong",
+        "source": "bao_xong",
+        "target": "xong",
+        "branch": null
+      }
+    ]
+  },
+  "allowed_roles": [],
+  "required_file_count": 0
+}

@@ -11,15 +11,38 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 
 ## [Unreleased]
 
-## [1.2.1] - 2026-12-05
+## [1.3.1] - 2026-12-05
 
-**PATCH**: nút của plugin đọc rõ ở chế độ tối của Desktiny 0.8.5. *Đọc giấy tờ* 1.1.2 → 1.1.3, *Tính hạn* 1.1.3 → 1.1.4;
+**PATCH**: nút của plugin đọc rõ ở chế độ tối của Desktiny 0.8.6. *Đọc giấy tờ* 1.1.2 → 1.1.3, *Tính hạn* 1.1.3 → 1.1.4;
 gói và plugin khác không đổi. Cập nhật hai plugin ở *Quản trị › Plugin*.
 
 ### Fixed
-- `sdk/chung.css`: nút dùng chữ `--dk-on-teal` (Desktiny 0.8.5 gửi kèm theme: trắng ở chế độ sáng, sẫm ở chế độ tối)
+- `sdk/chung.css`: nút dùng chữ `--dk-on-teal` (Desktiny 0.8.6 gửi kèm theme: trắng ở chế độ sáng, sẫm ở chế độ tối)
   thay chữ trắng cố định; ở chế độ tối nền nút là màu sáng nên chữ trắng chỉ còn khoảng 2,5:1. Desktiny cũ không gửi biến
   này thì vẫn là chữ trắng như trước.
+
+## [1.3.0] - 2026-12-04
+
+**MINOR**: thêm một bản mẫu và hai plugin; các gói đã có giữ nguyên. Cài đè được 1.2.0, không cần quyền mới: thay máy chủ plugin rồi cập nhật manifest
+của Cảm biến và Tiếp nhận trực tuyến ở *Quản trị › Plugin*. Plugin mới thì cài như thường lệ, thêm biến của chúng vào `deploy/.env`.
+
+### Added
+- Bản mẫu **Làng nghề và sản phẩm OCOP** (`expansion/lang-nghe`): gói giao diện với bốn quy trình, và plugin **Truy xuất nguồn gốc lô hàng**
+  (`truy-xuat` 1.0.0, cổng 9210): nhật ký công đoạn chỉ ghi thêm và nối bằng mã băm, gắn số đo của cảm biến, chỉ công bố qua bước quy trình đã duyệt,
+  tem QR có dấu niêm, trang người mua, phản ánh, thu hồi lô, dữ liệu theo GS1 EPCIS 2.0.
+- Plugin **Lịch hẹn và quầy tiếp dân** cho bản Một cửa (`lich-hen` 1.0.0, cổng 9211): đặt lịch không cần tài khoản, cấp số và gọi lượt, bảng phòng chờ
+  có giọng đọc, theo dõi lượt trên điện thoại, chấm điểm, số liệu chờ và vắng hẹn.
+- Cảm biến thiết bị 1.1.0: cấu hình `khoa_chia_se` và đường `GET /share/so-do` để plugin khác đọc số đo; mặc định tắt.
+- `lib/mo_rong`: tạo mã QR (`qr`), câu hỏi chống máy gửi tự động và mã ngắn cho trang công khai (`cong`).
+- CI cài thử thêm vào Desktiny `v0.8.4`. Trang của plugin đóng gói (Tính hạn, Đọc giấy tờ) không mở được trên riêng bản Desktiny này; dùng 0.8.5 trở lên.
+
+### Changed
+- Tiếp nhận trực tuyến 1.2.1: dùng phần trang công khai chung (`sdk/cong.css`, `sdk/giay.js`, `mo_rong.cong`); chức năng không đổi.
+- Mọi máy chủ plugin: Desktiny chưa trả lời thì dùng tiếp cấu hình đọc được lần trước thay vì về mặc định.
+
+### Security
+- Giới hạn theo địa chỉ ở trang công khai tính cả dải IPv6 /64 là một nơi và tự quên địa chỉ cũ; trang *Nộp hồ sơ* giới hạn số lần mở.
+- JSON lồng quá sâu hoặc sai kiểu bị từ chối (400, 422) thay vì gây lỗi máy chủ.
 
 ## [1.2.0] - 2026-12-04
 

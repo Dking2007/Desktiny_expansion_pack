@@ -1,0 +1,204 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors */
+/* The public pages of Truy xuất nguồn gốc: the cobalt of the craft village pack over cong.css. */
+:root {
+  --dk-navy: #16233c;
+  --dk-muted: #55637b;
+  --dk-surface-2: #f3f6fb;
+  --dk-canvas: #eaeff6;
+  --dk-border: #d3dceb;
+  --dk-teal: #1f4e9c;
+  --dk-teal-strong: #173c7a;
+  --dk-teal-soft: #e3ecfa;
+  --dk-teal-ink: #1a4488;
+  --cg-width: 560px;
+}
+:root[data-theme='dark'] {
+  --dk-navy: #e6ecf6;
+  --dk-muted: #a2b0c6;
+  --dk-surface: #141c2b;
+  --dk-surface-2: #1b2537;
+  --dk-canvas: #0e1420;
+  --dk-border: #2b3850;
+  --dk-teal: #86b0f5;
+  --dk-teal-strong: #aecbfa;
+  --dk-teal-soft: #1c3054;
+  --dk-teal-ink: #aecbfa;
+}
+.tx-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  background: var(--gd-surface-2);
+  object-fit: cover;
+}
+.tx-name {
+  margin: 18px 0 4px;
+  font-family: var(--gd-display);
+  font-size: clamp(25px, 7.4vw, 34px);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.tx-maker {
+  margin: 0 0 20px;
+  color: var(--gd-muted);
+}
+.tx-recall {
+  margin: 0 0 18px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: #a61b1b;
+  color: #fff;
+}
+.tx-recall h2 {
+  margin: 0 0 4px;
+  color: inherit;
+  font-size: 20px;
+}
+.tx-recall p {
+  margin: 4px 0 0;
+}
+.tx-check {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 16px;
+  padding: 16px 18px;
+  border: 2px solid var(--gd-accent);
+  border-radius: 12px;
+  background: var(--gd-surface);
+}
+.tx-check p {
+  margin: 2px 0 0;
+  color: var(--gd-muted);
+  font-size: 14.5px;
+}
+.tx-check > div {
+  display: contents; /* the seal takes the whole line, the stamp sits beside the words under it */
+}
+.tx-seal {
+  grid-column: 1 / -1;
+  color: var(--gd-accent-ink);
+  font-family: var(--gd-display);
+  font-size: clamp(22px, 7vw, 29px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.tx-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 18px;
+  margin: 18px 0 0;
+}
+.tx-facts dt {
+  color: var(--gd-muted);
+}
+.tx-facts dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+main h2 {
+  margin: 34px 0 12px;
+  font-size: 20px;
+}
+.tx-journey {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tx-journey > li {
+  position: relative;
+  padding: 0 0 24px 26px;
+  border-left: 2px solid var(--gd-accent);
+  margin-left: 7px;
+}
+.tx-journey > li:last-child {
+  padding-bottom: 0;
+  border-color: transparent;
+}
+.tx-journey > li::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: -9px;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--gd-accent);
+  border-radius: 50%;
+  background: var(--gd-canvas);
+}
+.tx-journey strong {
+  display: block;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.tx-journey p {
+  margin: 2px 0 0;
+}
+.tx-where {
+  color: var(--gd-muted);
+  font-size: 14.5px;
+}
+.tx-curve {
+  margin: 12px 0 0;
+  padding: 14px 14px 10px;
+  border-radius: 12px;
+  background: var(--gd-surface);
+}
+.tx-curve svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.tx-curve path {
+  fill: none;
+  stroke: var(--gd-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tx-curve path.under {
+  fill: var(--gd-accent-soft);
+  stroke: none;
+}
+.tx-curve text {
+  fill: var(--gd-ink);
+  font: 600 12px var(--gd-font);
+}
+.tx-curve figcaption {
+  margin-top: 8px;
+  color: var(--gd-muted);
+  font-size: 14px;
+}
+.tx-story {
+  white-space: pre-line;
+}
+.tx-report {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+.tx-report > .cg-field {
+  width: 100%;
+}
+.tx-foot {
+  margin-top: 34px;
+  padding-top: 16px;
+  border-top: 1px solid var(--gd-border);
+  color: var(--gd-muted);
+  font-size: 14.5px;
+}
+.tx-foot a {
+  display: inline-block;
+  padding: 6px 0;
+}
+/* The stamp is faded ink elsewhere; here its date is small text a buyer reads. */
+.gd-seal {
+  opacity: 1;
+}
