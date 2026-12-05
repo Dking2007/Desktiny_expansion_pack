@@ -11,6 +11,10 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 
 ## [Unreleased]
 
+### Fixed
+- **Tiền lương và KPI** 1.2.2 → 1.2.3: chấm lại về đúng mức điểm đã từng ghi (90 → 70 → 90) thì hồ sơ giữ điểm ở giữa, vì lần ghi cuối trùng khoá
+  chống gửi trùng với lần đầu nên Desktiny không ghi lại.
+
 ## [1.3.2] - 2026-12-05
 
 **PATCH**: sửa lỗi gặp khi gắn lần lượt sáu bản mở rộng lên máy chủ thật, và quyền tệp trong `.zip`. Sáu plugin tăng số, gói giao diện giữ nguyên; không cần quyền mới.

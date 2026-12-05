@@ -68,6 +68,9 @@ def test_kpi_is_scored_by_someone_else_and_written_into_the_dossier(make_app, de
     scored = call(app, "POST", "/api/kpi/hs-1", {"scores": scores}, "phien-binh")
     assert scored.data == {"total": 90.0, "grade": "Hoàn thành xuất sắc", "written": ["diem_kpi", "xep_loai"]}
     assert desktiny.cases["hs-1"]["payload"] == {"diem_kpi": 90.0, "xep_loai": "Hoàn thành xuất sắc"}
+    for points in (70, 90):  # changed, then changed back: the dossier follows the last score
+        assert call(app, "POST", "/api/kpi/hs-1", {"scores": {k: points for k in scores}}, "phien-binh").status == 200
+        assert desktiny.cases["hs-1"]["payload"]["diem_kpi"] == points
     wrong = call(app, "POST", "/api/tieu-chi", {"items": [{"name": "A", "weight": 60}]}, "phien-qt")
     assert wrong.status == 422
 

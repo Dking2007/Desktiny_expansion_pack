@@ -109,6 +109,8 @@ class FakeClient:
         return {"id": "y-kien"}
 
     def write_fields(self, case_id, values, key=None):
+        if key and any(c[0] == "write_fields" and c[2] == (case_id, values) and c[3]["key"] == key for c in self.d.calls):
+            return {"case_id": case_id}  # a replay: the real Desktiny gives back the first answer and writes nothing
         self._record("write_fields", case_id, values, key=key)
         self.d.cases.setdefault(case_id, {"payload": {}})["payload"].update(values)
         return {"case_id": case_id}
