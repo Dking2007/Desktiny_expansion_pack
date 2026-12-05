@@ -89,12 +89,17 @@ Cài theo [hướng dẫn chung](../../README.md#cài-vào-desktiny), với các
    này; chưa có plugin thì Desktiny từ chối cài gói.
 3. Máy chủ plugin: cổng **9210**, biến `TRUY_XUAT_TOKEN`, `TRUY_XUAT_SECRET` trong `deploy/.env`. Cảm biến (9208) và Nhắc
    hạn (9205) chỉ cần khi dùng tới. Sao lưu volume `truy-xuat`: nhật ký và dấu niêm của tem đã in nằm ở đó.
-4. **Cấu hình** plugin: tên hiện trên trang, địa chỉ công khai (in vào mã QR, đổi sau này thì tem cũ hỏng), người được ghi
+4. **Nhắc hạn đọc giấy chứng nhận OCOP.** Plugin chỉ đọc hồ sơ của các biểu mẫu được chọn khi duyệt quyền. Đã cài Nhắc
+   hạn từ bản Nhân sự (trước khi có gói này) thì nó chưa thấy giấy chứng nhận OCOP: sau khi cài gói, vào *Quản trị ›
+   Plugin › Nhắc hạn hồ sơ* → **Quyền**, chọn thêm biểu mẫu **Giấy chứng nhận OCOP** rồi duyệt. Duyệt lại cấp token và
+   khoá ký mới: chép vào `NHAC_HAN_TOKEN`, `NHAC_HAN_SECRET` trong `deploy/.env` rồi khởi động lại máy chủ Nhắc hạn. Cài
+   Nhắc hạn lần đầu sau gói thì chọn biểu mẫu này ngay khi duyệt.
+5. **Cấu hình** plugin: tên hiện trên trang, địa chỉ công khai (in vào mã QR, đổi sau này thì tem cũ hỏng), người được ghi
    nhật ký.
-5. Muốn gắn số đo: đặt cùng một *khoá chia sẻ số đo* (chuỗi ngẫu nhiên dài) ở plugin Cảm biến và plugin này, khai địa chỉ
+6. Muốn gắn số đo: đặt cùng một *khoá chia sẻ số đo* (chuỗi ngẫu nhiên dài) ở plugin Cảm biến và plugin này, khai địa chỉ
    máy chủ Cảm biến. Khoá này chỉ đọc được số đo.
-6. *Quản trị › Plugin › Truy xuất nguồn gốc* → **Thêm sản phẩm**.
-7. Muốn phản ánh thành hồ sơ: *Quy trình nghiệp vụ* → tạo luồng từ mẫu **Người mua phản ánh → hồ sơ xử lý**, chọn biểu mẫu
+7. *Quản trị › Plugin › Truy xuất nguồn gốc* → **Thêm sản phẩm**.
+8. Muốn phản ánh thành hồ sơ: *Quy trình nghiệp vụ* → tạo luồng từ mẫu **Người mua phản ánh → hồ sơ xử lý**, chọn biểu mẫu
    *Phiếu phản ánh sản phẩm* ở bước Tạo hồ sơ rồi bật.
 
 Trang công khai cần một tên miền riêng có HTTPS. Ví dụ Nginx, chạy máy chủ plugin với `TRUY_XUAT_TRUST_PROXY=1` và chặn

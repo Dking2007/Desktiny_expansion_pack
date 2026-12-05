@@ -11,6 +11,10 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 
 ## [Unreleased]
 
+### Docs
+- Làng nghề: README thêm bước cấp cho **Nhắc hạn** quyền đọc biểu mẫu *Giấy chứng nhận OCOP*. Cài Làng nghề sau bản Nhân sự thì Nhắc hạn
+  không theo dõi giấy chứng nhận OCOP cho tới khi quản trị viên chọn thêm biểu mẫu này (gặp khi thử 1.3.2 trên máy chủ thật).
+
 ### Fixed
 - **Tiền lương và KPI** 1.2.2 → 1.2.3: chấm lại về đúng mức điểm đã từng ghi (90 → 70 → 90) thì hồ sơ giữ điểm ở giữa, vì lần ghi cuối trùng khoá
   chống gửi trùng với lần đầu nên Desktiny không ghi lại.
