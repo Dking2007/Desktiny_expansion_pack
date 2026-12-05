@@ -137,6 +137,13 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
   Một cửa và Nhân sự hai chiều, mỗi chiều một hồ sơ qua trình duyệt 14/14 bước
   ([biên bản](https://github.com/Dking2007/DXOS_Desktiny/blob/main/docs/nghiem-thu.md)). Ba plugin kết nối Cảm biến, Truy xuất, Lịch hẹn chạy thật trên stack 0.8.5
   trước khi phát hành 1.3.0. **Chưa kiểm** lượt này trên máy chạy thật: các plugin kết nối còn lại.
+- **Đã kiểm 05/12, lần 2 (tag `v1.3.3` `2f8c67d`, bản nộp, từ `git archive` và tệp phát hành, Mai1174; Ubuntu 22.04, Python 3.13 trong container, Node 22):**
+  `desktiny-expansion-pack-1.3.3.tar.gz`: `sha256sum -c SHA256SUMS` đạt, nội dung trùng tag; `ruff check .` sạch; `pytest -q tests --ignore=tests/desktiny`
+  **136 đạt**; `node --test` **8/8**; `scripts/dong_goi.py` đóng **24** tệp; `kiem_phien_ban.py --tag v1.3.3 --since v1.3.2`: 18 gói và plugin đúng dạng;
+  `reuse lint` **271/271**; CI và workflow phát hành trên commit của tag xanh. Cài vào Core `v1.0.1` từ tệp phát hành: gói giao diện Một cửa và
+  plugin đóng gói qua trình duyệt, đổi gói Một cửa và Nhân sự hai chiều, Core giữ nguyên 14 container
+  ([kết quả](https://github.com/Dking2007/DXOS_Desktiny/pull/150#issuecomment-7431673237)). **Chưa kiểm** lượt này trên máy chạy thật: các plugin
+  kết nối (CI `cai-vao-desktiny` cài thử vào `v1.0.1`); sửa chấm lại KPI của Tiền lương và KPI 1.2.3 đã chạy qua trình duyệt khi làm #50.
 - **Đã kiểm 05/12, lần 2 (tag `v1.3.1` `e0abc2d`, Raphael-Fug; Windows 11, Python 3.13.5 venv mới, Node 22.17.0, clone mới, không Docker):** `ruff check .`
   sạch; `pytest -q tests --ignore=tests/desktiny` **135 đạt**; `node --test tests/js/*.test.mjs` **8/8**; `scripts/dong_goi.py` đóng **24** tệp, kho không
   đổi; `kiem_phien_ban.py --tag v1.3.1`: 18 gói và plugin đúng dạng, nhưng console Windows mặc định vẫn lỗi `UnicodeEncodeError`, phải đặt
@@ -185,7 +192,7 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
 | Thành viên | Mục phụ trách | Lần 1 (trước 01/12) | Lần 2 (03/12, sau `v1.0.0`) |
 |---|---|---|---|
 | Dking2007 | 1 Giấy phép · 3 Phát hành · CI | Dking2007, 29/11/2026 | Dking2007, 05/12/2026 (`v1.2.0`, `v1.3.2`, `v1.3.3`) |
-| Mai1174 | 3 Đóng gói, cài vào Desktiny · gói giao diện, plugin kết nối · `requirements.txt` | Mai1174, 29/11/2026 | Mai1174, 05/12/2026 (`v1.3.1`) |
+| Mai1174 | 3 Đóng gói, cài vào Desktiny · gói giao diện, plugin kết nối · `requirements.txt` | Mai1174, 29/11/2026 | Mai1174, 05/12/2026 (`v1.3.1`, `v1.3.3`) |
 | Raphael-Fug | 2 Thành phần bên ngoài (#8) · plugin đóng gói · ảnh chụp trong README | Raphael-Fug, 29/11/2026 | Raphael-Fug, 05/12/2026 (`v1.3.1`) |
 
 Chúng tôi đã tự rà soát và khai báo trung thực theo thể lệ OLP PMNM 2026.
