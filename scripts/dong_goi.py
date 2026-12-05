@@ -411,11 +411,19 @@ def ask() -> list[str]:
 # ---- Build -------------------------------------------------------------------------------------------
 
 
+def step_plugins(name: str) -> list[str]:
+    """Plugins whose steps the pack's own processes use: Desktiny refuses the pack until they are installed."""
+    used = set()
+    for path in (ROOT / "expansion" / name).glob("packs/*/processes/*.json"):
+        used |= {node["data"]["plugin_id"].rsplit(".", 1)[-1] for node in read_json(path)["graph"]["nodes"] if node["type"] == "plugin_action"}
+    return sorted(used)
+
+
 def guide(built: list[tuple[str, str, str]], host: str | None, services: list[str]) -> str:
     """HUONG-DAN-CAI.txt: each file and where it goes, in the order to install them."""
     lines = ["BỘ MỞ RỘNG DESKTINY — CÁC TỆP CẦN CÀI", "=" * 40, "",
              "Cần Desktiny 0.4.0 trở lên (API plugin bản 2, cài plugin bằng tệp .zip).", "",
-             "Mỗi thư mục là một bản mở rộng. Cài gói giao diện trước, rồi plugin:",
+             "Mỗi thư mục là một bản mở rộng. Cài gói giao diện trước, rồi plugin (bản nào ngược lại thì có ghi):",
              "  goi-*.zip     Quản trị › Gói giao diện › Tải gói lên (.zip) → xem trước → cài → Dùng giao diện này",
              "  plugin-*.zip  Quản trị › Plugin › Cài plugin → chọn tệp .zip → Duyệt quyền", ""]  # fmt: skip
     for directory in [*expansions(), SERVER_DIR]:
@@ -427,6 +435,8 @@ def guide(built: list[tuple[str, str, str]], host: str | None, services: list[st
                       "   docker compose -f deploy/compose.yaml --env-file deploy/.env up -d --build " + " ".join(services)]  # fmt: skip
         else:
             lines.append(f"BẢN MỞ RỘNG: {directory}")
+            if first := step_plugins(directory):
+                lines.append(f"   Cài và bật plugin {', '.join(first)} TRƯỚC gói: quy trình trong gói dùng bước của plugin này.")
         lines += [f"   - {path}   [{kind}] {note}".rstrip() for path, kind, note in rows]
         lines.append("")
     if services:

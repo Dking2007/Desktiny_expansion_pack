@@ -531,7 +531,7 @@
           preview.textContent = value > 0 ? money(data.base_salary * value + (Number(form.allowance.value) || 0)) : '—'
         }
         form.addEventListener('input', refresh)
-        const submit = h('button', { type: 'submit' }, 'Lưu bậc lương')
+        const submit = h('button', { type: 'submit', form: 'grade-form' }, 'Lưu bậc lương') // sits outside the form
         form.addEventListener('submit', (event) => {
           event.preventDefault()
           act(submit, 'Đang lưu…', async () => {
@@ -597,7 +597,7 @@
               grade ? chip(grade.code, 'accent') : chip('Chưa có hồ sơ', 'muted')))
           }) : [h('li', {}, empty('Không thấy ai', personSearch ? 'Thử tìm tên khác.' : 'Danh bạ chưa có người nào.', 'users'))]))
         }
-        const form = h('form', { class: 'qt-form' },
+        const form = h('form', { class: 'qt-form', id: 'profile-form' },
           h('label', {}, 'Bậc lương', h('select', { name: 'grade_id', required: true }, data.grades.map((g) => h('option', { value: g.id }, `${g.code} — ${g.name}`)))),
           h('label', {}, 'Phụ cấp riêng (đồng)', h('input', { name: 'extra_allowance', type: 'number', min: 0, step: 1000, value: 0 })),
           h('label', {}, 'Người phụ thuộc', h('input', { name: 'dependents', type: 'number', min: 0, step: 1, value: 0 })),
@@ -605,7 +605,7 @@
         const preview = h('strong', {}, '—')
         const estimate = () => { preview.textContent = money(fullPay(gradeById(Number(form.grade_id.value)), form.extra_allowance.value)) }
         form.addEventListener('input', estimate)
-        const submit = h('button', { type: 'submit' }, 'Lưu hồ sơ lương')
+        const submit = h('button', { type: 'submit', form: 'profile-form' }, 'Lưu hồ sơ lương') // sits outside the form
         form.addEventListener('submit', (event) => {
           event.preventDefault()
           const picked = everyone.filter((u) => chosen.has(u.id)).map((u) => ({ id: u.id, display_name: u.display_name }))

@@ -57,6 +57,7 @@ class FakeClient:
         self.d, self.token = desktiny, token
 
     def _record(self, name, *args, **kwargs):
+        (kwargs.get("key") or "").encode("latin-1")  # sent as the Idempotency-Key header: Vietnamese letters fail there
         self.d.calls.append((name, self.token, args, kwargs))
 
     def me(self):

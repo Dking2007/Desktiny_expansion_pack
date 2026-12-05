@@ -21,6 +21,7 @@ sys.path.insert(0, str(HERE.parents[3] / "lib"))
 from desktiny_plugin import Client, PluginError  # noqa: E402
 from mo_rong import App, Response, Settings, Store  # noqa: E402
 from mo_rong.vn import parse_date  # noqa: E402
+from mo_rong.vn import today as vn_today  # noqa: E402
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS watched (
@@ -41,7 +42,7 @@ def thresholds(spec) -> list[int]:
     return values or [30, 7, 1, 0]
 
 
-def build(settings: Settings | None = None, store: Store | None = None, today=date.today) -> App:
+def build(settings: Settings | None = None, store: Store | None = None, today=vn_today) -> App:
     app = App("nhac-han", HERE, settings)
     db = store or Store(app.settings.data_dir / "nhac-han.sqlite3", SCHEMA)
     app.store = db

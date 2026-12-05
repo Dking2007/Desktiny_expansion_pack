@@ -11,9 +11,28 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-05
+
+**PATCH**: sửa lỗi gặp khi gắn lần lượt sáu bản mở rộng lên máy chủ thật, và quyền tệp trong `.zip`. Sáu plugin tăng số, gói giao diện giữ nguyên; không cần quyền mới.
+
 ### Fixed
 - Tệp trong các `.zip` đóng ra có quyền `0644` thay vì `0600`. Trước đây giải nén `may-chu-plugin-*.zip` trên Linux rồi dựng image thì mọi máy chủ
   plugin dừng với `Permission denied`. Với bản 1.3.1 trở về trước: chạy `chmod -R a+rX lib sdk expansion` trước khi dựng, hoặc dùng `make up` từ mã nguồn.
+
+- **Tiền lương và KPI** 1.2.1 → 1.2.2:
+  - Nút *Lưu bậc lương* và *Lưu hồ sơ lương* bấm không có tác dụng (nút nằm ngoài biểu mẫu), nên không khai được lương trên giao diện.
+  - Ghi điểm KPI luôn báo “Dữ liệu gửi lên không hợp lệ”: khoá chống gửi trùng chứa chữ có dấu, không gửi được trong tiêu đề HTTP.
+- **Chấm công GPS** 1.1.0 → 1.1.1: *Xuất CSV* gọi sai địa chỉ khi máy chủ plugin nằm sau một tiền tố đường dẫn (`https://máy-chủ/cham-cong/`).
+- **Tiếp nhận trực tuyến** 1.2.1 → 1.2.2: địa chỉ trang nộp hồ sơ hiện ở trang quản trị thiếu tiền tố đó.
+- Ngày tính theo giờ Việt Nam, không theo UTC. Trước đây từ 0 giờ đến 7 giờ sáng thì lệch một ngày:
+  - **Tính hạn** 1.1.4 → 1.1.5: khung *Hạn giải quyết* ghi ngày nhận là hôm trước, hồ sơ làm trong ngày báo quá hạn ngay khi lập.
+  - **Nhắc hạn** 1.1.1 → 1.1.2: số ngày còn lại dư một ngày.
+  - **Cảm biến thiết bị** 1.1.0 → 1.1.1: *Thời điểm đo* trong phiếu sự cố ghi theo `+07:00`.
+- `HUONG-DAN-CAI.txt` ghi rõ bản Làng nghề phải cài plugin Truy xuất nguồn gốc trước gói (Desktiny từ chối gói nếu làm ngược lại).
+- README bản Một cửa: luồng tạo hồ sơ từ cổng trực tuyến cần một biểu mẫu tiếp nhận riêng. Biểu mẫu thủ tục bắt buộc những trường cổng không hỏi nên
+  luồng dừng và không tạo hồ sơ.
+
+Cập nhật: dựng lại máy chủ plugin rồi cập nhật sáu plugin trên ở *Quản trị › Plugin*; không cần quyền mới.
 
 ## [1.3.1] - 2026-12-05
 
@@ -196,7 +215,10 @@ Tương thích bên dưới).
   kèm lý do, khi chạy với 0.4.0.
 - Desktiny 0.5.0: chạy đủ mọi ca. CI cài thật vào cả hai bản (`v0.4.0`, `v0.5.0`); SDK Python lấy từ tag `v0.5.0`.
 
-[Unreleased]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.3.2...HEAD
+[1.3.2]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.3.1...v1.3.2
+[1.3.1]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.3.0...v1.3.1
+[1.3.0]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.4...v1.2.0
 [1.1.4]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.3...v1.1.4
 [1.1.3]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.1.2...v1.1.3

@@ -611,8 +611,8 @@
       async function exportCsv() {
         try {
           const session = await desktiny.token()
-          // Same address rule as server() in mo-rong.js, but the answer is text, not JSON.
-          const url = new URL(`/api/xuat?thang=${state.month}`, document.baseURI).href.replace('/ui/', '/')
+          // Relative to this page, like server() in mo-rong.js (the server may sit behind a path prefix); the answer is text.
+          const url = new URL(`../api/xuat?thang=${state.month}`, document.baseURI).href
           const response = await fetch(url, { headers: { 'X-Desktiny-Session': session.token } })
           if (!response.ok) throw new Error((await response.json().catch(() => ({}))).message || `Lỗi ${response.status}`)
           const box = h('textarea', { class: 'qt-csv', rows: 8, readonly: true, 'aria-label': `Bảng công ${monthName(state.month)} dạng CSV` })

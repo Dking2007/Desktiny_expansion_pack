@@ -107,7 +107,7 @@
     <script type="module">
       import { $, desktiny, h } from './mo-rong.js'
       import { chip, icon, leaf, localDay, skeleton } from './bieu-do.js'
-      import { addWorkingDays, iso, parseDay, timeLimitFor, workingDaysBetween } from './ngay-lam-viec.js'
+      import { addWorkingDays, iso, timeLimitFor, workingDaysBetween } from './ngay-lam-viec.js'
 
       const WEEKDAYS = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy']
       const SEGMENTS = 30
@@ -133,9 +133,10 @@
 
       function render(dossier) {
         const today = localDay()
-        const received = iso(parseDay(dossier.created_at))
+        // Desktiny sends UTC moments: the day is the one on the viewer's clock (a dossier made at 2:00 belongs to today).
+        const received = localDay(new Date(dossier.created_at))
         const limit = timeLimitFor(`${dossier.form?.name ?? ''} ${dossier.title}`, dossier.payload)
-        const due = dossier.due_at ? iso(parseDay(dossier.due_at)) : iso(addWorkingDays(received, limit))
+        const due = dossier.due_at ? localDay(new Date(dossier.due_at)) : iso(addWorkingDays(received, limit))
         const allowed = dossier.due_at ? Math.max(0, workingDaysBetween(received, due)) : limit
         const closed = ['approved', 'rejected', 'cancelled'].includes(dossier.status)
         const left = workingDaysBetween(today, due)
