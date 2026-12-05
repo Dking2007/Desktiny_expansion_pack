@@ -35,6 +35,10 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 
 Cập nhật: dựng lại máy chủ plugin rồi cập nhật sáu plugin trên ở *Quản trị › Plugin*; không cần quyền mới.
 
+### Changed
+- Khuyên dùng với Desktiny **1.0.0** (cùng mã chạy với 0.8.6, cam kết API và định dạng gói ổn định). Job CI `cai-vao-desktiny` cài thử thêm vào
+  Desktiny `v0.8.6` và `v1.0.0`.
+
 ## [1.3.1] - 2026-12-05
 
 **PATCH**: nút của plugin đọc rõ ở chế độ tối của Desktiny 0.8.6. *Đọc giấy tờ* 1.1.2 → 1.1.3, *Tính hạn* 1.1.3 → 1.1.4;
