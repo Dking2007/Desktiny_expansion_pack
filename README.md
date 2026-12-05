@@ -472,13 +472,13 @@ Tự rà soát theo tiêu chí PoF của thể lệ, kèm rủi ro còn lại v�
 
 ## Đội
 
-Phụ trách ghi theo lịch sử commit của repo này (`git log --no-merges`).
+Phần phụ trách chính của từng thành viên, theo lịch sử commit của repo này.
 
-| GitHub | Commit | Phụ trách chính |
-|---|---|---|
-| [@Dking2007](https://github.com/Dking2007) | 36 | Plugin Cảm biến và Lưu trữ lịch sử hồ sơ, sửa lỗi phân quyền, bảo mật và độ bền của các plugin Một cửa và Nhân sự, CI cài thử vào Desktiny và kiểm phiên bản, CHANGELOG và tệp cộng đồng |
-| [@Mai1174](https://github.com/Mai1174) | 17 | Bộ khung máy chủ plugin, các plugin đầu tiên (Chấm công, Lương và KPI, Sổ văn bản, Ký số, Nhắc hạn, Tiếp nhận, Tính hạn, Đọc giấy tờ), gói Nhân sự, Một cửa và Văn thư, đóng gói và triển khai |
-| [@Raphael-Fug](https://github.com/Raphael-Fug) | 5 | Giao diện trực quan cho các plugin, chọn gói và plugin khi đóng gói, bố cục thư mục theo bản mở rộng |
+| GitHub | Phụ trách chính |
+|---|---|
+| [@Dking2007](https://github.com/Dking2007) | Plugin Cảm biến và Lưu trữ lịch sử hồ sơ, sửa lỗi phân quyền, bảo mật và độ bền của các plugin Một cửa và Nhân sự, CI cài thử vào Desktiny và kiểm phiên bản, CHANGELOG và tệp cộng đồng |
+| [@Mai1174](https://github.com/Mai1174) | Bộ khung máy chủ plugin, các plugin đầu tiên (Chấm công, Lương và KPI, Sổ văn bản, Ký số, Nhắc hạn, Tiếp nhận, Tính hạn, Đọc giấy tờ), gói Nhân sự, Một cửa và Văn thư, đóng gói và triển khai |
+| [@Raphael-Fug](https://github.com/Raphael-Fug) | Giao diện trực quan cho các plugin, chọn gói và plugin khi đóng gói, bố cục thư mục theo bản mở rộng |
 
 ## Giấy phép
 

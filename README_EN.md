@@ -419,13 +419,13 @@ Self-review against the contest's PoF criteria, with remaining risks and owners:
 
 ## Team
 
-Areas follow this repository's commit history (`git log --no-merges`).
+Each member's main areas, following this repository's commit history.
 
-| GitHub | Commits | Main areas |
-|---|---|---|
-| [@Dking2007](https://github.com/Dking2007) | 36 | Sensor and History archive plugins, permission, security and robustness fixes in the one-stop and HR plugins, CI trial install into Desktiny and version checks, CHANGELOG and community files |
-| [@Mai1174](https://github.com/Mai1174) | 17 | Plugin server kit, the first plugins (Timekeeping, Payroll and KPI, Document register, Digital signing, Reminders, Intake, Deadlines, Document reading), HR, one-stop and records packs, packaging and deployment |
-| [@Raphael-Fug](https://github.com/Raphael-Fug) | 5 | Visual interfaces for the plugins, choosing packs and plugins when packaging, per-expansion folder layout |
+| GitHub | Main areas |
+|---|---|
+| [@Dking2007](https://github.com/Dking2007) | Sensor and History archive plugins, permission, security and robustness fixes in the one-stop and HR plugins, CI trial install into Desktiny and version checks, CHANGELOG and community files |
+| [@Mai1174](https://github.com/Mai1174) | Plugin server kit, the first plugins (Timekeeping, Payroll and KPI, Document register, Digital signing, Reminders, Intake, Deadlines, Document reading), HR, one-stop and records packs, packaging and deployment |
+| [@Raphael-Fug](https://github.com/Raphael-Fug) | Visual interfaces for the plugins, choosing packs and plugins when packaging, per-expansion folder layout |
 
 ## Licence
 
