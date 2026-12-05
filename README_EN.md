@@ -41,7 +41,7 @@ Theme packs and plugins for HR, commune one-stop service, records office, craft 
 
 | Expansion Pack | Minimum Desktiny | Tested |
 |---|---|---|
-| [1.3.2](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.3.2) (5 Dec 2026) | 0.4.0, 0.8.6 recommended | As 1.3.1; fixes for six plugins found on a real server (saving pay grades, KPI scores, Vietnam time, path prefixes) and for file modes in the `.zip` files on Linux |
+| [1.3.2](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.3.2) (5 Dec 2026) | 0.4.0, 1.0.0 recommended | As 1.3.1; fixes for six plugins found on a real server (saving pay grades, KPI scores, Vietnam time, path prefixes) and for file modes in the `.zip` files on Linux |
 | [1.3.1](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.3.1) (5 Dec 2026) | 0.4.0, 0.8.6 recommended | As 1.3.0; the buttons of *Đọc giấy tờ* and *Tính hạn* read well in dark mode |
 | [1.3.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.3.0) (4 Dec 2026) | 0.4.0, 0.8.5 recommended | As 1.2.0; a sixth sample, **Craft villages and OCOP products** (lot traceability); appointments and counter queue for the One-stop sample |
 | [1.2.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.2.0) (4 Dec 2026) | 0.4.0, 0.8.5 recommended | As 1.1.4; citizen portal: the secret code is no longer in the address, personal details are erased automatically, supplements can be sent when a dossier is returned |
@@ -395,7 +395,7 @@ docs/                   build-your-own guide; images/ (banner, Desktiny logo, sc
 | `reuse lint` | Every file declares its licence | the `reuse` tool |
 
 Without `make` (Windows): `set PYTHONPATH=lib`, then `python -m pytest -q tests --ignore=tests/desktiny` and
-`node --test tests/js/*.test.mjs`. CI runs lint, tests, JS tests, packaging, and a trial install into every released Desktiny (`v0.4.0` to `v0.8.5`).
+`node --test tests/js/*.test.mjs`. CI runs lint, tests, JS tests, packaging, and a trial install into every released Desktiny (`v0.4.0` to `v1.0.0`).
 
 Run a plugin by hand:
 
