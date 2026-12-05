@@ -41,6 +41,7 @@ Gói giao diện và plugin cho nhân sự, một cửa cấp xã, văn thư, l�
 
 | Expansion Pack | Desktiny tối thiểu | Đã chạy thử |
 |---|---|---|
+| [1.3.3](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.3.3) (05/12/2026) | 0.4.0, khuyên dùng 1.0.1 | Như 1.3.2; *Tiền lương và KPI* chấm lại về mức điểm cũ thì hồ sơ cập nhật đúng; kiểm phiên bản chạy được trên console Windows |
 | [1.3.2](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.3.2) (05/12/2026) | 0.4.0, khuyên dùng 1.0.0 | Như 1.3.1; sửa lỗi của sáu plugin gặp trên máy chủ thật (lưu bậc lương, ghi điểm KPI, ngày giờ Việt Nam, địa chỉ có tiền tố) và quyền tệp trong `.zip` trên Linux |
 | [1.3.1](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.3.1) (05/12/2026) | 0.4.0, khuyên dùng 0.8.6 | Như 1.3.0; nút của *Đọc giấy tờ* và *Tính hạn* đọc rõ ở chế độ tối |
 | [1.3.0](https://github.com/Dking2007/Desktiny_expansion_pack/releases/tag/v1.3.0) (04/12/2026) | 0.4.0, khuyên dùng 0.8.5 | Như 1.2.0; bản mẫu thứ sáu **Làng nghề và sản phẩm OCOP** (truy xuất nguồn gốc lô hàng); Lịch hẹn và quầy tiếp dân cho Một cửa |
@@ -295,7 +296,7 @@ dist/
 │                       + bản sao plugin-cam-bien, plugin-nhac-han (dùng chung)
 ├── van-hanh/           goi-van-hanh-1.0.0.zip, plugin-cam-bien-1.1.1.zip
 ├── quan-tri-du-lieu/   plugin-luu-tru-lich-su-1.0.0.zip
-└── may-chu-plugin/     may-chu-plugin-1.3.2.zip   mã máy chủ 11 plugin kết nối + Dockerfile + compose.yaml
+└── may-chu-plugin/     may-chu-plugin-1.3.3.zip   mã máy chủ 11 plugin kết nối + Dockerfile + compose.yaml
 ```
 
 Plugin kết nối chỉ có manifest trong `.zip` (trang do máy chủ plugin phục vụ); plugin đóng gói có cả manifest, trang và
@@ -449,7 +450,7 @@ docs/                   hướng dẫn tự tạo bản mở rộng; images/ (ba
 
 Không có `make` (Windows): `set PYTHONPATH=lib` rồi `python -m pytest -q tests --ignore=tests/desktiny`;
 `node --test tests/js/*.test.mjs`. CI chạy lint, test, test-js, đóng gói, và cài thử vào các bản Desktiny đã phát hành
-(`v0.4.0` tới `v1.0.0`, xem `cai-vao-desktiny` trong `.github/workflows/ci.yml`).
+(`v0.4.0` tới `v1.0.1`, xem `cai-vao-desktiny` trong `.github/workflows/ci.yml`).
 
 ### Chạy thử một plugin
 

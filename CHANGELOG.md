@@ -11,13 +11,21 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 
 ## [Unreleased]
 
-### Docs
-- Làng nghề: README thêm bước cấp cho **Nhắc hạn** quyền đọc biểu mẫu *Giấy chứng nhận OCOP*. Cài Làng nghề sau bản Nhân sự thì Nhắc hạn
-  không theo dõi giấy chứng nhận OCOP cho tới khi quản trị viên chọn thêm biểu mẫu này (gặp khi thử 1.3.2 trên máy chủ thật).
+## [1.3.3] - 2026-12-05
+
+**PATCH**: một plugin sửa lỗi, gói giao diện giữ nguyên; không cần quyền mới. Khuyên dùng với Desktiny **1.0.1**.
 
 ### Fixed
 - **Tiền lương và KPI** 1.2.2 → 1.2.3: chấm lại về đúng mức điểm đã từng ghi (90 → 70 → 90) thì hồ sơ giữ điểm ở giữa, vì lần ghi cuối trùng khoá
   chống gửi trùng với lần đầu nên Desktiny không ghi lại.
+- `scripts/kiem_phien_ban.py` báo `UnicodeEncodeError` trên console Windows mặc định; nay tự ghi ra UTF-8 như `dong_goi.py`.
+
+### Changed
+- Job CI `cai-vao-desktiny` cài thử thêm vào Desktiny `v1.0.1`.
+- Làng nghề: README thêm bước cấp cho **Nhắc hạn** quyền đọc biểu mẫu *Giấy chứng nhận OCOP*. Cài Làng nghề sau bản Nhân sự thì Nhắc hạn
+  không theo dõi giấy chứng nhận OCOP cho tới khi quản trị viên chọn thêm biểu mẫu này (gặp khi thử 1.3.2 trên máy chủ thật).
+
+Cập nhật: dựng lại máy chủ plugin rồi cập nhật plugin *Tiền lương và KPI* ở *Quản trị › Plugin*.
 
 ## [1.3.2] - 2026-12-05
 
@@ -227,7 +235,8 @@ Tương thích bên dưới).
   kèm lý do, khi chạy với 0.4.0.
 - Desktiny 0.5.0: chạy đủ mọi ca. CI cài thật vào cả hai bản (`v0.4.0`, `v0.5.0`); SDK Python lấy từ tag `v0.5.0`.
 
-[Unreleased]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.3.2...HEAD
+[Unreleased]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.3.3...HEAD
+[1.3.3]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.3.2...v1.3.3
 [1.3.2]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/Dking2007/Desktiny_expansion_pack/compare/v1.2.0...v1.3.0
