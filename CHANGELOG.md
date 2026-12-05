@@ -11,6 +11,9 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 
 ## [Unreleased]
 
+### Changed
+- README: mục *Đội* bỏ cột số commit, chỉ giữ phần phụ trách chính.
+
 ## [1.3.3] - 2026-12-05
 
 **PATCH**: một plugin sửa lỗi, gói giao diện giữ nguyên; không cần quyền mới. Khuyên dùng với Desktiny **1.0.1**.
