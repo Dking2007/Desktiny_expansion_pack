@@ -37,7 +37,7 @@ def test_each_expansion_gets_its_pack_and_plugins_as_zips_with_an_install_guide(
     assert not (out / "cu.txt").exists()  # the folder is emptied first
     assert dong_goi.expansions() == ["lang-nghe", "mot-cua-xa", "nhan-su", "quan-tri-du-lieu", "van-hanh", "van-thu"]
     assert {
-        "nhan-su/goi-nhan-su-1.2.1.zip", "nhan-su/plugin-cham-cong-1.1.1.zip", "nhan-su/plugin-luong-kpi-1.2.2.zip",
+        "nhan-su/goi-nhan-su-1.2.1.zip", "nhan-su/plugin-cham-cong-1.1.1.zip", "nhan-su/plugin-luong-kpi-1.2.3.zip",
         "nhan-su/plugin-nhac-han-1.1.2.zip", "mot-cua-xa/goi-mot-cua-xa-1.2.1.zip", "mot-cua-xa/plugin-so-van-ban-1.2.1.zip",
         "mot-cua-xa/plugin-ky-so-1.2.0.zip", "mot-cua-xa/plugin-tiep-nhan-1.2.2.zip", "mot-cua-xa/plugin-tinh-han-1.1.5.zip",
         "mot-cua-xa/plugin-doc-giay-to-1.1.3.zip", "van-thu/goi-van-thu-1.1.1.zip", "van-thu/plugin-so-van-ban-den-1.1.1.zip",
