@@ -22,6 +22,7 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 - **Tiền lương và KPI** 1.2.1 → 1.2.2:
   - Nút *Lưu bậc lương* và *Lưu hồ sơ lương* bấm không có tác dụng (nút nằm ngoài biểu mẫu), nên không khai được lương trên giao diện.
   - Ghi điểm KPI luôn báo “Dữ liệu gửi lên không hợp lệ”: khoá chống gửi trùng chứa chữ có dấu, không gửi được trong tiêu đề HTTP.
+  - Chấm lại về đúng mức điểm đã từng ghi (90 → 70 → 90) thì hồ sơ giữ điểm ở giữa: lần ghi cuối trùng khoá với lần đầu nên Desktiny không ghi lại.
 - **Chấm công GPS** 1.1.0 → 1.1.1: *Xuất CSV* gọi sai địa chỉ khi máy chủ plugin nằm sau một tiền tố đường dẫn (`https://máy-chủ/cham-cong/`).
 - **Tiếp nhận trực tuyến** 1.2.1 → 1.2.2: địa chỉ trang nộp hồ sơ hiện ở trang quản trị thiếu tiền tố đó.
 - Ngày tính theo giờ Việt Nam, không theo UTC. Trước đây từ 0 giờ đến 7 giờ sáng thì lệch một ngày:
