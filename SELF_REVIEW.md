@@ -7,8 +7,8 @@ SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
 
 | | |
 |---|---|
-| Bản được rà | Lần 1: `main` (`eb59b8b`, `e63c8e8`) và bản `v1.0.0`. Lần 2: **tag phát hành cuối cùng trước khi nộp** (`v1.3.1`) |
-| Lần rà | 29/11/2026 (lần 1), **03/12/2026** (lần 2, tag cuối), 04/12/2026 (lần 2 trên `v1.2.0`), 05/12/2026 (lần 2 trên `v1.3.1`) |
+| Bản được rà | Lần 1: `main` (`eb59b8b`, `e63c8e8`) và bản `v1.0.0`. Lần 2: `v1.3.1`, rồi **bản nộp `v1.3.2`** (sửa sáu plugin và quyền tệp trong `.zip`; dùng cùng Desktiny `v1.0.0`) |
+| Lần rà | 29/11/2026 (lần 1), **03/12/2026** (lần 2, tag cuối), 04/12/2026 (lần 2 trên `v1.2.0`), 05/12/2026 (lần 2 trên `v1.3.1`, rồi bản nộp `v1.3.2`) |
 | Người rà | Mỗi mục do thành viên phụ trách chạy lại và ký ở [mục 6](#6-phân-công-rà-lại-và-ký) |
 | Cách rà lại | Kịch bản chung của nhóm: [KICH_BAN.md](https://github.com/Dking2007/DXOS_Desktiny/blob/main/docs/tu-ra-soat/KICH_BAN.md) (mục 5) và [mẫu ghi kết quả](https://github.com/Dking2007/DXOS_Desktiny/blob/main/docs/tu-ra-soat/MAU.md) |
 | Sản phẩm chính | [Desktiny](https://github.com/Dking2007/DXOS_Desktiny) (có `SELF_REVIEW.md` riêng); bản chạy trực tuyến <https://desktiny.cloud/> |
@@ -145,6 +145,12 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
   bản 1.2.1, Ký số 1.2.0, Sổ văn bản đến 1.1.1 mở được; ba plugin kết nối qua kiểm tra sức khỏe. Máy chủ plugin dựng từ `may-chu-plugin-1.3.1.zip` lúc đầu
   không chạy (`Permission denied`: `dong_goi.py` ghi quyền `0600` cho tệp trong `.zip`, giải nén bằng `root` thì người dùng của container không đọc được), chạy `chmod -R a+rX lib sdk expansion` rồi dựng lại
   thì đạt. **Chưa kiểm** lượt này: cấp số, ký số, vào sổ trên bản trực tuyến; plugin Đọc giấy tờ trên máy chạy thật.
+- **Đã kiểm 05/12, lần 2 (Dking2007, tag `v1.3.2` `8174ad6`, tệp phát hành; Windows 11 + Docker Desktop, Python 3.13):** CI trên tag và workflow
+  `release` xanh; `cai-vao-desktiny` cài vào Desktiny `v0.4.0` tới `v1.0.0` (13 bản) đạt. Tải `desktiny-expansion-pack-1.3.2.tar.gz`, `sha256sum -c
+  SHA256SUMS` đạt; giải nén so với `git archive v1.3.2`: 275 tệp, không khác; `kiem_phien_ban.py`: 18 gói và plugin đúng dạng; `dong_goi.py` đóng
+  **24** tệp từ mã nguồn trong tệp phát hành. Cài vào Desktiny `v1.0.0` dựng từ tệp phát hành của nó (`scripts/chay_that.sh`): gỡ gói Một cửa, hồ sơ
+  cũ vẫn mở được, cài gói Nhân sự và plugin Tính hạn (trang tải đủ 15 tệp), một hồ sơ qua trình duyệt 14/14 bước, 14 container của Core giữ nguyên
+  ([biên bản](https://github.com/Dking2007/DXOS_Desktiny/blob/main/docs/nghiem-thu.md)). **Chưa kiểm** lượt này: plugin kết nối trên máy chạy thật.
 
 ## 4. Rủi ro còn lại và cách xử lý
 
@@ -172,7 +178,7 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
 
 | Thành viên | Mục phụ trách | Lần 1 (trước 01/12) | Lần 2 (03/12, sau `v1.0.0`) |
 |---|---|---|---|
-| Dking2007 | 1 Giấy phép · 3 Phát hành · CI | Dking2007, 29/11/2026 | Dking2007, 04/12/2026 (`v1.2.0`) |
+| Dking2007 | 1 Giấy phép · 3 Phát hành · CI | Dking2007, 29/11/2026 | Dking2007, 05/12/2026 (`v1.2.0`, `v1.3.2`) |
 | Mai1174 | 3 Đóng gói, cài vào Desktiny · gói giao diện, plugin kết nối · `requirements.txt` | Mai1174, 29/11/2026 | Mai1174, 05/12/2026 (`v1.3.1`) |
 | Raphael-Fug | 2 Thành phần bên ngoài (#8) · plugin đóng gói · ảnh chụp trong README | Raphael-Fug, 29/11/2026 | Raphael-Fug, 05/12/2026 (`v1.3.1`) |
 
