@@ -49,6 +49,9 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
   sửa hiển thị trong SDK trang. CI chạy lại việc này ở job `may-sach`.
 - **Đã kiểm 05/12, lần 2 (tag `v1.3.1` `e0abc2d`, Raphael-Fug):** trong kho không có phông, `vendor/` hay `node_modules/`; `sdk/desktiny-plugin-sdk.js`
   trùng từng byte với Desktiny `v0.8.6`, `tests/desktiny/test_ban_chep_sdk.py` đạt; cả 24 tệp `.zip` đóng ra đều có `LICENSE` và `NOTICE`.
+- **Đã kiểm 05/12, lần 2 (tag `v1.3.3` `2f8c67d`, bản nộp, Raphael-Fug):** trong kho không có phông, `vendor/` hay `node_modules/`;
+  `sdk/desktiny-plugin-sdk.js` trùng từng byte (bỏ qua kiểu xuống dòng) với `packages/plugin-sdk/desktiny-plugin-sdk.js` của Desktiny `v1.0.1`,
+  `tests/desktiny/test_ban_chep_sdk.py` đạt; cả 24 tệp `.zip` đóng ra đều có `LICENSE` và `NOTICE`.
 - Vì sao trước `v1.1.3` giữ hai mục chép ([#8](https://github.com/Dking2007/Desktiny_expansion_pack/issues/8)): trang plugin chạy
   trong iframe `sandbox` của Desktiny (origin `null`), không tải được tệp từ Desktiny hay gói khác, nên mỗi gói, mỗi
   plugin phải tự mang SDK trang và phông trong `.zip` (`scripts/dong_goi.py` chép vào `ui/`). Đây là yêu cầu của định
@@ -148,10 +151,21 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
   sạch; `pytest -q tests --ignore=tests/desktiny` **135 đạt**; `node --test tests/js/*.test.mjs` **8/8**; `scripts/dong_goi.py` đóng **24** tệp, kho không
   đổi; `kiem_phien_ban.py --tag v1.3.1`: 18 gói và plugin đúng dạng, nhưng console Windows mặc định vẫn lỗi `UnicodeEncodeError`, phải đặt
   `PYTHONIOENCODING=utf-8`. Ảnh trong 9 README: 89 tham chiếu tới 60 tệp, **0 thiếu**; 98 link cục bộ, **0 hỏng**; link ngoài chưa kiểm.
+- **Đã kiểm 05/12, lần 2 (tag `v1.3.3` `2f8c67d`, bản nộp, Raphael-Fug; Windows 11, Python 3.13.5 venv mới, Node 22.17.0, clone mới, không Docker):**
+  `ruff check .` sạch; `pytest -q tests` **136 đạt**, 2 bỏ qua (cần `DESKTINY_DIR`; `test_cai_vao_desktiny.py` cần thêm phụ thuộc Python của Desktiny, CI
+  `cai-vao-desktiny` chạy phần này); `node --test tests/js/*.test.mjs` **8/8**; `scripts/dong_goi.py` đóng **24** tệp, kho không đổi;
+  `kiem_phien_ban.py --tag v1.3.3 --since v1.3.2`: 18 gói và plugin đúng dạng. Ảnh trong 9 README: 99 tham chiếu, **0 thiếu**; 98 link cục bộ (39 neo),
+  **0 hỏng**; link ngoài chưa kiểm.
 - **Đã kiểm 05/12 (bản trực tuyến, Desktiny `v0.8.6`, Raphael-Fug):** nâng plugin Văn thư lên bản của `v1.3.1`. Trang của Tính hạn 1.1.4 (đóng gói), Sổ văn
   bản 1.2.1, Ký số 1.2.0, Sổ văn bản đến 1.1.1 mở được; ba plugin kết nối qua kiểm tra sức khỏe. Máy chủ plugin dựng từ `may-chu-plugin-1.3.1.zip` lúc đầu
   không chạy (`Permission denied`: `dong_goi.py` ghi quyền `0600` cho tệp trong `.zip`, giải nén bằng `root` thì người dùng của container không đọc được), chạy `chmod -R a+rX lib sdk expansion` rồi dựng lại
   thì đạt. **Chưa kiểm** lượt này: cấp số, ký số, vào sổ trên bản trực tuyến; plugin Đọc giấy tờ trên máy chạy thật.
+- **Đã kiểm 05/12, lần 2 (bản trực tuyến, Raphael-Fug):** gắn lần lượt sáu bản mở rộng của `v1.3.2` (đóng từ tệp phát hành) vào Desktiny `v1.0.0` trên
+  desktiny.cloud, mỗi bản tắt trước khi gắn bản sau, rồi trả dữ liệu về bản chụp: Văn thư 21/21, Một cửa 29/29 (gồm liên kết trang nộp của Tiếp nhận và
+  ngày nhận của Tính hạn với hồ sơ lập 03:05 giờ Việt Nam), Nhân sự 25/25, Vận hành 10/10, Làng nghề 16/16, Quản trị dữ liệu 6/6. Làng nghề cài sau Nhân
+  sự thì Nhắc hạn chưa đọc biểu mẫu *Giấy chứng nhận OCOP* cho tới khi cấp thêm quyền (README sửa ở #54). Từ `v1.3.2` lên `v1.3.3` chỉ đổi plugin Tiền lương
+  và KPI; plugin đóng gói Tính hạn 1.1.5 và Đọc giấy tờ 1.1.3 không đổi. Bản trực tuyến nay chạy Tính hạn 1.1.5. **Chưa kiểm** trên máy chạy thật: sửa chấm
+  lại KPI của Tiền lương và KPI 1.2.3.
 - **Đã kiểm 05/12, lần 2 (Dking2007, tag `v1.3.2` `8174ad6`, tệp phát hành; Windows 11 + Docker Desktop, Python 3.13):** CI trên tag và workflow
   `release` xanh; `cai-vao-desktiny` cài vào Desktiny `v0.4.0` tới `v1.0.0` (13 bản) đạt. Tải `desktiny-expansion-pack-1.3.2.tar.gz`, `sha256sum -c
   SHA256SUMS` đạt; giải nén so với `git archive v1.3.2`: 275 tệp, không khác; `kiem_phien_ban.py`: 18 gói và plugin đúng dạng; `dong_goi.py` đóng
@@ -193,6 +207,6 @@ Danh sách: [THIRD_PARTY.md](THIRD_PARTY.md).
 |---|---|---|---|
 | Dking2007 | 1 Giấy phép · 3 Phát hành · CI | Dking2007, 29/11/2026 | Dking2007, 05/12/2026 (`v1.2.0`, `v1.3.2`, `v1.3.3`) |
 | Mai1174 | 3 Đóng gói, cài vào Desktiny · gói giao diện, plugin kết nối · `requirements.txt` | Mai1174, 29/11/2026 | Mai1174, 05/12/2026 (`v1.3.1`, `v1.3.3`) |
-| Raphael-Fug | 2 Thành phần bên ngoài (#8) · plugin đóng gói · ảnh chụp trong README | Raphael-Fug, 29/11/2026 | Raphael-Fug, 05/12/2026 (`v1.3.1`) |
+| Raphael-Fug | 2 Thành phần bên ngoài (#8) · plugin đóng gói · ảnh chụp trong README | Raphael-Fug, 29/11/2026 | Raphael-Fug, 05/12/2026 (`v1.3.1`, `v1.3.3`) |
 
 Chúng tôi đã tự rà soát và khai báo trung thực theo thể lệ OLP PMNM 2026.
