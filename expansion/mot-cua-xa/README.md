@@ -147,7 +147,8 @@ Cài theo [hướng dẫn chung](../../README.md#cài-vào-desktiny), với các
    - **Sổ văn bản**: ký hiệu cơ quan.
    - **Tiếp nhận**: tên cơ quan, danh sách thủ tục, khoá cho hệ thống ngoài, số ngày giữ thông tin cá nhân sau khi hồ
      sơ kết thúc (mặc định 90; 0 là không tự xoá).
-   - **Lịch hẹn**: giờ tiếp dân, ngày nghỉ, số chỗ mỗi khung giờ, số quầy, người trực quầy (để trống thì chưa ai gọi được).
+   - **Lịch hẹn**: giờ tiếp dân, ngày nghỉ, số chỗ mỗi khung giờ, số quầy. Người trực quầy chọn theo tên ở trang quản trị của
+     Lịch hẹn, mục *Người được phân công* (chưa chọn ai thì chưa ai gọi được).
 5. **Trang công khai** cần mở ra Internet qua reverse proxy:
    - của Tiếp nhận trực tuyến (cổng 9206): `/cong/nop.html` và `/cong/tra-cuu.html`;
    - của Lịch hẹn (cổng 9211): `/cong/dat-lich.html` và `/cong/lich.html`; bảng phòng chờ là `/cong/bang.html`;

@@ -26,7 +26,16 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[3] / "lib"))
 
-from mo_rong import App, HttpError, Response, Settings, Store, assignment, require_listed  # noqa: E402
+from mo_rong import (  # noqa: E402
+    App,
+    HttpError,
+    Response,
+    Settings,
+    Store,
+    assignment,
+    require_listed,
+    save_assignment,
+)
 from mo_rong.docx import MIME, one_page  # noqa: E402
 
 VN = timezone(timedelta(hours=7))
@@ -255,6 +264,11 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
     def assigned_people(request):
         """Who `nguoi_duoc_ky` lists, by name, and the directory to copy ids from."""
         return assignment(app, request, "nguoi_duoc_ky")
+
+    @app.route("POST", "/api/quan-tri/phan-cong", admin=True)
+    def pick_people(request):
+        """The admin page's pick of names; it replaces the ids typed in Cấu hình."""
+        return save_assignment(app, request, "nguoi_duoc_ky")
 
     return app
 

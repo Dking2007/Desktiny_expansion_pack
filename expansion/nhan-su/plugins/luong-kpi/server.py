@@ -26,7 +26,16 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[3] / "lib"))
 
-from mo_rong import App, HttpError, Response, Settings, Store, assignment, require_listed  # noqa: E402
+from mo_rong import (  # noqa: E402
+    App,
+    HttpError,
+    Response,
+    Settings,
+    Store,
+    assignment,
+    require_listed,
+    save_assignment,
+)
 from mo_rong.vn import month_of  # noqa: E402
 
 SCHEMA = """
@@ -399,6 +408,11 @@ def build(settings: Settings | None = None, store: Store | None = None, fetch_at
     def assigned_people(request):
         """Who `nguoi_cham_kpi` lists, by name, and the directory to copy ids from."""
         return assignment(app, request, "nguoi_cham_kpi")
+
+    @app.route("POST", "/api/quan-tri/phan-cong", admin=True)
+    def pick_people(request):
+        """The admin page's pick of names; it replaces the ids typed in Cấu hình."""
+        return save_assignment(app, request, "nguoi_cham_kpi")
 
     return app
 

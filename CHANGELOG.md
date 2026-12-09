@@ -12,6 +12,10 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 ## [Unreleased]
 
 ### Added
+- Chọn **người được phân công** theo tên: trang quản trị của Sổ văn bản 1.3.0, Ký số 1.3.0, Lịch hẹn 1.2.0, Tiền lương
+  và KPI 1.3.0, Truy xuất 1.1.0 có danh bạ để đánh dấu rồi **Lưu phân công**, thay cho gõ mã người dùng ở Cấu hình (ô cũ
+  chỉ dùng khi chưa chọn). Lựa chọn lưu ở dữ liệu của plugin (`phan-cong.json`). Tính hạn 1.1.6, Đọc giấy tờ 1.1.4 chỉ
+  đổi theo tệp dùng chung.
 - Lịch hẹn 1.1.0: khối trang chủ *Quầy hôm nay* (ba bước bắt đầu, số đang gọi, đang chờ, đã xong, nút mở quầy);
   nút **Lập hồ sơ** trên số đang phục vụ ở quầy.
 

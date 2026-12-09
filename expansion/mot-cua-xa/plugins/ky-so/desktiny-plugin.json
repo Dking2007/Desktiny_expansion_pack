@@ -2,7 +2,7 @@
   "schema": "desktiny-plugin/1",
   "id": "vn.mo-rong.ky-so",
   "name": "Ký số văn bản",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "license": "Apache-2.0",
   "authors": ["Desktiny Expansion Pack contributors"],
   "description": "Ký tài liệu của hồ sơ bằng mã PIN cá nhân và gắn phiếu xác nhận ký số (Word) vào hồ sơ, từ bước quy trình chạy lâu (chờ người ký) hoặc nút trên hồ sơ. Ai cũng kiểm được mã xác thực. Chữ ký là mô phỏng bằng khoá của cơ quan; thay bằng chứng thư số khi triển khai thật.",
@@ -34,7 +34,7 @@
     "type": "object",
     "properties": {
       "khoa_ky": { "type": "string", "title": "Khoá ký của cơ quan (chuỗi ngẫu nhiên dài)", "secret": true },
-      "nguoi_duoc_ky": { "type": "string", "title": "Người được ký khi bước không chỉ định người ký", "description": "Mã người dùng, cách nhau bằng dấu phẩy. Để trống thì chưa ai ký được (trừ bước có chỉ định người ký); người lập hồ sơ không bao giờ tự ký." }
+      "nguoi_duoc_ky": { "type": "string", "title": "Người được ký khi bước không chỉ định người ký", "description": "Nên chọn theo tên ở trang quản trị của plugin, mục “Người được phân công”; chọn ở đó thì ô này không còn dùng. Nếu gõ ở đây: mã người dùng, cách nhau bằng dấu phẩy. Để trống thì chưa ai làm được." }
     },
     "required": ["khoa_ky"]
   },

@@ -2,7 +2,7 @@
   "schema": "desktiny-plugin/1",
   "id": "vn.mo-rong.truy-xuat",
   "name": "Truy xuất nguồn gốc lô hàng",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "Apache-2.0",
   "authors": ["Desktiny Expansion Pack contributors"],
   "description": "Nhật ký sản xuất của từng lô: mỗi công đoạn một dòng nối chuỗi băm, kèm số đo từ plugin Cảm biến. Lô chỉ được công bố khi quy trình duyệt xong và đủ thông tin tối thiểu theo Thông tư 02/2024/TT-BKHCN. Người mua quét mã QR trên tem để xem hành trình, đối chiếu dấu niêm và báo sản phẩm có vấn đề; lô bị thu hồi hiện cảnh báo. Xuất EPCIS 2.0 và đường dẫn GS1 khi sản phẩm có mã GTIN thật.",
@@ -65,7 +65,7 @@
     "properties": {
       "ten_don_vi": { "type": "string", "title": "Tên hiện trên trang truy xuất", "default": "Hợp tác xã làng nghề" },
       "dia_chi_cong": { "type": "string", "title": "Địa chỉ công khai của trang truy xuất, in vào mã QR (https://…)" },
-      "nguoi_ghi_nhat_ky": { "type": "string", "title": "Người được tạo lô và ghi nhật ký", "description": "Mã người dùng, cách nhau bằng dấu phẩy. Để trống thì chưa ai ghi được." },
+      "nguoi_ghi_nhat_ky": { "type": "string", "title": "Người được tạo lô và ghi nhật ký", "description": "Nên chọn theo tên ở trang quản trị của plugin, mục “Người được phân công”; chọn ở đó thì ô này không còn dùng. Nếu gõ ở đây: mã người dùng, cách nhau bằng dấu phẩy. Để trống thì chưa ai làm được." },
       "url_cam_bien": { "type": "string", "title": "Địa chỉ máy chủ plugin Cảm biến", "description": "Để trống thì không gắn được số đo vào nhật ký." },
       "khoa_cam_bien": { "type": "string", "title": "Khoá chia sẻ số đo (như ở plugin Cảm biến)", "secret": true },
       "so_ngay_luu": { "type": "number", "title": "Số ngày giữ phản ánh của người mua (0: không tự xoá)", "default": 90 }

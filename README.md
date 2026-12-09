@@ -353,9 +353,11 @@ container, `localhost` là chính container đó, còn gateway của Desktiny ch
 Ở trang **Plugin**, mỗi plugin có nút **Cấu hình** (cài đặt theo cơ quan; ô bí mật được mã hoá). Plugin có trang
 quản trị thì mở từ nút tương ứng trên dòng plugin.
 
-Trước khi dùng, khai **người được phân công** (mã người dùng, cách nhau bằng dấu phẩy): *Sổ văn bản* → người được cấp
-số, *Ký số* → người được ký khi bước không chỉ định người ký, *Tiền lương và KPI* → người chấm KPI cuối. Để trống thì
-không ai làm được việc đó (trả lỗi “Quản trị chưa khai người được phân công”).
+Trước khi dùng, chọn **người được phân công** ở trang quản trị của plugin, mục *Người được phân công*: đánh dấu tên
+trong danh bạ rồi bấm **Lưu phân công** (cần quyền “Liệt kê danh bạ”). *Sổ văn bản* → người được cấp số, *Ký số* →
+người được ký khi bước không chỉ định người ký, *Tiền lương và KPI* → người chấm KPI cuối, *Lịch hẹn* → người trực
+quầy, *Truy xuất* → người tạo lô và ghi nhật ký. Chưa chọn ai thì không ai làm được việc đó. Ô cùng tên trong
+**Cấu hình** (mã người dùng, cách nhau bằng dấu phẩy) chỉ dùng khi chưa chọn ở trang quản trị.
 
 ## Tự tạo bản mở rộng
 

@@ -55,21 +55,40 @@ class HttpError(Exception):
         self.status, self.message, self.code = status, message, code
 
 
+PICKS = "phan-cong.json"  # who an administrator ticked on the admin page, per setting key; in the plugin's data folder
+_picks_lock = threading.Lock()
+
+
+def _picks(app: "App") -> dict:
+    try:
+        data = json.loads((app.settings.data_dir / PICKS).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def listed(app: "App", key: str) -> tuple[list[str], bool]:
+    """The user ids assigned under `key`, and whether they were picked on the admin page. A pick (even of nobody)
+    wins over the Cấu hình box, which stays as the way to assign before anyone has picked."""
+    ids = _picks(app).get(key)
+    if isinstance(ids, list):
+        return [str(i) for i in ids], True
+    return [x.strip() for x in str(app.org_settings().get(key) or "").split(",") if x.strip()], False
+
+
 def require_listed(app: "App", request: "Request", key: str):
-    """Only the user ids listed (comma separated) in setting `key` may go on. An empty list lets nobody through:
-    a fresh install stays closed until an administrator names the people, instead of open to everyone."""
-    allowed = {x.strip() for x in str(app.org_settings().get(key) or "").split(",") if x.strip()}
+    """Only the people assigned under `key` may go on. Nobody assigned lets nobody through: a fresh install stays
+    closed until an administrator names the people, instead of open to everyone."""
+    allowed, picked = listed(app, key)
     if not allowed:
-        raise HttpError(403, f"Quản trị chưa khai người được phân công việc này (cài đặt “{key}” của plugin).", "not_assigned")
+        where = "trang quản trị của plugin" if picked else "trang quản trị của plugin, mục “Người được phân công”"
+        raise HttpError(403, f"Quản trị chưa chọn người được phân công việc này ({where}).", "not_assigned")
     if request.viewer["user"]["id"] not in allowed:
         raise HttpError(403, "Bạn không được phân công làm việc này.", "forbidden")
 
 
-def assignment(app: "App", request: "Request", key: str) -> dict:
-    """For an admin page: whom setting `key` lists, by name; ids that match nobody (a login name typed instead of
-    an id); and the directory to copy ids from. The directory needs the plugin's `people.list` permission."""
-    listed = [x.strip() for x in str(app.org_settings().get(key) or "").split(",") if x.strip()]
-    people, cursor, note = [], None, ""
+def _directory(app: "App", request: "Request") -> tuple[list[dict], str]:
+    people, cursor = [], None
     try:
         client = app.as_viewer(request)
         while True:
@@ -78,18 +97,49 @@ def assignment(app: "App", request: "Request", key: str) -> dict:
                        for p in page.get("items", [])]  # fmt: skip
             cursor = page.get("next_cursor")
             if not cursor:
-                break
+                return people, ""
     except (PluginError, OSError):
-        people, note = [], "Chưa đọc được danh bạ: duyệt quyền “Liệt kê danh bạ” cho plugin ở Quản trị › Plugin."
+        return [], "Chưa đọc được danh bạ: duyệt quyền “Liệt kê danh bạ” cho plugin ở Quản trị › Plugin."
+
+
+def assignment(app: "App", request: "Request", key: str, people: list[dict] | None = None, note: str = "") -> dict:
+    """For an admin page: whom `key` assigns, by name; ids that match nobody (a login name typed in Cấu hình instead
+    of an id); and the directory to pick from. The directory needs the plugin's `people.list` permission."""
+    if people is None:
+        people, note = _directory(app, request)
+    ids, picked = listed(app, key)
     names = {p["id"]: p for p in people}
     return {
         "key": key,
-        "assigned": [names[i] for i in listed if i in names],
-        "unknown": [i for i in listed if i not in names] if people else [],
-        "listed": listed,
+        "assigned": [names[i] for i in ids if i in names],
+        "unknown": [i for i in ids if i not in names] if people else [],
+        "listed": ids,
+        "picked": picked,
         "people": people,
         "note": note,
     }
+
+
+def save_assignment(app: "App", request: "Request", key: str) -> dict:
+    """The admin page's pick: `{"ids": [...]}`, every id someone in the directory. Replaces the list for `key`."""
+    ids = request.json().get("ids")
+    if not isinstance(ids, list) or not all(isinstance(i, str) for i in ids):
+        raise HttpError(422, "Gửi danh sách mã người dùng.", "invalid")
+    people, note = _directory(app, request)
+    if note:
+        raise HttpError(409, note, "no_directory")
+    known = {p["id"] for p in people}
+    if stray := [i for i in ids if i not in known]:
+        raise HttpError(422, f"Không có trong danh bạ: {', '.join(stray)}.", "unknown_people")
+    path = app.settings.data_dir / PICKS
+    with _picks_lock:
+        data = _picks(app)
+        data[key] = list(dict.fromkeys(ids))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        draft = path.with_suffix(".tmp")
+        draft.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        os.replace(draft, path)
+    return assignment(app, request, key, people, note)
 
 
 @dataclass

@@ -35,6 +35,7 @@ from mo_rong import (  # noqa: E402
     Window,
     assignment,
     require_listed,
+    save_assignment,
 )
 from mo_rong.cong import Challenge, phone, short_code  # noqa: E402
 from mo_rong.vn import parse_date  # noqa: E402
@@ -384,6 +385,11 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
     @app.route("GET", "/api/quan-tri/phan-cong", admin=True)
     def assigned_people(request):
         return assignment(app, request, "nguoi_truc_quay")
+
+    @app.route("POST", "/api/quan-tri/phan-cong", admin=True)
+    def pick_people(request):
+        """The admin page's pick of names; it replaces the ids typed in Cấu hình."""
+        return save_assignment(app, request, "nguoi_truc_quay")
 
     app.flush, app.tidy = flush, tidy
     if app.settings.token:

@@ -57,10 +57,9 @@ export function thisMonth() {
 }
 
 /**
- * The "Người được phân công" block of an admin page: whom the plugin's setting lists (by name), entries that match
- * nobody (a login name typed instead of an id), and the directory with a copy button for each id.
- * `what` ends "chỉ những người này được …" (e.g. 'cấp số'); `field` is the setting's title in Cấu hình;
- * `action(person)` may add a button to each directory row.
+ * The "Người được phân công" block of an admin page: tick names in the directory and save; only those people may
+ * do the job. Until someone saves here, the ids typed in Cấu hình (ô `field`) still apply and are shown.
+ * `what` ends "chỉ những người này được …" (e.g. 'cấp số'); `action(person)` may add a button to each row.
  */
 export async function phanCong(element, { what, field, action } = {}) {
   element.replaceChildren(h('p', { class: 'gd-sub' }, 'Đang tải người được phân công…'))
@@ -71,41 +70,78 @@ export async function phanCong(element, { what, field, action } = {}) {
     element.replaceChildren(h('p', { class: 'gd-note tone-bad', role: 'alert' }, error.message))
     return
   }
-  const copy = async (id, button) => {
-    try {
-      await navigator.clipboard.writeText(id)
-      button.textContent = 'Đã chép mã'
-    } catch {
-      button.replaceWith(h('code', { class: 'pc-id' }, id)) // the frame may block the clipboard: show the id instead
-    }
+  const names = (list) => h('ul', { class: 'pc-list' }, list.map((p) => h('li', {}, h('strong', {}, p.display_name), p.job_title ? ` · ${p.job_title}` : '')))
+  if (data.note) {
+    // No directory: nothing to pick from. Say who is assigned (if Desktiny named them) and how to unblock.
+    element.replaceChildren(...[
+      h('h2', {}, 'Người được phân công'),
+      data.listed.length ? h('p', { class: 'gd-sub' }, `Đang phân công ${data.listed.length} người.`) : h('p', { class: 'gd-note tone-warn' }, `Chưa chọn ai: chưa ai ${what} được.`),
+      h('p', { class: 'gd-note tone-warn' }, data.note),
+    ])
+    return
   }
-  const search = h('input', { type: 'search', placeholder: 'Tìm theo tên…', 'aria-label': 'Tìm người trong danh bạ' })
-  const list = h('ul', { class: 'pc-people' })
+  const chosen = new Set(data.listed.filter((id) => data.people.some((p) => p.id === id)))
+  const search = h('input', { type: 'search', placeholder: 'Tìm theo tên hoặc chức danh…', 'aria-label': 'Tìm người trong danh bạ' })
+  const list = h('ul', { class: 'pc-people pc-pick' })
+  const count = h('strong', { class: 'pc-count' })
+  const status = h('span', { class: 'gd-sub', role: 'status', 'aria-live': 'polite' })
+  const save = h('button', { type: 'button', class: 'pc-save' }, 'Lưu phân công')
+  let saved = [...chosen].sort().join()
+  const dirty = () => [...chosen].sort().join() !== saved || (!data.picked && data.listed.length !== chosen.size)
+  const refresh = () => {
+    count.textContent = chosen.size ? `Đã chọn ${chosen.size} người` : 'Chưa chọn ai'
+    save.disabled = !dirty() && data.picked
+  }
   const draw = () => {
     const q = search.value.trim().toLocaleLowerCase('vi')
-    const shown = data.people.filter((p) => !q || p.display_name.toLocaleLowerCase('vi').includes(q)).slice(0, 60)
-    list.replaceChildren(...shown.map((p) => h('li', {},
-      h('span', {}, p.display_name, p.job_title ? h('small', {}, ` · ${p.job_title}`) : null),
-      h('span', { class: 'pc-actions' },
-        h('button', { type: 'button', class: 'gd-ghost', onclick: (event) => copy(p.id, event.currentTarget) }, 'Sao chép mã'),
-        action ? action(p) : null))))
+    const match = (p) => !q || `${p.display_name} ${p.job_title || ''}`.toLocaleLowerCase('vi').includes(q)
+    // The chosen first, so a long directory never hides who is on duty.
+    const shown = data.people.filter(match)
+      .sort((a, b) => (chosen.has(b.id) - chosen.has(a.id)) || a.display_name.localeCompare(b.display_name, 'vi'))
+      .slice(0, 80)
+    list.replaceChildren(...shown.map((p) => {
+      const box = h('input', { type: 'checkbox', checked: chosen.has(p.id), onchange: (event) => {
+        if (event.currentTarget.checked) chosen.add(p.id)
+        else chosen.delete(p.id)
+        status.textContent = ''
+        refresh()
+      } })
+      return h('li', {},
+        h('label', { class: 'pc-person' }, box, h('span', {}, p.display_name, p.job_title ? h('small', {}, ` · ${p.job_title}`) : null)),
+        action ? h('span', { class: 'pc-actions' }, action(p)) : null)
+    }))
+    if (!shown.length) list.replaceChildren(h('li', { class: 'gd-sub' }, 'Không có ai khớp.'))
   }
+  save.addEventListener('click', async () => {
+    save.disabled = true
+    status.textContent = 'Đang lưu…'
+    try {
+      data = await server('/api/quan-tri/phan-cong', { method: 'POST', body: { ids: [...chosen] } })
+      saved = [...chosen].sort().join()
+      status.textContent = chosen.size ? `Đã lưu phân công cho ${chosen.size} người.` : `Đã lưu. Chưa ai ${what} được.`
+      legacy.replaceChildren()
+    } catch (error) {
+      status.textContent = `Chưa lưu được: ${error.message}`
+    }
+    refresh()
+  })
   search.addEventListener('input', draw)
-  // replaceChildren() would write a missing part out as the word "null".
-  element.replaceChildren(...[
-    h('h2', {}, 'Người được phân công'),
-    h('p', { class: 'gd-sub' }, `Chỉ những người này được ${what}. Khai ở Quản trị › Plugin › Cấu hình, ô “${field}”: `,
-      'mã người dùng (chép ở danh bạ bên dưới), cách nhau bằng dấu phẩy. Để trống thì chưa ai làm được.'),
-    data.listed.length
-      ? h('ul', { class: 'pc-list' }, data.assigned.map((p) => h('li', {}, h('strong', {}, p.display_name), p.job_title ? ` · ${p.job_title}` : '')))
-      : h('p', { class: 'gd-note tone-warn' }, `Chưa khai ai: chưa ai ${what} được.`),
-    data.unknown.length
-      ? h('p', { class: 'gd-note tone-bad', role: 'alert' }, `Không khớp người nào: ${data.unknown.join(', ')}. `,
-        'Ô này cần mã người dùng, không phải tên đăng nhập; chép mã ở danh bạ bên dưới.')
+  const legacy = h('div', {}, ...[
+    !data.picked && data.listed.length
+      ? h('p', { class: 'gd-note' }, `Đang dùng danh sách gõ ở Cấu hình, ô “${field}”. Lưu ở đây thì danh sách này thay cho ô đó.`)
       : null,
-    data.note
-      ? h('p', { class: 'gd-note tone-warn' }, data.note)
-      : h('details', { class: 'pc-directory' }, h('summary', {}, `Danh bạ (${data.people.length} người)`), search, list),
+    data.unknown.length
+      ? h('p', { class: 'gd-note tone-bad', role: 'alert' }, `Không khớp người nào trong danh bạ: ${data.unknown.join(', ')}. Lưu lại sẽ bỏ các mục này.`)
+      : null,
   ].filter(Boolean))
+  element.replaceChildren(
+    h('h2', {}, 'Người được phân công'),
+    h('p', { class: 'gd-sub' }, `Chỉ những người được chọn mới ${what} được. Đánh dấu tên rồi bấm “Lưu phân công”.`),
+    legacy,
+    h('div', { class: 'pc-bar' }, search, count),
+    list,
+    h('div', { class: 'pc-bar' }, save, status),
+  )
   draw()
+  refresh()
 }

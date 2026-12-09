@@ -13,8 +13,9 @@ from .server import (
     assignment,
     json_response,
     require_listed,
+    save_assignment,
 )
 from .store import Store
 
 __all__ = ["App", "HttpError", "Request", "Response", "Settings", "Store", "Window", "assignment", "json_response", "qr",
-           "require_listed"]  # fmt: skip
+           "require_listed", "save_assignment"]  # fmt: skip
