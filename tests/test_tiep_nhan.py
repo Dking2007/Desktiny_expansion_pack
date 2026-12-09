@@ -4,6 +4,7 @@ import json
 import re
 import sqlite3
 from datetime import datetime, timedelta
+from pathlib import Path
 
 from conftest import call, load, signed
 
@@ -147,10 +148,10 @@ def test_a_request_is_kept_and_resent_when_desktiny_is_down(make_app, desktiny, 
     assert app.store.one("SELECT COUNT(*) AS n FROM requests")["n"] == 1
 
 def test_the_portal_root_leads_to_the_filing_page(make_app):
+    """Relative: behind a proxy that strips /tiep-nhan an absolute /cong/nop.html is a 404."""
     app = make_app("tiep-nhan")
-    for path in ("/cong", "/cong/"):
-        page = call(app, "GET", path)
-        assert page.status == 302 and page.headers["Location"] == "/cong/nop.html", path
+    assert call(app, "GET", "/cong/").headers["Location"] == "nop.html"
+    assert call(app, "GET", "/cong").headers["Location"] == "cong/nop.html"
 
 
 def test_the_codes_are_never_read_from_an_address(make_app, desktiny):
@@ -265,3 +266,24 @@ def test_the_register_of_an_earlier_version_still_opens(make_app, desktiny, tmp_
     old.close()
     app = make_app("tiep-nhan")
     assert add(app, "TN-2611-AAAAAA", "123456", "Bổ sung cho hồ sơ cũ").status == 200
+
+
+def test_the_citizen_is_invited_when_the_result_waits_at_the_counter_and_told_once_it_is_handed_over(make_app, desktiny):
+    """With the pack's last step "Trả kết quả" the dossier is approved only after the handover: the portal must
+    invite the citizen when that step starts, not keep saying "nothing to do"."""
+    app = make_app("tiep-nhan")
+    code, secret, _ = filed_dossier(app, desktiny)
+
+    def event(kind, **data):
+        return signed(app, "/events", {"type": kind, "subject": {"type": "case", "id": "hs-9"}, "data": data})
+
+    event("case.step_entered", node_id="ky", step="Lãnh đạo UBND ký")
+    assert track(app, code, secret).data["trang_thai_ma"] == "processing"
+    event("case.step_entered", node_id="tra_ket_qua", step="Trả kết quả cho người dân tại quầy")
+    ready = track(app, code, secret).data
+    assert ready["trang_thai_ma"] == "ready" and ready["trang_thai"].startswith("Đã có kết quả, mời đến nhận")
+    event("case.approved")
+    handed = track(app, code, secret).data
+    assert handed["trang_thai_ma"] == "handed" and handed["trang_thai"] == "Đã trả kết quả"
+    page = (next(Path(__file__).resolve().parents[1].glob("expansion/*/plugins/tiep-nhan")) / "cong/tra-cuu.html").read_text(encoding="utf-8")
+    assert "ready:" in page and "handed:" in page

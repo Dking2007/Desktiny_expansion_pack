@@ -335,7 +335,9 @@
         received: ['Đã nhận trực tuyến', ''],
         processing: ['Đang giải quyết', ''],
         needs_revision: ['Cần bổ sung', 'warn'],
+        ready: ['Có kết quả, mời đến nhận', 'ok'],
         approved: ['Đã có kết quả', 'ok'],
+        handed: ['Đã trả kết quả', 'ok'],
         rejected: ['Không giải quyết', ''],
         cancelled: ['Đã huỷ', ''],
       }
@@ -343,7 +345,9 @@
         received: ['', 'clock', 'Hồ sơ đang chờ cán bộ tiếp nhận. Cán bộ sẽ gọi cho bạn để hẹn đối chiếu giấy tờ.'],
         processing: ['', 'clock', 'Cán bộ đang giải quyết hồ sơ. Bạn chưa cần làm gì thêm.'],
         needs_revision: ['tone-warn', 'alert', 'Hồ sơ cần bổ sung giấy tờ. Cán bộ sẽ gọi báo những gì còn thiếu. Giấy tờ vẫn mang đến Bộ phận Một cửa; thông tin cần nói rõ hoặc sửa thì ghi ở ô bên dưới.'],
+        ready: ['tone-ok', 'check', 'Đã có kết quả. Mời bạn đến Bộ phận Một cửa nhận, mang theo căn cước và phiếu nhận hồ sơ.'],
         approved: ['tone-ok', 'check', 'Đã có kết quả. Mời bạn đến Bộ phận Một cửa nhận, mang theo căn cước và phiếu nhận hồ sơ.'],
+        handed: ['tone-ok', 'check', 'Đã trả kết quả. Hồ sơ đã xong, cảm ơn bạn.'],
         rejected: ['tone-bad', 'alert', 'Hồ sơ không được giải quyết. Mời bạn đến Bộ phận Một cửa để nghe giải thích lý do bằng văn bản.'],
         cancelled: ['tone-bad', 'alert', 'Hồ sơ đã huỷ. Nếu bạn vẫn cần làm thủ tục, hãy nộp hồ sơ mới.'],
       }
@@ -353,12 +357,12 @@
         const log = data.lich_su || []
         const first = (keys) => log.find((item) => keys.includes(item.ma))?.luc
         const filed = first(['received'])
-        const taken = first(['processing', 'needs_revision', 'approved', 'rejected'])
+        const taken = first(['processing', 'needs_revision', 'ready', 'approved', 'handed', 'rejected'])
         const revision = [...log].reverse().find((item) => item.ma === 'needs_revision')?.luc
-        const ended = first(['approved', 'rejected', 'cancelled'])
+        const ended = first(['ready', 'approved', 'handed', 'rejected', 'cancelled'])
         const when = (value, text) => (value ? [text ? `${text} ` : '', h('time', { datetime: value }, stampText(value))] : null)
-        const after = { received: 1, processing: 2, needs_revision: 2, approved: 4, rejected: 4, cancelled: 4 }[status] ?? 1
-        const final = { approved: ['Có kết quả', 'ok'], rejected: ['Không giải quyết', 'bad'], cancelled: ['Đã huỷ', 'bad'] }[status]
+        const after = { received: 1, processing: 2, needs_revision: 2, ready: 4, approved: 4, handed: 4, rejected: 4, cancelled: 4 }[status] ?? 1
+        const final = { ready: ['Có kết quả', 'ok'], approved: ['Có kết quả', 'ok'], handed: ['Đã trả kết quả', 'ok'], rejected: ['Không giải quyết', 'bad'], cancelled: ['Đã huỷ', 'bad'] }[status]
         const list = [
           { title: 'Đã nộp', sub: when(filed, 'Lúc') },
           { title: 'Đã tiếp nhận', sub: taken ? [when(taken, 'Lúc'), data.ma_ho_so ? `, mã hồ sơ ${data.ma_ho_so}` : ''] : 'Chờ cán bộ xem hồ sơ' },
@@ -427,7 +431,7 @@
         const [stampText_, stampTone] = STAMP[status] || [data.trang_thai, '']
         const last = data.lich_su?.at(-1)?.luc
         const [noteTone, noteIcon, noteText] = NOTE[status] || ['', 'clock', data.trang_thai]
-        const open = !['approved', 'rejected', 'cancelled'].includes(status)
+        const open = !['ready', 'approved', 'handed', 'rejected', 'cancelled'].includes(status)
         const late = data.hen_tra && daysUntil(data.hen_tra) < 0
         $('#agency').textContent = data.co_quan
         return h('article', { class: 'gd-doc cg-status', 'aria-labelledby': 's-title' },

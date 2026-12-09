@@ -272,7 +272,7 @@ names the file and writes nothing.
 dist/
 ├── HUONG-DAN-CAI.txt                       which file to upload where, in order
 ├── nhan-su/            goi-nhan-su-1.2.1.zip, plugin-cham-cong, plugin-luong-kpi, plugin-nhac-han
-├── mot-cua-xa/         goi-mot-cua-xa-1.2.1.zip, plugin-tinh-han, plugin-doc-giay-to,
+├── mot-cua-xa/         goi-mot-cua-xa-1.3.0.zip, plugin-tinh-han, plugin-doc-giay-to,
 │                       plugin-so-van-ban, plugin-ky-so, plugin-tiep-nhan, plugin-lich-hen
 ├── van-thu/            goi-van-thu-1.1.1.zip, plugin-so-van-ban-den
 │                       + copies of plugin-so-van-ban, plugin-ky-so, plugin-tinh-han (shared)
@@ -309,9 +309,11 @@ Open `dist/HUONG-DAN-CAI.txt` for the exact files and order. In general:
    key** exactly once; copy them into `deploy/.env` (`<NAME>_TOKEN`, `<NAME>_SECRET`) and re-run `docker compose … up -d`.
 5. **Configure:** each plugin has a **Cấu hình** button on the Plugin page (per-agency settings; secret fields are
    encrypted).
-   Before use, list the **assigned people** (user ids, comma separated): *Sổ văn bản* → who may issue numbers,
-   *Ký số* → who may sign when the step names no signer, *Tiền lương và KPI* → who sets the final KPI score. An empty
-   list lets nobody do it (error "Quản trị chưa khai người được phân công").
+   Before use, pick the **assigned people** on the plugin's admin page, section *Người được phân công*: tick names in
+   the directory and press **Lưu phân công** (needs the "Liệt kê danh bạ" permission). *Sổ văn bản* → who may issue
+   numbers, *Ký số* → who may sign when the step names no signer, *Tiền lương và KPI* → who sets the final KPI score,
+   *Lịch hẹn* → counter staff, *Truy xuất* → who records batches. Nobody picked lets nobody do it. The matching
+   **Cấu hình** box (user ids, comma separated) only applies until someone picks on the admin page.
 
 ## Build your own expansion
 

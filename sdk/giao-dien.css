@@ -1182,3 +1182,33 @@ select:focus-visible {
   font-size: 0.8125rem;
   user-select: all;
 }
+.pc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin: 10px 0;
+}
+.pc-bar input[type='search'] {
+  flex: 1 1 220px;
+  max-width: 360px;
+}
+.pc-pick {
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.pc-person {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  cursor: pointer;
+}
+.pc-person input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--gd-accent);
+}

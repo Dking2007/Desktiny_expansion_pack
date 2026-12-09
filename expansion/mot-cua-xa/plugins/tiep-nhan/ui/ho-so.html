@@ -145,7 +145,7 @@
       import { $, desktiny, h, server } from './mo-rong.js'
       import { chip, daysUntil, empty, icon, leaf, skeleton } from './bieu-do.js'
 
-      const TONE = { received: 'info', processing: 'accent', needs_revision: 'warn', approved: 'ok', rejected: 'bad', cancelled: 'muted' }
+      const TONE = { received: 'info', processing: 'accent', needs_revision: 'warn', ready: 'ok', approved: 'ok', handed: 'ok', rejected: 'bad', cancelled: 'muted' }
       const WEEKDAYS = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7']
       const pad = (n) => String(n).padStart(2, '0')
       const day = (value) => {
@@ -157,8 +157,8 @@
       const phoneText = (phone) => String(phone).replace(/^(\+84|0)(\d{3})(\d{3})(\d+)$/, '$1$2 $3 $4')
 
       function track(r) {
-        const after = { received: 1, processing: 2, needs_revision: 2, approved: 4, rejected: 4, cancelled: 4 }[r.status] ?? 1
-        const end = { approved: ['Có kết quả', 'ok'], rejected: ['Không giải quyết', 'bad'], cancelled: ['Đã huỷ', 'bad'] }[r.status]
+        const after = { received: 1, processing: 2, needs_revision: 2, ready: 4, approved: 4, handed: 4, rejected: 4, cancelled: 4 }[r.status] ?? 1
+        const end = { ready: ['Có kết quả, chờ trả', 'ok'], approved: ['Có kết quả', 'ok'], handed: ['Đã trả kết quả', 'ok'], rejected: ['Không giải quyết', 'bad'], cancelled: ['Đã huỷ', 'bad'] }[r.status]
         const names = ['Đã nộp', 'Tiếp nhận', r.status === 'needs_revision' ? 'Cần bổ sung' : 'Giải quyết', end ? end[0] : 'Kết quả']
         return h('ol', { class: 'hs-track', 'aria-label': `Tiến trình: ${r.status_label}` },
           names.map((name, index) => {
@@ -171,7 +171,7 @@
 
       function due(r) {
         if (!r.expected) return null
-        const open = !['approved', 'rejected', 'cancelled'].includes(r.status)
+        const open = !['ready', 'approved', 'handed', 'rejected', 'cancelled'].includes(r.status)
         const left = daysUntil(r.expected)
         const late = open && left < 0
         const date = day(r.expected)

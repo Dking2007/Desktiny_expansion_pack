@@ -2,7 +2,7 @@
   "schema": "desktiny-plugin/1",
   "id": "vn.mo-rong.luong-kpi",
   "name": "Tiền lương và KPI",
-  "version": "1.2.3",
+  "version": "1.3.0",
   "license": "Apache-2.0",
   "authors": ["Desktiny Expansion Pack contributors"],
   "description": "Bậc lương, hồ sơ lương, tính lương tháng (bảo hiểm, thuế thu nhập cá nhân lũy tiến, ngày công lấy từ plugin Chấm công), chốt kỳ lương bằng bước quy trình chạy lâu, phiếu lương cá nhân, chấm điểm KPI theo tiêu chí có trọng số ngay trong hồ sơ đánh giá.",
@@ -47,7 +47,7 @@
       "bac_thue": { "type": "string", "title": "Biểu thuế lũy tiến tháng", "description": "Cận trên:thuế suất %, bậc cuối 0:%. Mặc định 10000000:5,30000000:10,60000000:20,100000000:30,0:35", "default": "10000000:5,30000000:10,60000000:20,100000000:30,0:35" },
       "url_cham_cong": { "type": "string", "title": "Địa chỉ máy chủ plugin Chấm công", "description": "Để trống thì tính đủ công." },
       "khoa_cham_cong": { "type": "string", "title": "Khoá chia sẻ công (như ở plugin Chấm công)", "secret": true },
-      "nguoi_cham_kpi": { "type": "string", "title": "Người được chấm điểm KPI cuối cùng", "description": "Mã người dùng, cách nhau bằng dấu phẩy. Để trống thì chưa ai chấm được: quản trị khai trước khi dùng. Người được đánh giá không tự chấm." }
+      "nguoi_cham_kpi": { "type": "string", "title": "Người được chấm điểm KPI cuối cùng", "description": "Nên chọn theo tên ở trang quản trị của plugin, mục “Người được phân công”; chọn ở đó thì ô này không còn dùng. Nếu gõ ở đây: mã người dùng, cách nhau bằng dấu phẩy. Để trống thì chưa ai làm được." }
     },
     "required": []
   },

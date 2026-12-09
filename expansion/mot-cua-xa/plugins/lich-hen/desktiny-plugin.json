@@ -2,7 +2,7 @@
   "schema": "desktiny-plugin/1",
   "id": "vn.mo-rong.lich-hen",
   "name": "Lịch hẹn và quầy tiếp dân",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "license": "Apache-2.0",
   "authors": ["Desktiny Expansion Pack contributors"],
   "description": "Người dân đặt giờ đến làm thủ tục, xem còn mấy lượt, huỷ hẹn và chấm điểm sau khi xong, không cần tài khoản. Cán bộ quầy gọi lượt tiếp theo: người có hẹn đúng giờ trước, rồi người đến trực tiếp. Bảng phòng chờ chỉ hiện số thứ tự. Quản trị xem thời gian chờ, tỷ lệ vắng hẹn và mức hài lòng.",
@@ -35,13 +35,14 @@
       "so_cho_moi_khung": { "type": "number", "title": "Mỗi khung giờ nhận bao nhiêu người hẹn", "default": 2 },
       "so_ngay_truoc": { "type": "number", "title": "Cho đặt trước bao nhiêu ngày", "default": 14 },
       "so_quay": { "type": "number", "title": "Số quầy", "default": 2 },
-      "nguoi_truc_quay": { "type": "string", "title": "Người trực quầy", "description": "Mã người dùng, cách nhau bằng dấu phẩy. Để trống thì chưa ai gọi lượt được." },
+      "nguoi_truc_quay": { "type": "string", "title": "Người trực quầy", "description": "Nên chọn theo tên ở trang quản trị của plugin, mục “Người được phân công”; chọn ở đó thì ô này không còn dùng. Nếu gõ ở đây: mã người dùng, cách nhau bằng dấu phẩy. Để trống thì chưa ai làm được." },
       "so_ngay_luu": { "type": "number", "title": "Số ngày giữ họ tên, số điện thoại sau ngày hẹn (0: không tự xoá)", "default": 30 }
     },
     "required": []
   },
   "ui": [
     { "slot": "page", "title": "Quầy tiếp dân", "url": "/ui/quay.html", "height": 900 },
+    { "slot": "home.widget", "title": "Quầy hôm nay", "url": "/ui/widget.html", "height": 300 },
     { "slot": "admin.page", "title": "Lịch hẹn và quầy tiếp dân", "url": "/ui/quan-tri.html", "height": 1000 }
   ]
 }

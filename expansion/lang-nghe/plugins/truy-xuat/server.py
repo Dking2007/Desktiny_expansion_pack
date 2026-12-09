@@ -48,6 +48,7 @@ from mo_rong import (  # noqa: E402
     assignment,
     qr,
     require_listed,
+    save_assignment,
 )
 from mo_rong.cong import ALPHABET, Challenge, phone, short_code  # noqa: E402
 
@@ -498,6 +499,10 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
     @app.route("GET", "/api/quan-tri/phan-cong", admin=True)
     def assigned_people(request):
         return assignment(app, request, "nguoi_ghi_nhat_ky")
+
+    @app.route("POST", "/api/quan-tri/phan-cong", admin=True)
+    def pick_people(request):
+        return save_assignment(app, request, "nguoi_ghi_nhat_ky")
 
     # ---- Public pages -----------------------------------------------------------------------------------
 

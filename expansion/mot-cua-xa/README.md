@@ -7,7 +7,7 @@ SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
 
 # Bản mẫu: Một cửa cấp xã
 
-> Gói `vn.mo-rong.mot-cua-xa` **1.2.1** · **6** plugin riêng · Cần Desktiny **0.4.0** trở lên · Giấy phép Apache-2.0
+> Gói `vn.mo-rong.mot-cua-xa` **1.3.0** · **6** plugin riêng · Cần Desktiny **0.4.0** trở lên · Giấy phép Apache-2.0
 
 <p align="center">
   <img src="anh/dang-nhap.webp" alt="Trang đăng nhập của cán bộ" width="49%">
@@ -21,7 +21,11 @@ Bản mở rộng mẫu cho **bộ phận một cửa của UBND cấp xã**. B�
 - tự tính hạn theo ngày làm việc;
 - lãnh đạo duyệt;
 - cấp số văn bản và ký số;
+- cán bộ tiếp nhận trả kết quả tại quầy, ghi ngày trả và người nhận;
 - người dân tra cứu kết quả và kiểm tra mã ký.
+
+**Bắt đầu từ đâu:** trang chủ có khối *Quầy hôm nay* ghi ba bước (gọi số → lập hồ sơ → theo dõi hạn và trả kết quả)
+cùng nút mở quầy. Ở quầy, số đang phục vụ có nút **Lập hồ sơ** mở ngay hộp tạo hồ sơ.
 
 Đây là **bản mẫu**: các thủ tục, thời hạn và ngày lễ chỉ là mặc định, còn ký số là mô phỏng. Muốn dùng thật, hãy đối
 chiếu với bộ thủ tục hành chính đang áp dụng, hoặc chép thư mục này làm điểm xuất phát (xem
@@ -77,8 +81,8 @@ này thì nhớ kiểm tra cả bản đó.
 
 | Phần | Nội dung |
 |---|---|
-| Giao diện | Màu đỏ – vàng, logo, trang đăng nhập “Cổng làm việc của cán bộ” với nút “Đăng nhập cán bộ” và ghi chú cho người dân. Đổi “Hồ sơ” thành “Hồ sơ thủ tục”. Ẩn Nhắn tin. |
-| Quy trình và biểu mẫu | Đăng ký khai sinh, kết hôn, khai tử; Chứng thực bản sao; Xác nhận tình trạng hôn nhân; Hoà giải ở cơ sở; mẫu “Lấy ý kiến ban, ngành” |
+| Giao diện | Trang chủ đặt khối plugin (*Quầy hôm nay*) lên đầu. Màu đỏ – vàng, logo, trang đăng nhập “Cổng làm việc của cán bộ” với nút “Đăng nhập cán bộ” và ghi chú cho người dân. Đổi “Hồ sơ” thành “Hồ sơ thủ tục”. Ẩn Nhắn tin. |
+| Quy trình và biểu mẫu | Đăng ký khai sinh, kết hôn, khai tử; Chứng thực bản sao; Xác nhận tình trạng hôn nhân; Hoà giải ở cơ sở; mẫu “Lấy ý kiến ban, ngành”. Sau bước ký, người lập hồ sơ nhận thông báo “Đã có kết quả, mời người dân đến nhận”, rồi làm bước **Trả kết quả cho người dân tại quầy** (ghi ngày trả, người nhận; không đặt hạn vì người dân tự chọn ngày đến). Hồ sơ chỉ đóng khi bước này xong. Cổng tra cứu báo “mời đến nhận” khi kết quả về quầy và “Đã trả kết quả” khi đã trao |
 | Luồng tự động (cài ở trạng thái **tắt**) | Nhắc hồ sơ bị trả lại mà 1 ngày chưa bổ sung; Cảnh báo hồ sơ quá hạn; Báo lãnh đạo khi hồ sơ bị từ chối |
 | Kiến thức cho trợ lý AI | Hướng dẫn tiếp nhận, thời hạn giải quyết, hồ sơ nộp trực tuyến |
 
@@ -143,7 +147,8 @@ Cài theo [hướng dẫn chung](../../README.md#cài-vào-desktiny), với các
    - **Sổ văn bản**: ký hiệu cơ quan.
    - **Tiếp nhận**: tên cơ quan, danh sách thủ tục, khoá cho hệ thống ngoài, số ngày giữ thông tin cá nhân sau khi hồ
      sơ kết thúc (mặc định 90; 0 là không tự xoá).
-   - **Lịch hẹn**: giờ tiếp dân, ngày nghỉ, số chỗ mỗi khung giờ, số quầy, người trực quầy (để trống thì chưa ai gọi được).
+   - **Lịch hẹn**: giờ tiếp dân, ngày nghỉ, số chỗ mỗi khung giờ, số quầy. Người trực quầy chọn theo tên ở trang quản trị của
+     Lịch hẹn, mục *Người được phân công* (chưa chọn ai thì chưa ai gọi được).
 5. **Trang công khai** cần mở ra Internet qua reverse proxy:
    - của Tiếp nhận trực tuyến (cổng 9206): `/cong/nop.html` và `/cong/tra-cuu.html`;
    - của Lịch hẹn (cổng 9211): `/cong/dat-lich.html` và `/cong/lich.html`; bảng phòng chờ là `/cong/bang.html`;
@@ -198,6 +203,10 @@ Cài theo [hướng dẫn chung](../../README.md#cài-vào-desktiny), với các
 - **Lịch hẹn** không gửi tin nhắn nhắc lịch (người dân tự thêm vào lịch điện thoại) và chỉ chấm điểm được cho người có
   hẹn; người lấy số tại quầy không có mã để chấm. Câu tính và
   giới hạn theo địa chỉ chỉ chặn máy gửi tự động đơn giản: mở ra Internet thì đặt thêm lớp chống bot ở reverse proxy.
+- **Bước trả kết quả giao cho người sở hữu hồ sơ.** Hồ sơ lập tại quầy thì đó là cán bộ tiếp nhận. Hồ sơ do luồng tự
+  động tạo (ví dụ từ cổng trực tuyến) thì thuộc người tạo luồng, nên hãy để cán bộ tiếp nhận tạo luồng đó. Nếu tài
+  khoản người sở hữu bị khoá, bước này không giao được và hồ sơ dừng ở “Đang xử lý”; cần sửa quy trình (ví dụ giao
+  theo vai trò) trước khi khoá tài khoản cán bộ nghỉ việc.
 - **Đọc giấy tờ** chỉ đọc được lớp chữ. Với ảnh quét, cần dùng ứng dụng quét có nhận dạng chữ rồi dán nội dung vào.
   Mọi giá trị đều cần cán bộ kiểm tra trước khi ghi.
 - **Kiến thức** trong `packs/mot-cua-xa/knowledge/` là mẫu, cần đối chiếu với văn bản hiện hành.

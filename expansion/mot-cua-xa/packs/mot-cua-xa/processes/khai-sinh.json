@@ -171,9 +171,9 @@
         }
       },
       {
-        "id": "tra_ket_qua",
+        "id": "bao_co_ket_qua",
         "type": "notify",
-        "label": "Báo người nộp",
+        "label": "Báo cán bộ tiếp nhận: đã có kết quả",
         "position": {
           "x": 1040,
           "y": 0
@@ -182,7 +182,34 @@
           "recipients": [
             "owner"
           ],
-          "title": "Đã có kết quả, mời đến nhận: {title}"
+          "title": "Đã có kết quả, mời người dân đến nhận: {title}"
+        }
+      },
+      {
+        "id": "tra_ket_qua",
+        "type": "input",
+        "label": "Trả kết quả cho người dân tại quầy",
+        "position": {
+          "x": 1400,
+          "y": 0
+        },
+        "data": {
+          "resolver": "owner",
+          "instructions": "Mời người dân đến quầy, đối chiếu giấy tờ tùy thân, trao kết quả rồi ghi lại ngày trả và người nhận.",
+          "fields": [
+            {
+              "key": "ngay_tra",
+              "label": "Ngày trả kết quả",
+              "type": "date",
+              "required": true
+            },
+            {
+              "key": "nguoi_nhan",
+              "label": "Người nhận kết quả",
+              "type": "text",
+              "required": true
+            }
+          ]
         }
       },
       {
@@ -190,7 +217,7 @@
         "type": "finish",
         "label": "Hoàn tất",
         "position": {
-          "x": 1380,
+          "x": 1740,
           "y": 0
         },
         "data": {
@@ -213,15 +240,21 @@
         "branch": "approve"
       },
       {
-        "id": "ky:approve->tra_ket_qua",
+        "id": "ky:approve->bao_co_ket_qua",
         "source": "ky",
-        "target": "tra_ket_qua",
+        "target": "bao_co_ket_qua",
         "branch": "approve"
       },
       {
-        "id": "tra_ket_qua->xong",
+        "id": "tra_ket_qua:submitted->xong",
         "source": "tra_ket_qua",
         "target": "xong",
+        "branch": "submitted"
+      },
+      {
+        "id": "bao_co_ket_qua->tra_ket_qua",
+        "source": "bao_co_ket_qua",
+        "target": "tra_ket_qua",
         "branch": null
       }
     ]

@@ -157,7 +157,7 @@
           ? [h('span', { class: 'q-ticket' }, v.ticket),
               h('div', { class: 'q-who' }, h('strong', {}, v.full_name || 'Không ghi tên'), h('p', {}, v.service, v.phone ? `. Điện thoại ${v.phone}` : ''), v.note ? h('p', {}, `Ghi chú: ${v.note}`) : null,
                 h('p', { class: 'gd-sub' }, `Gọi lúc ${v.called_at.slice(11, 16)}, ${v.slot ? `hẹn ${v.slot}, mã ${v.code}` : 'không hẹn'}`)),
-              h('div', { class: 'q-actions' }, button('Xong', () => act('/xong', { id: v.id })), button('Gọi không thấy', () => act('/vang', { id: v.id }), true))]
+              h('div', { class: 'q-actions' }, button('Lập hồ sơ', () => desktiny.navigate('/cases?create=1')), button('Xong', () => act('/xong', { id: v.id }), true), button('Gọi không thấy', () => act('/vang', { id: v.id }), true))]
           : [h('div', { class: 'q-who' }, h('strong', {}, `Quầy ${at} đang trống`), h('p', { class: 'gd-sub' }, data.waiting.length ? `Tiếp theo là số ${data.waiting[0].ticket}.` : 'Chưa có ai chờ.')),
               h('div', { class: 'q-actions' }, h('button', { type: 'button', disabled: !data.waiting.length, onclick: () => act('/goi', { quay: at }) }, 'Gọi số tiếp theo'))]))
       }

@@ -431,9 +431,9 @@ def test_a_sensor_past_its_threshold_becomes_an_incident_dossier_for_the_configu
 
 @pytest.mark.skipif(not hasattr(desktiny_automations, "ending_outcome"),
                     reason="Desktiny này chưa có bản sửa B1 (nhánh hết bước thì hồ sơ kết thúc); 0.4.0 còn kẹt hồ sơ.")
-def test_a_pack_dossier_whose_flow_ends_with_a_notice_closes_once_approved(world):  # noqa: F811
-    """B1: the packs end their processes with a notice ("Báo người nộp"), not an ending step; the dossier must still
-    close after the last approval instead of staying "đang xử lý" for good."""
+def test_a_one_stop_dossier_closes_once_the_result_is_handed_over(world):  # noqa: F811
+    """After the last signature the dossier comes back to the counter: the officer who took it in hands the result
+    over and notes when and to whom; only then is it closed."""
     director = as_(world, "director")
     files = dong_goi.pack_files("mot-cua-xa")
     assert upload(director, "/packs", "mot-cua-xa.zip", dong_goi.zipped(files)).status_code == 201
@@ -458,8 +458,18 @@ def test_a_pack_dossier_whose_flow_ends_with_a_notice_closes_once_approved(world
                               headers={"Idempotency-Key": f"khai-sinh-b1-{who}"})  # fmt: skip
         assert decided.status_code in (200, 202), decided.text
         drain(world, rounds=40)
+    assert staff.get(f"{API}/cases/{case['id']}").json()["status"] != "approved", "not before the result is handed over"
+    assert any(title.startswith("Đã có kết quả, mời người dân đến nhận") for title in titles(world))
+    staff = as_(world, "staff")  # one shared client: it was still the director
+    task = staff.get(API + "/approval-tasks").json()["items"][0]
+    assert task["label"] == "Trả kết quả cho người dân tại quầy", task
+    handed = staff.post(f"{API}/approval-tasks/{task['id']}/decisions",
+                        json={"expected_revision": task["revision"], "decision": "submit", "reason": "",
+                              "values": {"ngay_tra": "2026-12-10", "nguoi_nhan": "Phạm Thị Hoa"}, "file_ids": []},
+                        headers={"Idempotency-Key": "khai-sinh-tra"})  # fmt: skip
+    assert handed.status_code in (200, 202), handed.text
+    drain(world, rounds=40)
     assert staff.get(f"{API}/cases/{case['id']}").json()["status"] == "approved"
-    assert any(title.startswith("Đã có kết quả, mời đến nhận") for title in titles(world))
 
 
 def test_a_lot_is_checked_approved_and_opened_to_buyers_and_a_report_becomes_a_dossier(world, tmp_path):  # noqa: F811
