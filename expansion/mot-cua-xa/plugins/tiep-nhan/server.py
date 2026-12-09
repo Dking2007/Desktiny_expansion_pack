@@ -194,7 +194,8 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
     @app.route("GET", "/cong/")
     def portal(request):
         # People type the portal's address without a page name; send them to the filing page.
-        return Response(302, b"", "text/plain", {"Location": "/cong/nop.html"})
+        # Relative, as the server sits behind a proxy that strips its prefix (/tiep-nhan).
+        return Response(302, b"", "text/plain", {"Location": "nop.html" if request.path.endswith("/") else "cong/nop.html"})
 
     @app.route("GET", "/cong/api/thong-tin")
     def info(request):

@@ -147,10 +147,10 @@ def test_a_request_is_kept_and_resent_when_desktiny_is_down(make_app, desktiny, 
     assert app.store.one("SELECT COUNT(*) AS n FROM requests")["n"] == 1
 
 def test_the_portal_root_leads_to_the_filing_page(make_app):
+    """Relative: behind a proxy that strips /tiep-nhan an absolute /cong/nop.html is a 404."""
     app = make_app("tiep-nhan")
-    for path in ("/cong", "/cong/"):
-        page = call(app, "GET", path)
-        assert page.status == 302 and page.headers["Location"] == "/cong/nop.html", path
+    assert call(app, "GET", "/cong/").headers["Location"] == "nop.html"
+    assert call(app, "GET", "/cong").headers["Location"] == "cong/nop.html"
 
 
 def test_the_codes_are_never_read_from_an_address(make_app, desktiny):
