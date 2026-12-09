@@ -136,16 +136,30 @@
         }
       },
       {
-        "id": "tra_ket_qua",
-        "type": "input",
-        "label": "Trả kết quả cho người dân tại quầy",
+        "id": "bao_co_ket_qua",
+        "type": "notify",
+        "label": "Báo cán bộ tiếp nhận: đã có kết quả",
         "position": {
           "x": 1040,
           "y": 0
         },
         "data": {
+          "recipients": [
+            "owner"
+          ],
+          "title": "Đã có kết quả, mời người dân đến nhận: {title}"
+        }
+      },
+      {
+        "id": "tra_ket_qua",
+        "type": "input",
+        "label": "Trả kết quả cho người dân tại quầy",
+        "position": {
+          "x": 1400,
+          "y": 0
+        },
+        "data": {
           "resolver": "owner",
-          "due_in_days": 1,
           "instructions": "Mời người dân đến quầy, đối chiếu giấy tờ tùy thân, trao kết quả rồi ghi lại ngày trả và người nhận.",
           "fields": [
             {
@@ -168,7 +182,7 @@
         "type": "finish",
         "label": "Hoàn tất",
         "position": {
-          "x": 1380,
+          "x": 1740,
           "y": 0
         },
         "data": {
@@ -191,9 +205,9 @@
         "branch": "approve"
       },
       {
-        "id": "ky:approve->tra_ket_qua",
+        "id": "ky:approve->bao_co_ket_qua",
         "source": "ky",
-        "target": "tra_ket_qua",
+        "target": "bao_co_ket_qua",
         "branch": "approve"
       },
       {
@@ -201,6 +215,12 @@
         "source": "tra_ket_qua",
         "target": "xong",
         "branch": "submitted"
+      },
+      {
+        "id": "bao_co_ket_qua->tra_ket_qua",
+        "source": "bao_co_ket_qua",
+        "target": "tra_ket_qua",
+        "branch": null
       }
     ]
   },

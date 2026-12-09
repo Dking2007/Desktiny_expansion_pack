@@ -38,8 +38,8 @@ def test_each_expansion_gets_its_pack_and_plugins_as_zips_with_an_install_guide(
     assert dong_goi.expansions() == ["lang-nghe", "mot-cua-xa", "nhan-su", "quan-tri-du-lieu", "van-hanh", "van-thu"]
     assert {
         "nhan-su/goi-nhan-su-1.2.1.zip", "nhan-su/plugin-cham-cong-1.1.1.zip", "nhan-su/plugin-luong-kpi-1.2.3.zip",
-        "nhan-su/plugin-nhac-han-1.1.2.zip", "mot-cua-xa/goi-mot-cua-xa-1.2.2.zip", "mot-cua-xa/plugin-so-van-ban-1.2.1.zip",
-        "mot-cua-xa/plugin-ky-so-1.2.0.zip", "mot-cua-xa/plugin-tiep-nhan-1.2.3.zip", "mot-cua-xa/plugin-tinh-han-1.1.5.zip",
+        "nhan-su/plugin-nhac-han-1.1.2.zip", "mot-cua-xa/goi-mot-cua-xa-1.3.0.zip", "mot-cua-xa/plugin-so-van-ban-1.2.1.zip",
+        "mot-cua-xa/plugin-ky-so-1.2.0.zip", "mot-cua-xa/plugin-tiep-nhan-1.3.0.zip", "mot-cua-xa/plugin-tinh-han-1.1.5.zip",
         "mot-cua-xa/plugin-doc-giay-to-1.1.3.zip", "van-thu/goi-van-thu-1.1.1.zip", "van-thu/plugin-so-van-ban-den-1.1.1.zip",
         # Văn thư borrows these from Một cửa: the same zips are also in its own folder.
         "van-thu/plugin-so-van-ban-1.2.1.zip", "van-thu/plugin-ky-so-1.2.0.zip", "van-thu/plugin-tinh-han-1.1.5.zip",
@@ -53,7 +53,7 @@ def test_each_expansion_gets_its_pack_and_plugins_as_zips_with_an_install_guide(
     assert "Cài và bật plugin truy-xuat TRƯỚC gói" in guide and guide.count("TRƯỚC gói") == 1  # only lang-nghe needs it
     assert all(path in guide for path in paths)
 
-    pack = out / "mot-cua-xa/goi-mot-cua-xa-1.2.2.zip"
+    pack = out / "mot-cua-xa/goi-mot-cua-xa-1.3.0.zip"
     assert {"desktiny-pack.json", "assets/logo.svg", "processes/khai-sinh.json"} <= names(pack)
     tinh_han = names(out / "mot-cua-xa/plugin-tinh-han-1.1.5.zip")
     assert {"desktiny-plugin.json", "ui/tinh-han.html", "ui/desktiny-plugin-sdk.js", "ui/chung.css"} <= tinh_han
@@ -105,7 +105,7 @@ def test_an_expansion_name_takes_all_of_it_and_goi_takes_only_the_pack(tmp_path)
     assert dong_goi.select(["goi-nhan-su"]).plugins == []
     # Packaged plugins only: no server bundle, no docker lines in the guide.
     built = {path for path, _, _ in dong_goi.build(out=tmp_path, only=["goi-mot-cua-xa", "doc-giay-to"])}
-    assert built == {"mot-cua-xa/goi-mot-cua-xa-1.2.2.zip", "mot-cua-xa/plugin-doc-giay-to-1.1.3.zip"}
+    assert built == {"mot-cua-xa/goi-mot-cua-xa-1.3.0.zip", "mot-cua-xa/plugin-doc-giay-to-1.1.3.zip"}
     assert "docker" not in (tmp_path / "HUONG-DAN-CAI.txt").read_text(encoding="utf-8")
 
 
@@ -236,9 +236,13 @@ def test_every_one_stop_process_ends_by_handing_the_result_over_at_the_counter()
         nodes = {n["id"]: n for n in graph["nodes"]}
         hand = nodes.get("tra_ket_qua")
         assert hand and hand["type"] == "input" and hand["label"] == "Trả kết quả cho người dân tại quầy", path.name
-        assert hand["data"]["resolver"] == "owner" and hand["data"]["due_in_days"] == 1, path.name
+        # No deadline: the citizen chooses when to come, and their delay must not make the office "quá hạn".
+        assert hand["data"]["resolver"] == "owner" and not hand["data"].get("due_in_days"), path.name
         assert [f["key"] for f in hand["data"]["fields"]] == ["ngay_tra", "nguoi_nhan"], path.name
-        assert not [n for n in nodes.values() if n["type"] == "notify"], path.name
+        notice = nodes.get("bao_co_ket_qua")  # the officer still hears that the result is ready
+        assert notice and notice["type"] == "notify" and notice["data"]["recipients"] == ["owner"], path.name
+        assert [e["target"] for e in graph["edges"] if e["source"] == "bao_co_ket_qua"] == ["tra_ket_qua"], path.name
+        assert [e["source"] for e in graph["edges"] if e["target"] == "tra_ket_qua"] == ["bao_co_ket_qua"], path.name
         out = [e for e in graph["edges"] if e["source"] == "tra_ket_qua"]
         assert [(e["branch"], nodes[e["target"]]["type"]) for e in out] == [("submitted", "finish")], path.name
 

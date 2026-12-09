@@ -18,12 +18,14 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 ### Changed
 - Lịch hẹn: bảng gọi số phòng chờ làm lại cho TV — nền đỏ sẫm, số đang mời rất lớn kèm quầy, cột *Vừa gọi*, dải
   *Tiếp theo*, đồng hồ, nháy khi có số mới, giữ màn hình khi mất kết nối.
-- Gói Một cửa 1.2.2: sáu quy trình kết thúc bằng bước *Trả kết quả cho người dân tại quầy* (ghi ngày trả, người nhận)
-  thay cho thông báo; hồ sơ chỉ đóng khi đã trả. Trang chủ đặt khối plugin lên đầu.
+- Gói Một cửa 1.3.0: sáu quy trình thêm bước *Trả kết quả cho người dân tại quầy* (ghi ngày trả, người nhận; không
+  đặt hạn) sau thông báo “Đã có kết quả”; hồ sơ chỉ đóng khi đã trả. Trang chủ đặt khối plugin lên đầu.
+- Tiếp nhận 1.3.0: cổng tra cứu có hai trạng thái mới, *Có kết quả, mời đến nhận* (khi hồ sơ tới bước trả) và
+  *Đã trả kết quả*; quy trình không có bước trả vẫn hiện như cũ.
 - README: mục *Đội* bỏ cột số commit, chỉ giữ phần phụ trách chính.
 
 ### Fixed
-- Tiếp nhận 1.2.3: mở `/tiep-nhan/cong/` sau reverse proxy không còn 404 (chuyển hướng tương đối tới trang nộp).
+- Tiếp nhận: mở `/tiep-nhan/cong/` sau reverse proxy không còn 404 (chuyển hướng tương đối tới trang nộp).
 
 ## [1.3.3] - 2026-12-05
 

@@ -7,7 +7,7 @@ SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
 
 # Bản mẫu: Một cửa cấp xã
 
-> Gói `vn.mo-rong.mot-cua-xa` **1.2.2** · **6** plugin riêng · Cần Desktiny **0.4.0** trở lên · Giấy phép Apache-2.0
+> Gói `vn.mo-rong.mot-cua-xa` **1.3.0** · **6** plugin riêng · Cần Desktiny **0.4.0** trở lên · Giấy phép Apache-2.0
 
 <p align="center">
   <img src="anh/dang-nhap.webp" alt="Trang đăng nhập của cán bộ" width="49%">
@@ -82,7 +82,7 @@ này thì nhớ kiểm tra cả bản đó.
 | Phần | Nội dung |
 |---|---|
 | Giao diện | Trang chủ đặt khối plugin (*Quầy hôm nay*) lên đầu. Màu đỏ – vàng, logo, trang đăng nhập “Cổng làm việc của cán bộ” với nút “Đăng nhập cán bộ” và ghi chú cho người dân. Đổi “Hồ sơ” thành “Hồ sơ thủ tục”. Ẩn Nhắn tin. |
-| Quy trình và biểu mẫu | Đăng ký khai sinh, kết hôn, khai tử; Chứng thực bản sao; Xác nhận tình trạng hôn nhân; Hoà giải ở cơ sở; mẫu “Lấy ý kiến ban, ngành”. Mỗi quy trình kết thúc bằng bước **Trả kết quả cho người dân tại quầy** giao cho người lập hồ sơ (hạn 1 ngày); hồ sơ chỉ đóng khi bước này xong |
+| Quy trình và biểu mẫu | Đăng ký khai sinh, kết hôn, khai tử; Chứng thực bản sao; Xác nhận tình trạng hôn nhân; Hoà giải ở cơ sở; mẫu “Lấy ý kiến ban, ngành”. Sau bước ký, người lập hồ sơ nhận thông báo “Đã có kết quả, mời người dân đến nhận”, rồi làm bước **Trả kết quả cho người dân tại quầy** (ghi ngày trả, người nhận; không đặt hạn vì người dân tự chọn ngày đến). Hồ sơ chỉ đóng khi bước này xong. Cổng tra cứu báo “mời đến nhận” khi kết quả về quầy và “Đã trả kết quả” khi đã trao |
 | Luồng tự động (cài ở trạng thái **tắt**) | Nhắc hồ sơ bị trả lại mà 1 ngày chưa bổ sung; Cảnh báo hồ sơ quá hạn; Báo lãnh đạo khi hồ sơ bị từ chối |
 | Kiến thức cho trợ lý AI | Hướng dẫn tiếp nhận, thời hạn giải quyết, hồ sơ nộp trực tuyến |
 
@@ -202,6 +202,10 @@ Cài theo [hướng dẫn chung](../../README.md#cài-vào-desktiny), với các
 - **Lịch hẹn** không gửi tin nhắn nhắc lịch (người dân tự thêm vào lịch điện thoại) và chỉ chấm điểm được cho người có
   hẹn; người lấy số tại quầy không có mã để chấm. Câu tính và
   giới hạn theo địa chỉ chỉ chặn máy gửi tự động đơn giản: mở ra Internet thì đặt thêm lớp chống bot ở reverse proxy.
+- **Bước trả kết quả giao cho người sở hữu hồ sơ.** Hồ sơ lập tại quầy thì đó là cán bộ tiếp nhận. Hồ sơ do luồng tự
+  động tạo (ví dụ từ cổng trực tuyến) thì thuộc người tạo luồng, nên hãy để cán bộ tiếp nhận tạo luồng đó. Nếu tài
+  khoản người sở hữu bị khoá, bước này không giao được và hồ sơ dừng ở “Đang xử lý”; cần sửa quy trình (ví dụ giao
+  theo vai trò) trước khi khoá tài khoản cán bộ nghỉ việc.
 - **Đọc giấy tờ** chỉ đọc được lớp chữ. Với ảnh quét, cần dùng ứng dụng quét có nhận dạng chữ rồi dán nội dung vào.
   Mọi giá trị đều cần cán bộ kiểm tra trước khi ghi.
 - **Kiến thức** trong `packs/mot-cua-xa/knowledge/` là mẫu, cần đối chiếu với văn bản hiện hành.

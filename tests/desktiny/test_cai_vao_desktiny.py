@@ -459,6 +459,7 @@ def test_a_one_stop_dossier_closes_once_the_result_is_handed_over(world):  # noq
         assert decided.status_code in (200, 202), decided.text
         drain(world, rounds=40)
     assert staff.get(f"{API}/cases/{case['id']}").json()["status"] != "approved", "not before the result is handed over"
+    assert any(title.startswith("Đã có kết quả, mời người dân đến nhận") for title in titles(world))
     staff = as_(world, "staff")  # one shared client: it was still the director
     task = staff.get(API + "/approval-tasks").json()["items"][0]
     assert task["label"] == "Trả kết quả cho người dân tại quầy", task

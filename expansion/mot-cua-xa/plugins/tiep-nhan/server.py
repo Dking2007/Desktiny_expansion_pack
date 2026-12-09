@@ -54,18 +54,21 @@ DEFAULTS = {
     "Xác nhận tình trạng hôn nhân; Đăng ký khai tử; Đề nghị hoà giải",
     "so_ngay_luu": 90,
 }
-SETTLED = ("approved", "rejected", "cancelled")
+SETTLED = ("approved", "handed", "rejected", "cancelled")
 MAX_SUPPLEMENTS = 3  # each time the dossier is sent back
 STATUS = {
     "received": "Đã nhận, chờ cán bộ tiếp nhận",
     "processing": "Đang xử lý",
     "needs_revision": "Cần bổ sung giấy tờ",
+    "ready": "Đã có kết quả, mời đến nhận",
     "approved": "Đã có kết quả, mời đến nhận",
+    "handed": "Đã trả kết quả",
     "rejected": "Không giải quyết",
     "cancelled": "Đã huỷ",
 }
 EVENT_STATUS = {"case.submitted": "processing", "case.step_entered": "processing", "case.needs_revision": "needs_revision",
                 "case.approved": "approved", "case.rejected": "rejected"}  # fmt: skip
+HANDOVER_STEP = "tra_ket_qua"  # the pack's last step: the result waits at the counter until it is handed over
 # What a citizen reads before choosing: papers to bring and the usual time, in working days for the expected date
 # (None: no date can be promised). Reference only, like the pack's knowledge; keyed by the names in
 # `danh_sach_thu_tuc`, so a procedure the organisation adds without an entry here simply shows no guide.
@@ -151,7 +154,7 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
         if days <= 0:
             return 0
         before = (now() - timedelta(days=days)).isoformat(timespec="seconds")
-        due = db.all("SELECT code FROM requests WHERE status IN (?, ?, ?) AND updated_at < ? AND full_name <> '' "
+        due = db.all("SELECT code FROM requests WHERE status IN (?, ?, ?, ?) AND updated_at < ? AND full_name <> '' "
                      "AND code NOT IN (SELECT code FROM pending)", *SETTLED, before)  # fmt: skip
         for row in due:
             with db.transaction():
@@ -293,6 +296,10 @@ def build(settings: Settings | None = None, store: Store | None = None, now=lamb
         if not row:
             return Response(202, b"{}")
         status = EVENT_STATUS.get(kind) or ("cancelled" if case["status"] == "cancelled" else row["status"])
+        if kind == "case.step_entered" and (body.get("data") or {}).get("node_id") == HANDOVER_STEP:
+            status = "ready"
+        elif kind == "case.approved" and row["status"] == "ready":
+            status = "handed"  # approved after the handover step: already collected, not "come and collect"
         step = (body.get("data") or {}).get("step") or row["step"]
         db.run("UPDATE requests SET status = ?, case_id = ?, case_code = ?, step = ?, updated_at = ? WHERE code = ?",
                status, case["id"], case.get("code"), step, stamp(), code)  # fmt: skip
