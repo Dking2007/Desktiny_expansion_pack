@@ -1,0 +1,140 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors -->
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quầy hôm nay</title>
+    <link rel="stylesheet" href="chung.css" />
+    <link rel="stylesheet" href="giao-dien.css" />
+    <style>
+      body {
+        padding: 12px 14px 14px;
+      }
+      .head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .head strong {
+        color: var(--gd-muted);
+        font-size: 13px;
+        font-weight: 650;
+      }
+      .figures {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .figures div {
+        padding: 8px 10px;
+        border: 1px solid var(--gd-border);
+        border-radius: var(--gd-radius);
+      }
+      .figures b {
+        display: block;
+        color: var(--gd-ink);
+        font-family: var(--gd-display);
+        font-size: 22px;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.1;
+      }
+      .figures div:first-child b {
+        color: var(--gd-accent-ink);
+      }
+      .figures span {
+        color: var(--gd-muted);
+        font-size: 12px;
+      }
+      ol.steps {
+        display: grid;
+        gap: 6px;
+        margin: 0 0 12px;
+        padding: 0;
+        list-style: none;
+        counter-reset: step;
+      }
+      ol.steps li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        counter-increment: step;
+      }
+      ol.steps li::before {
+        content: counter(step);
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--gd-accent-soft);
+        color: var(--gd-accent-ink);
+        font-weight: 700;
+        font-size: 13px;
+      }
+      ol.steps small {
+        display: block;
+        color: var(--gd-muted);
+        font-size: 12px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .note {
+        margin: 0 0 10px;
+        color: var(--gd-muted);
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="head"><strong>Việc của quầy một cửa</strong><span id="when" class="gd-sub"></span></div>
+    <div id="figures"></div>
+    <p class="note" id="note" hidden>Bạn chưa được phân trực quầy.</p>
+    <ol class="steps">
+      <li><span>Gọi số ở quầy<small>Người có hẹn đúng giờ được gọi trước, rồi tới người đến trực tiếp.</small></span></li>
+      <li><span>Lập hồ sơ cho người dân<small>Bấm “Lập hồ sơ” ngay trên số đang phục vụ, chọn thủ tục, gắn giấy tờ.</small></span></li>
+      <li><span>Theo dõi hạn và trả kết quả<small>Hồ sơ đi qua kiểm tra, ký duyệt rồi quay về quầy để trả kết quả.</small></span></li>
+    </ol>
+    <div class="actions">
+      <button type="button" id="open">Mở quầy tiếp dân</button>
+      <button type="button" class="secondary" id="new">Lập hồ sơ</button>
+    </div>
+    <script type="module">
+      import { $, desktiny, h, server } from './mo-rong.js'
+
+      $('#open').addEventListener('click', () => desktiny.navigate('/apps/vn.mo-rong.lich-hen/0'))
+      $('#new').addEventListener('click', () => desktiny.navigate('/cases?create=1'))
+
+      async function load() {
+        try {
+          const data = await server('/api/quay')
+          const serving = data.serving.map((v) => `${v.ticket} (quầy ${v.counter})`).join(', ')
+          $('#note').hidden = true
+          $('#when').textContent = `cập nhật ${data.now.slice(11, 16)}`
+          $('#figures').replaceChildren(
+            h('div', { class: 'figures' },
+              h('div', {}, h('b', {}, serving || '—'), h('span', {}, 'Đang gọi')),
+              h('div', {}, h('b', {}, data.waiting.length), h('span', {}, 'Đang chờ')),
+              h('div', {}, h('b', {}, data.done), h('span', {}, 'Đã xong hôm nay'))),
+          )
+          setTimeout(load, 30000)
+        } catch (error) {
+          // Not on the counter's list (or the counter is down): the guide still says where to start.
+          $('#figures').replaceChildren()
+          $('#note').hidden = false
+          $('#note').textContent = /phân công/.test(error.message) ? 'Bạn chưa được phân trực quầy.' : 'Chưa xem được số liệu của quầy lúc này; vẫn mở quầy được.'
+        }
+      }
+      load()
+    </script>
+  </body>
+</html>

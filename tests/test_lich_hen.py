@@ -5,6 +5,7 @@
 import json
 import re
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import pytest
 from conftest import call, load
@@ -184,3 +185,17 @@ def test_bookings_are_kept_and_resent_when_desktiny_is_down(app, desktiny):
     app.flush()
     app.flush()
     assert [c[0] for c in desktiny.calls].count("send_event") == 1
+
+
+def test_the_counter_leads_to_a_new_dossier_and_the_home_page_shows_the_counter(app):
+    """The person served at the counter gets a dossier in one click; the home page says where to start."""
+    plugin = next(Path(__file__).resolve().parents[1].glob("expansion/*/plugins/lich-hen"))
+    manifest = json.loads((plugin / "desktiny-plugin.json").read_text(encoding="utf-8"))
+    assert {"slot": "home.widget", "title": "Quầy hôm nay", "url": "/ui/widget.html", "height": 300} in manifest["ui"]
+    assert manifest["permissions"] == ["people.list"], "no new permission"
+    assert "/cases?create=1" in (plugin / "ui/quay.html").read_text(encoding="utf-8")
+    page = app.handle("GET", "/ui/widget.html")
+    text = page.body.decode("utf-8")
+    assert page.status == 200
+    for step in ("Gọi số", "Lập hồ sơ", "Theo dõi hạn", "Bạn chưa được phân trực quầy", "Chưa xem được số liệu của quầy"):
+        assert step in text, step
