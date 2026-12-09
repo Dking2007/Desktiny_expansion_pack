@@ -1,86 +1,295 @@
 <!doctype html>
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <!-- SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors -->
-<html lang="vi" data-theme="light">
+<html lang="vi">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Bảng gọi số</title>
-    <link rel="stylesheet" href="../ui/chung.css" />
     <link rel="stylesheet" href="../ui/giao-dien.css" />
-    <link rel="stylesheet" href="cong.css" />
     <style>
+      /* A television in the waiting room: read from across the room, in the pack's red and gold. */
+      :root {
+        --b-ground: #1b0303;
+        --b-ground-2: #5f201e;
+        --b-red: #8d1a1e;
+        --b-gold: #f5c84c;
+        --b-ink: #fff7ef;
+        --b-soft: rgba(255, 247, 239, 0.68);
+        --b-line: rgba(255, 247, 239, 0.14);
+        --b-panel: rgba(255, 247, 239, 0.06);
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
       body {
         display: grid;
         grid-template-rows: auto 1fr auto;
-        background: #fff;
-        font-size: clamp(16px, 2vw, 30px);
+        min-height: 100vh;
+        padding: 0;
+        background: radial-gradient(120% 90% at 30% 20%, var(--b-ground-2), var(--b-ground) 70%);
+        color: var(--b-ink);
+        font-family: var(--gd-font);
+        font-size: clamp(15px, 1.35vw, 28px);
+        overflow: hidden;
       }
-      header,
+      header {
+        display: flex;
+        align-items: center;
+        gap: 0.8em 1.4em;
+        padding: 0.9em 1.6em;
+        border-bottom: 1px solid var(--b-line);
+      }
+      .seal {
+        flex: none;
+        width: 0.9em;
+        height: 0.9em;
+        border-radius: 50%;
+        background: var(--b-gold);
+        box-shadow: 0 0 0 0.25em rgba(245, 200, 76, 0.18);
+      }
+      .agency {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        font-family: var(--gd-display);
+        font-size: 1.25em;
+        font-weight: 700;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      .agency small {
+        margin-left: 0.6em;
+        color: var(--b-soft);
+        font-family: var(--gd-font);
+        font-size: 0.72em;
+        font-weight: 400;
+      }
+      .clock {
+        flex: none;
+        color: var(--b-soft);
+        text-align: right;
+        line-height: 1.2;
+      }
+      .clock strong {
+        display: block;
+        color: var(--b-ink);
+        font-family: var(--gd-display);
+        font-size: 1.5em;
+        font-variant-numeric: tabular-nums;
+      }
+      #sound {
+        flex: none;
+        padding: 0.45em 0.9em;
+        border: 1px solid var(--b-line);
+        border-radius: 999px;
+        background: var(--b-panel);
+        color: var(--b-ink);
+        font: inherit;
+        font-size: 0.8em;
+        cursor: pointer;
+      }
+      #sound[aria-pressed='true'] {
+        border-color: var(--b-gold);
+        color: var(--b-gold);
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+        min-height: 0;
+      }
+      .now {
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 0.2em;
+        padding: 1em;
+        text-align: center;
+      }
+      .label {
+        color: var(--b-gold);
+        font-family: var(--gd-display);
+        font-size: 1.1em;
+        font-weight: 700;
+        letter-spacing: 0.32em;
+      }
+      .ticket {
+        font-family: var(--gd-display);
+        font-size: clamp(120px, 24vw, 420px);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+        letter-spacing: -0.02em;
+      }
+      .counter {
+        padding: 0.35em 1.2em;
+        border-radius: 999px;
+        background: var(--b-red);
+        font-size: 1.9em;
+        font-weight: 600;
+      }
+      .counter strong {
+        font-family: var(--gd-display);
+      }
+      .flash .ticket {
+        animation: flash 0.9s ease-in-out 3;
+      }
+      @keyframes flash {
+        50% {
+          color: var(--b-gold);
+          text-shadow: 0 0 0.25em rgba(245, 200, 76, 0.55);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flash .ticket {
+          animation: none;
+          color: var(--b-gold);
+        }
+      }
+      .empty {
+        max-width: 18em;
+        color: var(--b-soft);
+        font-size: 1.6em;
+        line-height: 1.35;
+        text-wrap: balance;
+      }
+      .recent {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        padding: 1.2em 1.4em;
+        border-left: 1px solid var(--b-line);
+        background: var(--b-panel);
+      }
+      .recent h2 {
+        margin: 0 0 0.6em;
+        color: var(--b-soft);
+        font-size: 0.9em;
+        font-weight: 600;
+        letter-spacing: 0.24em;
+      }
+      .recent ol {
+        display: grid;
+        gap: 0.45em;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .recent li {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.6em;
+        padding: 0.35em 0.2em;
+        border-bottom: 1px solid var(--b-line);
+        font-size: 1.5em;
+      }
+      .recent li b {
+        font-family: var(--gd-display);
+        font-size: 1.3em;
+        font-variant-numeric: tabular-nums;
+      }
+      .recent li span {
+        color: var(--b-soft);
+      }
+      .recent p {
+        margin: 0;
+        color: var(--b-soft);
+      }
       footer {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        justify-content: space-between;
-        gap: 0.4em 1.2em;
-        padding: 0.7em 1.2em;
-        background: var(--gd-accent);
-        color: #fff;
+        gap: 0.6em 1.2em;
+        padding: 0.8em 1.6em;
+        border-top: 1px solid var(--b-line);
+        background: rgba(0, 0, 0, 0.25);
       }
-      header strong {
+      footer .what {
+        color: var(--b-soft);
+        letter-spacing: 0.12em;
+      }
+      #next {
+        display: flex;
+        flex: 1 1 auto;
+        flex-wrap: wrap;
+        gap: 0.5em;
+        min-width: 0;
+      }
+      #next b {
+        min-width: 2.4em;
+        padding: 0.15em 0.6em;
+        border: 1px solid var(--b-line);
+        border-radius: 0.5em;
+        background: var(--b-panel);
         font-family: var(--gd-display);
-        font-size: 1.3em;
+        font-size: 1.25em;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
       }
-      footer {
-        background: var(--gd-accent-soft);
-        color: var(--gd-ink);
+      #waiting {
+        margin-left: auto;
+        font-size: 1.15em;
       }
-      table {
-        align-self: start;
-        font-size: 1em;
+      #waiting.off {
+        color: var(--b-gold);
       }
-      th,
-      td {
-        padding: 0.25em 1.2em;
-        border-color: var(--gd-border);
-      }
-      th {
-        color: var(--gd-muted);
-        font-size: 0.9em;
-      }
-      td {
-        font-family: var(--gd-display);
-        font-size: clamp(44px, 9vw, 150px);
-        font-weight: 700;
-        line-height: 1.15;
-      }
-      tr.new td {
-        background: #ffe9a8;
-      }
-      button {
-        background: #fff;
-        color: var(--gd-accent-ink);
-        font-size: 0.75em;
-      }
-      .empty {
-        padding: 2em 1.2em;
+      @media (max-aspect-ratio: 1/1) {
+        main {
+          grid-template-columns: 1fr;
+          grid-template-rows: auto auto;
+        }
+        .recent {
+          border-top: 1px solid var(--b-line);
+          border-left: 0;
+        }
       }
     </style>
   </head>
   <body>
-    <header><strong id="agency">Bảng gọi số</strong><button type="button" id="sound">Bật giọng đọc</button></header>
-    <div id="calls" aria-live="polite"></div>
-    <footer><span id="next"></span><span id="waiting"></span></footer>
+    <header>
+      <span class="seal" aria-hidden="true"></span>
+      <div class="agency"><span id="agency">Bộ phận Một cửa</span><small>Bảng gọi số</small></div>
+      <div class="clock"><strong id="time"></strong><span id="date"></span></div>
+      <button type="button" id="sound" aria-pressed="false">Bật giọng đọc</button>
+    </header>
+    <main>
+      <section class="now" id="now" aria-live="polite"></section>
+      <aside class="recent">
+        <h2>VỪA GỌI</h2>
+        <div id="recent"></div>
+      </aside>
+    </main>
+    <footer>
+      <span class="what">TIẾP THEO</span>
+      <div id="next"></div>
+      <span id="waiting"></span>
+    </footer>
     <script type="module">
       import { $, ask, h } from './giay.js'
+      import { boardView } from './bang.js'
 
       let seen = null
       let speak = false
-      const key = (call) => `${call.so}@${call.luc}`
+      const DAYS = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy']
+      const two = (n) => String(n).padStart(2, '0')
+
+      function tick() {
+        const now = new Date()
+        $('#time').textContent = `${two(now.getHours())}:${two(now.getMinutes())}`
+        $('#date').textContent = `${DAYS[now.getDay()]}, ${two(now.getDate())}/${two(now.getMonth() + 1)}/${now.getFullYear()}`
+      }
 
       $('#sound').addEventListener('click', () => {
         speak = !speak
         $('#sound').textContent = speak ? 'Tắt giọng đọc' : 'Bật giọng đọc'
+        $('#sound').setAttribute('aria-pressed', String(speak))
         if (speak) say('Đã bật giọng đọc')
       })
       function say(text) {
@@ -91,24 +300,48 @@
         speechSynthesis.speak(words)
       }
 
+      function draw(view) {
+        $('#agency').textContent = view.agency || 'Bộ phận Một cửa'
+        const now = $('#now')
+        now.classList.remove('flash')
+        now.replaceChildren(
+          ...(view.current
+            ? [
+                h('span', { class: 'label' }, 'ĐANG MỜI'),
+                h('span', { class: 'ticket' }, view.current.so),
+                h('span', { class: 'counter' }, 'đến ', h('strong', {}, `QUẦY ${view.current.quay}`)),
+              ]
+            : [h('span', { class: 'label' }, 'XIN MỜI'), h('p', { class: 'empty' }, 'Chưa gọi số nào. Mời bạn lấy số thứ tự tại quầy.')]),
+        )
+        if (view.current && view.fresh.some((call) => call.so === view.current.so && call.quay === view.current.quay)) {
+          void now.offsetWidth // restart the animation for a number called again
+          now.classList.add('flash')
+        }
+        $('#recent').replaceChildren(
+          view.recent.length
+            ? h('ol', {}, view.recent.map((call) => h('li', {}, h('b', {}, `Số ${call.so}`), h('span', {}, `Quầy ${call.quay}`))))
+            : h('p', {}, 'Chưa có.'),
+        )
+        $('#next').replaceChildren(...(view.next.length ? view.next.map((n) => h('b', {}, n)) : [h('span', {}, 'Chưa có ai chờ')]))
+        $('#waiting').className = ''
+        $('#waiting').textContent = `${view.waiting} người đang chờ`
+        for (const call of view.fresh) say(`Mời số ${call.so} đến quầy ${call.quay}`)
+      }
+
       async function load() {
         try {
-          const data = await ask('api/bang')
-          const fresh = new Set(data.goi.filter((c) => seen && !seen.has(key(c))).map(key))
-          $('#agency').textContent = data.co_quan
-          $('#calls').replaceChildren(data.goi.length
-            ? h('table', {}, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Mời số'), h('th', { scope: 'col' }, 'Đến quầy'))),
-                h('tbody', {}, data.goi.map((c) => h('tr', { class: fresh.has(key(c)) ? 'new' : null }, h('td', {}, c.so), h('td', {}, c.quay)))))
-            : h('p', { class: 'empty' }, 'Chưa gọi số nào. Mời bạn lấy số thứ tự tại quầy.'))
-          $('#next').textContent = data.tiep.length ? `Tiếp theo: ${data.tiep.join(', ')}` : ''
-          $('#waiting').textContent = `${data.dang_cho} người đang chờ`
-          for (const call of data.goi) if (fresh.has(key(call))) say(`Mời số ${call.so} đến quầy ${call.quay}`)
-          seen = new Set(data.goi.map(key))
-        } catch (error) {
-          $('#waiting').textContent = error.message
+          const view = boardView(await ask('api/bang'), seen)
+          seen = view.seen
+          draw(view)
+        } catch {
+          // Keep what is on screen: a blank board in a waiting room is worse than a few seconds old one.
+          $('#waiting').className = 'off'
+          $('#waiting').textContent = 'Mất kết nối, đang thử lại'
         }
         setTimeout(load, 5000)
       }
+      tick()
+      setInterval(tick, 15000)
       load()
     </script>
   </body>
