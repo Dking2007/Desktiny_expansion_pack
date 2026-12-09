@@ -2,7 +2,7 @@
   "schema": "desktiny-pack/1",
   "id": "vn.mo-rong.mot-cua-xa",
   "name": "Một cửa cấp xã",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "license": "Apache-2.0",
   "authors": [
     "Desktiny Expansion Pack contributors"
@@ -89,8 +89,8 @@
       ]
     },
     "home": [
-      "cases.recent",
       "plugins.widgets",
+      "cases.recent",
       "tasks.today",
       "quick.start"
     ]

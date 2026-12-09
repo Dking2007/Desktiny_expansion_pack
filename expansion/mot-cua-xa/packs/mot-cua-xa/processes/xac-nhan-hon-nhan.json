@@ -1,6 +1,6 @@
 {
   "name": "Cấp giấy xác nhận tình trạng hôn nhân",
-  "description": "Tiếp nhận, kiểm tra sổ hộ tịch, lãnh đạo ký giấy xác nhận.",
+  "description": "Tiếp nhận, kiểm tra sổ hộ tịch, lãnh đạo ký giấy xác nhận. Cán bộ tiếp nhận trả kết quả tại quầy.",
   "form": {
     "name": "Tờ khai cấp giấy xác nhận tình trạng hôn nhân",
     "description": "Thông tin người yêu cầu và nội dung đề nghị.",
@@ -137,17 +137,30 @@
       },
       {
         "id": "tra_ket_qua",
-        "type": "notify",
-        "label": "Báo người nộp",
+        "type": "input",
+        "label": "Trả kết quả cho người dân tại quầy",
         "position": {
           "x": 1040,
           "y": 0
         },
         "data": {
-          "recipients": [
-            "owner"
-          ],
-          "title": "Đã có kết quả, mời đến nhận: {title}"
+          "resolver": "owner",
+          "due_in_days": 1,
+          "instructions": "Mời người dân đến quầy, đối chiếu giấy tờ tùy thân, trao kết quả rồi ghi lại ngày trả và người nhận.",
+          "fields": [
+            {
+              "key": "ngay_tra",
+              "label": "Ngày trả kết quả",
+              "type": "date",
+              "required": true
+            },
+            {
+              "key": "nguoi_nhan",
+              "label": "Người nhận kết quả",
+              "type": "text",
+              "required": true
+            }
+          ]
         }
       },
       {
@@ -184,10 +197,10 @@
         "branch": "approve"
       },
       {
-        "id": "tra_ket_qua->xong",
+        "id": "tra_ket_qua:submitted->xong",
         "source": "tra_ket_qua",
         "target": "xong",
-        "branch": null
+        "branch": "submitted"
       }
     ]
   },

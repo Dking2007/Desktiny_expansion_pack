@@ -38,7 +38,7 @@ def test_each_expansion_gets_its_pack_and_plugins_as_zips_with_an_install_guide(
     assert dong_goi.expansions() == ["lang-nghe", "mot-cua-xa", "nhan-su", "quan-tri-du-lieu", "van-hanh", "van-thu"]
     assert {
         "nhan-su/goi-nhan-su-1.2.1.zip", "nhan-su/plugin-cham-cong-1.1.1.zip", "nhan-su/plugin-luong-kpi-1.2.3.zip",
-        "nhan-su/plugin-nhac-han-1.1.2.zip", "mot-cua-xa/goi-mot-cua-xa-1.2.1.zip", "mot-cua-xa/plugin-so-van-ban-1.2.1.zip",
+        "nhan-su/plugin-nhac-han-1.1.2.zip", "mot-cua-xa/goi-mot-cua-xa-1.2.2.zip", "mot-cua-xa/plugin-so-van-ban-1.2.1.zip",
         "mot-cua-xa/plugin-ky-so-1.2.0.zip", "mot-cua-xa/plugin-tiep-nhan-1.2.3.zip", "mot-cua-xa/plugin-tinh-han-1.1.5.zip",
         "mot-cua-xa/plugin-doc-giay-to-1.1.3.zip", "van-thu/goi-van-thu-1.1.1.zip", "van-thu/plugin-so-van-ban-den-1.1.1.zip",
         # Văn thư borrows these from Một cửa: the same zips are also in its own folder.
@@ -53,7 +53,7 @@ def test_each_expansion_gets_its_pack_and_plugins_as_zips_with_an_install_guide(
     assert "Cài và bật plugin truy-xuat TRƯỚC gói" in guide and guide.count("TRƯỚC gói") == 1  # only lang-nghe needs it
     assert all(path in guide for path in paths)
 
-    pack = out / "mot-cua-xa/goi-mot-cua-xa-1.2.1.zip"
+    pack = out / "mot-cua-xa/goi-mot-cua-xa-1.2.2.zip"
     assert {"desktiny-pack.json", "assets/logo.svg", "processes/khai-sinh.json"} <= names(pack)
     tinh_han = names(out / "mot-cua-xa/plugin-tinh-han-1.1.5.zip")
     assert {"desktiny-plugin.json", "ui/tinh-han.html", "ui/desktiny-plugin-sdk.js", "ui/chung.css"} <= tinh_han
@@ -105,7 +105,7 @@ def test_an_expansion_name_takes_all_of_it_and_goi_takes_only_the_pack(tmp_path)
     assert dong_goi.select(["goi-nhan-su"]).plugins == []
     # Packaged plugins only: no server bundle, no docker lines in the guide.
     built = {path for path, _, _ in dong_goi.build(out=tmp_path, only=["goi-mot-cua-xa", "doc-giay-to"])}
-    assert built == {"mot-cua-xa/goi-mot-cua-xa-1.2.1.zip", "mot-cua-xa/plugin-doc-giay-to-1.1.3.zip"}
+    assert built == {"mot-cua-xa/goi-mot-cua-xa-1.2.2.zip", "mot-cua-xa/plugin-doc-giay-to-1.1.3.zip"}
     assert "docker" not in (tmp_path / "HUONG-DAN-CAI.txt").read_text(encoding="utf-8")
 
 
@@ -227,3 +227,18 @@ def test_files_in_a_zip_are_readable_by_the_plugin_user_after_unzip():
     with zipfile.ZipFile(io.BytesIO(dong_goi.zipped({"lib/a.py": b"1"}))) as archive:
         entry = archive.infolist()[0]
     assert (entry.create_system, entry.external_attr >> 16) == (3, 0o100644)
+
+
+def test_every_one_stop_process_ends_by_handing_the_result_over_at_the_counter():
+    """The last step is the officer who took the dossier in giving the result back, not a notice to that officer."""
+    for path in sorted((dong_goi.ROOT / "expansion/mot-cua-xa/packs/mot-cua-xa/processes").glob("*.json")):
+        graph = json.loads(path.read_text(encoding="utf-8"))["graph"]
+        nodes = {n["id"]: n for n in graph["nodes"]}
+        hand = nodes.get("tra_ket_qua")
+        assert hand and hand["type"] == "input" and hand["label"] == "Trả kết quả cho người dân tại quầy", path.name
+        assert hand["data"]["resolver"] == "owner" and hand["data"]["due_in_days"] == 1, path.name
+        assert [f["key"] for f in hand["data"]["fields"]] == ["ngay_tra", "nguoi_nhan"], path.name
+        assert not [n for n in nodes.values() if n["type"] == "notify"], path.name
+        out = [e for e in graph["edges"] if e["source"] == "tra_ket_qua"]
+        assert [(e["branch"], nodes[e["target"]]["type"]) for e in out] == [("submitted", "finish")], path.name
+
