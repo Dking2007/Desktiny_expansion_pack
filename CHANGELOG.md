@@ -11,8 +11,19 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 
 ## [Unreleased]
 
+### Added
+- Lịch hẹn 1.1.0: khối trang chủ *Quầy hôm nay* (ba bước bắt đầu, số đang gọi, đang chờ, đã xong, nút mở quầy);
+  nút **Lập hồ sơ** trên số đang phục vụ ở quầy.
+
 ### Changed
+- Lịch hẹn: bảng gọi số phòng chờ làm lại cho TV — nền đỏ sẫm, số đang mời rất lớn kèm quầy, cột *Vừa gọi*, dải
+  *Tiếp theo*, đồng hồ, nháy khi có số mới, giữ màn hình khi mất kết nối.
+- Gói Một cửa 1.2.2: sáu quy trình kết thúc bằng bước *Trả kết quả cho người dân tại quầy* (ghi ngày trả, người nhận)
+  thay cho thông báo; hồ sơ chỉ đóng khi đã trả. Trang chủ đặt khối plugin lên đầu.
 - README: mục *Đội* bỏ cột số commit, chỉ giữ phần phụ trách chính.
+
+### Fixed
+- Tiếp nhận 1.2.3: mở `/tiep-nhan/cong/` sau reverse proxy không còn 404 (chuyển hướng tương đối tới trang nộp).
 
 ## [1.3.3] - 2026-12-05
 

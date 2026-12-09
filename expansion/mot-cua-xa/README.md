@@ -7,7 +7,7 @@ SPDX-FileCopyrightText: 2026 Desktiny Expansion Pack contributors
 
 # Bản mẫu: Một cửa cấp xã
 
-> Gói `vn.mo-rong.mot-cua-xa` **1.2.1** · **6** plugin riêng · Cần Desktiny **0.4.0** trở lên · Giấy phép Apache-2.0
+> Gói `vn.mo-rong.mot-cua-xa` **1.2.2** · **6** plugin riêng · Cần Desktiny **0.4.0** trở lên · Giấy phép Apache-2.0
 
 <p align="center">
   <img src="anh/dang-nhap.webp" alt="Trang đăng nhập của cán bộ" width="49%">
@@ -21,7 +21,11 @@ Bản mở rộng mẫu cho **bộ phận một cửa của UBND cấp xã**. B�
 - tự tính hạn theo ngày làm việc;
 - lãnh đạo duyệt;
 - cấp số văn bản và ký số;
+- cán bộ tiếp nhận trả kết quả tại quầy, ghi ngày trả và người nhận;
 - người dân tra cứu kết quả và kiểm tra mã ký.
+
+**Bắt đầu từ đâu:** trang chủ có khối *Quầy hôm nay* ghi ba bước (gọi số → lập hồ sơ → theo dõi hạn và trả kết quả)
+cùng nút mở quầy. Ở quầy, số đang phục vụ có nút **Lập hồ sơ** mở ngay hộp tạo hồ sơ.
 
 Đây là **bản mẫu**: các thủ tục, thời hạn và ngày lễ chỉ là mặc định, còn ký số là mô phỏng. Muốn dùng thật, hãy đối
 chiếu với bộ thủ tục hành chính đang áp dụng, hoặc chép thư mục này làm điểm xuất phát (xem
@@ -77,8 +81,8 @@ này thì nhớ kiểm tra cả bản đó.
 
 | Phần | Nội dung |
 |---|---|
-| Giao diện | Màu đỏ – vàng, logo, trang đăng nhập “Cổng làm việc của cán bộ” với nút “Đăng nhập cán bộ” và ghi chú cho người dân. Đổi “Hồ sơ” thành “Hồ sơ thủ tục”. Ẩn Nhắn tin. |
-| Quy trình và biểu mẫu | Đăng ký khai sinh, kết hôn, khai tử; Chứng thực bản sao; Xác nhận tình trạng hôn nhân; Hoà giải ở cơ sở; mẫu “Lấy ý kiến ban, ngành” |
+| Giao diện | Trang chủ đặt khối plugin (*Quầy hôm nay*) lên đầu. Màu đỏ – vàng, logo, trang đăng nhập “Cổng làm việc của cán bộ” với nút “Đăng nhập cán bộ” và ghi chú cho người dân. Đổi “Hồ sơ” thành “Hồ sơ thủ tục”. Ẩn Nhắn tin. |
+| Quy trình và biểu mẫu | Đăng ký khai sinh, kết hôn, khai tử; Chứng thực bản sao; Xác nhận tình trạng hôn nhân; Hoà giải ở cơ sở; mẫu “Lấy ý kiến ban, ngành”. Mỗi quy trình kết thúc bằng bước **Trả kết quả cho người dân tại quầy** giao cho người lập hồ sơ (hạn 1 ngày); hồ sơ chỉ đóng khi bước này xong |
 | Luồng tự động (cài ở trạng thái **tắt**) | Nhắc hồ sơ bị trả lại mà 1 ngày chưa bổ sung; Cảnh báo hồ sơ quá hạn; Báo lãnh đạo khi hồ sơ bị từ chối |
 | Kiến thức cho trợ lý AI | Hướng dẫn tiếp nhận, thời hạn giải quyết, hồ sơ nộp trực tuyến |
 
