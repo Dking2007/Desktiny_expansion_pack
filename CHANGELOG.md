@@ -12,6 +12,9 @@ mức tăng cho repo và cho từng gói, plugin ghi ở [CONTRIBUTING](CONTRIBU
 ## [Unreleased]
 
 ### Added
+- Hướng dẫn tự tạo bản mở rộng thêm **Bước 6**: khoá của plugin kết nối trên Desktiny thật — lúc nào token và
+  khoá ký đổi, dấu hiệu máy chủ còn giữ khoá cũ (khung trắng, `401 plugin_token_invalid`), cách đổi khoá và nạp lại
+  bằng `docker compose … up -d`, gỡ rồi cài lại thì mất gì, giữ gì (#62).
 - Chọn **người được phân công** theo tên: trang quản trị của Sổ văn bản 1.3.0, Ký số 1.3.0, Lịch hẹn 1.2.0, Tiền lương
   và KPI 1.3.0, Truy xuất 1.1.0 có danh bạ để đánh dấu rồi **Lưu phân công**, thay cho gõ mã người dùng ở Cấu hình (ô cũ
   chỉ dùng khi chưa chọn). Lựa chọn lưu ở dữ liệu của plugin (`phan-cong.json`). Tính hạn 1.1.6, Đọc giấy tờ 1.1.4 chỉ

@@ -237,6 +237,58 @@ ghi được. Hãy trả giá trị ra làm đầu ra của bước, rồi để
 4. Viết `expansion/ke-toan/README.md`: dành cho ai, có gì, cài và cấu hình thế nào, cần sửa gì trước khi dùng thật.
    Có thể theo mẫu README của hai bản mẫu.
 
+### Bước 6. Cài lên Desktiny thật và giữ khoá đúng (plugin kết nối)
+
+Plugin kết nối làm việc bằng hai khoá Desktiny cấp khi duyệt:
+- **token** để máy chủ plugin gọi API của Desktiny;
+- **khoá ký** để máy chủ plugin kiểm thư Desktiny gửi tới.
+
+Desktiny chỉ hiện hai khoá này **một lần**. Máy chủ plugin đọc chúng từ `deploy/.env` (`<TÊN>_TOKEN`, `<TÊN>_SECRET`)
+lúc khởi động. Plugin đóng gói không có máy chủ nên không có khoá; phần này không áp dụng cho nó.
+
+**Lúc nào khoá đổi.** Mỗi lần khoá đổi, khoá cũ hết hiệu lực ngay:
+
+| Việc làm trên Desktiny | Token | Khoá ký |
+|---|---|---|
+| Cài lần đầu, hoặc **gỡ rồi cài lại** (kể cả cùng phiên bản) rồi duyệt | mới | mới |
+| Bấm **Đổi khoá** trên dòng plugin | mới | mới |
+| Tải bản mới **xin thêm quyền**, plugin về *Chờ duyệt*, duyệt lại | mới | giữ nguyên |
+| Tải bản mới **không xin thêm quyền** (plugin vẫn bật) | giữ nguyên | giữ nguyên |
+| Tắt rồi bật lại | giữ nguyên | giữ nguyên |
+
+Vì vậy, trên Desktiny đang chạy, muốn lên bản mới thì **tải bản mới đè lên**, đừng gỡ rồi cài lại.
+
+**Dấu hiệu máy chủ còn giữ khoá cũ:**
+- Khung của plugin trắng hoặc báo lỗi: trang riêng, khối trang chủ, trang quản trị.
+- Log của máy chủ plugin có `401 plugin_token_invalid` (`docker logs <container>`).
+- Bước quy trình của plugin không chạy; **Nhật ký** trên dòng plugin có lượt gửi sự kiện bị máy chủ plugin từ chối.
+
+Nút **Kiểm tra** sức khoẻ vẫn có thể báo 200, vì `/health` không dùng khoá. Đừng chỉ dựa vào nút này.
+
+**Cách sửa:**
+1. **Quản trị › Plugin** → dòng plugin → **Đổi khoá** → xác nhận. Chép token và khoá ký vừa hiện. Nếu vừa duyệt
+   xong và còn giữ hai khoá đó thì dùng luôn, không cần đổi.
+2. Ghi vào `deploy/.env` của máy chủ plugin, thay dòng cũ:
+   ```
+   SO_QUY_TOKEN=<token mới>
+   SO_QUY_SECRET=<khoá ký mới>
+   ```
+3. Tạo lại container của plugin đó. Compose thấy biến môi trường đổi nên dựng lại container, không cần build:
+   ```
+   docker compose -f deploy/compose.yaml --env-file deploy/.env up -d --no-build so-quy
+   ```
+   `docker restart` **không** nạp lại `.env`; phải dùng `up -d`.
+4. Mở lại trang của plugin. Xem log: không còn `401` là xong.
+
+**Gỡ rồi cài lại thì mất gì, giữ gì.**
+- **Mất:** mục **Cấu hình** của plugin trên Desktiny, kể cả ô bí mật (ví dụ khoá ký của cơ quan); phải nhập lại.
+  Quyền và phạm vi người dùng cũng phải duyệt lại.
+- **Giữ:** dữ liệu máy chủ plugin tự lưu trong volume, ví dụ SQLite, `phan-cong.json` (người được phân công) hay PIN
+  ký số. Desktiny không chạm tới volume.
+
+**Khi demo hoặc dạy cài plugin trước người xem:** chọn plugin đóng gói. Plugin kết nối cài lại trên sân khấu sẽ trắng
+trang cho tới khi có người cập nhật khoá trên máy chủ.
+
 ### Danh sách kiểm tra trước khi phát hành
 
 - [ ] `id` riêng, không bắt đầu bằng `local.`; `version` đã tăng so với bản trước.
@@ -244,4 +296,5 @@ ghi được. Hãy trả giá trị ra làm đầu ra của bước, rồi để
 - [ ] Plugin chỉ xin quyền cần dùng; trang không gửi dữ liệu ra ngoài máy chủ của plugin.
 - [ ] Mã trường biểu mẫu mà plugin đọc/ghi khớp với biểu mẫu trong gói.
 - [ ] `make test` và `make lint` qua; đã cài thử trên Desktiny thật.
+- [ ] Plugin kết nối: README ghi tên biến `<TÊN>_TOKEN`, `<TÊN>_SECRET` và nhắc cập nhật khoá sau khi đổi (Bước 6).
 - [ ] README của bản mở rộng đã ghi rõ những gì chỉ là mẫu.
